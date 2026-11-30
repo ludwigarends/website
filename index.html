@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <style>
 /* Layout: a small-scale gallery page. One huge running sentence of links at the top, then a loose five-column field of small images with tiny captions. Text is dark; hover sweeps a neon green highlighter over the words. */
 :root {
@@ -588,6 +588,9 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 /* 24.11.: Startseite am Computer: Projekttitel läuft rechts unter dem Mauszeiger mit, immer invertiert zum Hintergrund; die Titel links unten auf den Bildern entfallen dafür (auf dem Handy bleiben sie) */
 #ht { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; mix-blend-mode: difference; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; will-change: transform; }
 #ht.on { opacity: 1; }
+/* 30.11.: Hover überall zusätzlich kursiv, das Zittern bleibt */
+a:hover, a:focus-visible, button:hover, button:focus-visible, a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, #ixc .w, #ixh .w, .hsp .top.dim .hv .w, .hsp .top.blk .hv .w, .hv .w { font-style: italic; }
+
 html.htc #cur { opacity: 0 !important; } /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
