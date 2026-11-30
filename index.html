@@ -538,6 +538,7 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 /* 24.11.: Startseite am Computer: Projekttitel läuft rechts unter dem Mauszeiger mit, immer invertiert zum Hintergrund; die Titel links unten auf den Bildern entfallen dafür (auf dem Handy bleiben sie) */
 #ht { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; mix-blend-mode: difference; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; will-change: transform; }
 #ht.on { opacity: 1; }
+html.htc #cur { opacity: 0 !important; } /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
 /* 19.11.: deutsche Seite: Projektseiten, about und kontakt fast schwarz (#070708), weiße Zeichnungen im Negativ, Großansicht im weißen Original */
@@ -569,7 +570,7 @@ html.attop body:not(.ixopen) .hsp .top.dim { visibility: visible; }
 html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4XmNgYGBgAAAABQABGWkDzwAAAABJRU5ErkJggg==") 0 0, none !important; } /* 19.11.: invisible image cursor: Safari no longer brings the system arrow back while scrolling */
 /* 23.11.: Startseite: ganz oben Menüleiste und Index in der großen Größe von früher, beim Runterscrollen werden beide klein (Textgröße) */
 @media (min-width: 701px) {
-  html.home.attop .ix a { font-size: clamp(18px, 1.8vw, 1.7rem); } /* 30.11.: Menüleiste auf der Startseite auch ganz oben 18 px wie auf der restlichen Seite */
+  /* 30.11.: Menüleiste und Index auf der Startseite auch ganz oben 18 px wie auf der restlichen Seite */
   html.home .hsp .top { padding-top: 32.5vh; } /* 30.11.: Menüleiste nur auf der Startseite tiefer, knapp ein Drittel der Fensterhöhe von oben (wie im markierten Bild) */
   html.home .hsp .top, html.home .ix a { transition: font-size 0.4s cubic-bezier(0.3, 0.6, 0.3, 1); }
   html.noanim .ix a { transition: none !important; }
@@ -1435,8 +1436,9 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
       if (c && (document.body.classList.contains('ixopen') || (t.closest('.top, .ix, .lb')))) c = null;
       if (c) { var v = c.getAttribute('data-ht'); if (ht.textContent !== v) ht.textContent = v; }
       ht.classList.toggle('on', !!c && cur.classList.contains('on'));
+      document.documentElement.classList.toggle('htc', !!c); /* 30.11.: über den Bildern kein Pfeil, nur der Titel */
     }
-    function place(x, y) { lx = x; ly = y; cur.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; ht.style.transform = 'translate3d(' + (x + 22) + 'px,' + (y + 10) + 'px,0)'; }
+    function place(x, y) { lx = x; ly = y; cur.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; ht.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)'; } /* 30.11.: Titel mittig genau dort, wo der Mauszeiger ist */
     function mv(e) {
       if (e.pointerType && e.pointerType !== 'mouse') return;
       touch = false;
@@ -1447,7 +1449,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
     }
     function relabel() { if (lx > -100) label(document.elementFromPoint(lx, ly)); }
     window.addEventListener('scroll', relabel, { passive: true });
-    window.addEventListener('hashchange', function () { ht.classList.remove('on'); setTimeout(relabel, 60); });
+    window.addEventListener('hashchange', function () { ht.classList.remove('on'); document.documentElement.classList.remove('htc'); setTimeout(relabel, 60); });
     document.addEventListener('pointermove', mv, { capture: true, passive: true });
     if ('onpointerrawupdate' in window) document.addEventListener('pointerrawupdate', mv, { capture: true, passive: true });
     /* 20.11.: Tippen auf dem Handy löst auch ein mouseover aus; den Pfeil nur zeigen, wenn wirklich eine Maus benutzt wird */
