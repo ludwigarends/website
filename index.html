@@ -571,7 +571,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 /* 23.11.: Startseite: ganz oben Menüleiste und Index in der großen Größe von früher, beim Runterscrollen werden beide klein (Textgröße) */
 @media (min-width: 701px) {
   /* 30.11.: Menüleiste und Index auf der Startseite auch ganz oben 18 px wie auf der restlichen Seite */
-  html.home .hsp .top { padding-top: 32.5vh; } /* 30.11.: Menüleiste nur auf der Startseite tiefer, knapp ein Drittel der Fensterhöhe von oben (wie im markierten Bild) */
+  html.home .hsp .top { padding-top: max(clamp(28px, 4vw, 64px), calc(32.5vh - var(--sy, 0px))); } /* 30.11.: Menüleiste nur auf der Startseite tiefer, knapp ein Drittel der Fensterhöhe von oben (wie im markierten Bild); beim Runterscrollen wandert sie mit nach oben, bis sie dort sitzt, wo sie auf den anderen Seiten ist */
   html.home .hsp .top, html.home .ix a { transition: font-size 0.4s cubic-bezier(0.3, 0.6, 0.3, 1); }
   html.noanim .ix a { transition: none !important; }
   .top { transition: font-size 0.4s cubic-bezier(0.3, 0.6, 0.3, 1); } /* 23.11.: beim Wechsel zwischen Startseite und den anderen Seiten wächst bzw. schrumpft die Menüleiste */
@@ -1482,6 +1482,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 
   document.documentElement.classList.add('vC'); /* Zeichnungen auf der dunklen Seite im Negativ */
   function atTop() {
+    document.documentElement.style.setProperty('--sy', Math.max(0, Math.round(window.scrollY || 0)) + 'px'); /* 30.11.: Menüleiste der Startseite schiebt sich beim Scrollen nach oben */
     var r = document.documentElement, was = r.classList.contains('attop'), now = (window.scrollY || 0) <= 4;
     r.classList.toggle('attop', now);
     if (was !== now && r.classList.contains('home') && !r.classList.contains('noanim')) { /* 23.11.: while the menu bar grows or shrinks, keep the index panel attached to it */
