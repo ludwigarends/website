@@ -1206,6 +1206,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
     var id = (location.hash || '').slice(1) || 'portfolio';
+    if (location.hash === '#portfolio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
     var idx = -1;
     P.forEach(function (p, i) { if (p.id === id) idx = i; });
     var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : id === 'contact' ? 'contact' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
