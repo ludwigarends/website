@@ -591,15 +591,7 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 /* 30.11.: Hover überall zusätzlich 15° schräg (normale Inter verzerrt wie in InDesign, kein Italic-Schnitt), das Zittern bleibt */
 a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, #ixc .w, #ixh .w, .hsp .top.dim .hv .w, .hsp .top.blk .hv .w, .hv .w { transform: skewX(-15deg); }
 
-html.htc #cur { opacity: 0 !important; }
-/* 30.11.: Startseite am Computer: roter Balken hinter der Menüleiste; rutscht beim Scrollen mit der Schrift nach oben, fliegt dann aber weiter nach oben weg, während die Schrift oben stehen bleibt */
-#rb { position: fixed; left: 0; top: 0; height: 0; background: #eb522e; z-index: 39; pointer-events: none; display: none; will-change: transform; }
-@media (min-width: 701px) {
-  html.home #rb { display: block; }
-  html.home.rbon .hsp .top:not(.dim):not(.blk) { mix-blend-mode: normal; }
-  html.home.rbon .hsp .top:not(.dim):not(.blk) a, html.home.rbon .hsp .top:not(.dim):not(.blk) button, html.home.rbon .hsp .top:not(.dim):not(.blk) .w { color: #000 !important; -webkit-text-fill-color: #000 !important; -webkit-mask-image: none !important; mask-image: none !important; }
-  html.home.rbon .hsp .top.dim { visibility: hidden !important; }
-} /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
+html.htc #cur { opacity: 0 !important; } /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
 /* 19.11.: deutsche Seite: Projektseiten, about und kontakt fast schwarz (#070708), weiße Zeichnungen im Negativ, Großansicht im weißen Original */
@@ -1567,20 +1559,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
   });
 
   document.documentElement.classList.add('vC'); /* Zeichnungen auf der dunklen Seite im Negativ */
-  var rb = document.createElement('div'); rb.id = 'rb'; rb.setAttribute('aria-hidden', 'true'); document.body.appendChild(rb);
-  function rbPlace() { /* 30.11.: roter Balken hinter der Menüleiste der Startseite */
-    if (!document.documentElement.classList.contains('home') || window.innerWidth < 701) return;
-    var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'); if (!t) return;
-    var a = t.querySelector('span a') || t.querySelector('span'), z = t.querySelector('.lang') || t.lastElementChild; if (!a || !z) return;
-    var fs = parseFloat(getComputedStyle(t).fontSize) || 18, lh = parseFloat(getComputedStyle(t).lineHeight) || fs * 1.1, pad = Math.round(fs * 0.25);
-    var l = a.getBoundingClientRect().left - pad, r = z.getBoundingClientRect().right + pad;
-    var y = Math.round(window.innerHeight * 0.325 - (window.scrollY || 0));
-    rb.style.left = Math.round(l) + 'px'; rb.style.width = Math.round(r - l) + 'px'; rb.style.height = Math.round(lh + 2) + 'px'; rb.style.transform = 'translate3d(0,' + (y - 1) + 'px,0)';
-    var stop = Math.min(64, Math.max(28, window.innerWidth * 0.04)); /* dort bleibt die Schrift oben stehen */ document.documentElement.classList.toggle('rbon', y > stop - lh); /* solange der Balken hinter der Schrift liegt: Schrift schwarz auf Rot */
-  }
-  window.addEventListener('resize', rbPlace);
   function atTop() {
-    rbPlace();
     document.documentElement.style.setProperty('--sy', Math.max(0, Math.round(window.scrollY || 0)) + 'px'); /* 30.11.: Menüleiste der Startseite schiebt sich beim Scrollen nach oben */
     var r = document.documentElement, was = r.classList.contains('attop'), now = (window.scrollY || 0) <= 4;
     r.classList.toggle('attop', now);
