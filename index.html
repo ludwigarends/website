@@ -571,7 +571,7 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
   .pl-l > footer.g2 > * { padding: 0 !important; text-align: right; }
   .pl-r .gs { display: block; height: auto; margin-top: 0; overflow: visible; padding: 0 0 clamp(40px, 6vw, 90px); }
   .pl-r .gs + .gs { margin-top: calc(0.32 * 20vh); }
-  .pl-r .gs-item { height: auto; width: calc(var(--h) * 100%); margin-left: calc(var(--mt) * 100%); margin-top: calc(var(--g) * 20vh); }
+  .pl-r .gs-item { height: auto; width: calc(var(--vh, var(--h)) * 100%); margin-left: calc(var(--vmt, var(--mt)) * 100%); margin-top: calc(var(--g) * 20vh); }
   .pl-r .gs > .gs-item:first-child { margin-top: 0; }
   .pl-r .gs-item .zoom, .pl-r .gs-item .ph, .pl-r .gs-item .vid { width: 100%; height: auto; }
   .pl-r .gs-item .im { width: 100%; height: auto; }
@@ -693,7 +693,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 
   var P = [
     { id: 'cascading-water', t: 'cascading water', y: 2025, kind: 'render', ar: '1 / 1', cover: 'img/cw-02-exterior.webp', cw: 1600, ch: 1596,
-      gal: [{"src": "img/cw-01-poster.webp", "w": 1191, "h": 1684, "cap": "poster, urban roof space competition", "s": 1, "ctr": 1, "off": 0.07, "bot": 1}, {"src": "img/cw-02-exterior.webp", "w": 1600, "h": 1596, "cap": "exterior view", "s": 1, "sc": 1.6, "ctr": 1}, {"src": "img/cw-03-elevation-v2.webp", "w": 2400, "h": 898, "cap": "elevation", "s": 3, "sc": 0.935, "ctr": 1}, {"src": "img/cw-04-plan-v2.webp", "w": 2400, "h": 597, "cap": "floor plan", "s": 3, "sc": 0.711, "ctr": 1, "mt": 0.2796}, {"src": "img/cw-05-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1}, {"src": "img/cw-06-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1, "sc": 1.5}, {"src": "img/cw-07-axo-v2.webp", "w": 2400, "h": 1734, "cap": "axonometry", "s": 1, "sc": 1.28, "ctr": 1}, {"src": "img/cw-08-block6.webp", "w": 1600, "h": 1600, "cap": "block 6, iba 84/87, \u00a9 dr. ekhart hahn", "s": 1}, {"src": "img/cw-09-pond.webp", "w": 1600, "h": 926, "cap": "\u00a9 dr. ekhart hahn", "s": 1}],
+      gal: [{"src": "img/cw-01-poster.webp", "w": 1191, "h": 1684, "cap": "poster, urban roof space competition", "s": 1, "ctr": 1, "off": 0.07, "bot": 1, "vw": 0.5581, "vl": 0.14}, {"src": "img/cw-02-exterior.webp", "w": 1600, "h": 1596, "cap": "exterior view", "s": 1, "sc": 1.6, "ctr": 1, "vw": 0.992, "vl": 0.004}, {"src": "img/cw-03-elevation-v2.webp", "w": 2400, "h": 898, "cap": "elevation", "s": 3, "sc": 0.935, "ctr": 1, "vw": 0.9698, "vl": 0.0302}, {"src": "img/cw-04-plan-v2.webp", "w": 2400, "h": 597, "cap": "floor plan", "s": 3, "sc": 0.711, "ctr": 1, "mt": 0.2796, "vw": 0.7204, "vl": 0.2796}, {"src": "img/cw-05-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1}, {"src": "img/cw-06-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1, "sc": 1.5}, {"src": "img/cw-07-axo-v2.webp", "w": 2400, "h": 1734, "cap": "axonometry", "s": 1, "sc": 1.28, "ctr": 1}, {"src": "img/cw-08-block6.webp", "w": 1600, "h": 1600, "cap": "block 6, iba 84/87, \u00a9 dr. ekhart hahn", "s": 1}, {"src": "img/cw-09-pond.webp", "w": 1600, "h": 926, "cap": "\u00a9 dr. ekhart hahn", "s": 1}],
       sub: { en: 'circular water concept for a residential building', de: 'zirkuläres wasserkonzept für ein wohngebäude' },
       place: 'berlin, germany', who: 'julius morgenstern',
       note: { en: '1. prize and schoeck hochschulpreis', de: '1. preis und schoeck hochschulpreis' },
@@ -964,12 +964,13 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
       var mt = (alt++ % 2 === 0) ? free * 0.12 : free * 0.88;
       return ' style="--h:' + h + ';--mt:' + mt + ';--g:' + G[j] + '"';
     }
+    function sav(k, g) { var x = sa(k, g); return g.vw != null ? x.replace(/"$/, ';--vh:' + g.vw + ';--vmt:' + g.vl + '"') : x; } /* 30.11.: eigene Bildgrößen für die senkrechte Galerie am Computer (im Vorschau-Werkzeug eingestellt) */
     function galItem(g, k0) {
       if (g.quote) { qn++; var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<div class="gs-item gs-q"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + words(gb) + '</a>' : gb) + '</cite></div>'; }
       var k = k0 - qn;
-      if (g.video && g.scrub) return '<div class="gs-item" data-zoom="' + g.video + '" data-poster="' + g.poster + '"' + sa(k, g) + '><video class="vid scrub" src="' + g.video + '" poster="' + g.poster + '" width="' + g.w + '" height="' + g.h + '" muted playsinline preload="auto" aria-label="' + g.cap + '"></video></div>'; /* 19.11.: plays only while scrolling */
-      if (g.video) return '<div class="gs-item" data-zoom="' + g.video + '" data-poster="' + g.poster + '"' + sa(k, g) + '><video class="vid" src="' + g.video + '" poster="' + g.poster + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + g.cap + '"></video></div>';
-      return '<div class="gs-item' + (WB[g.src] ? ' wb' : '') + '"' + (g.zt ? ' data-zt="' + g.zt.join(',') + '"' : '') + sa(k, g) + '><button class="zoom" type="button"' + (g.zt ? ' style="aspect-ratio:' + g.w + '/' + g.h + '"' : '') + ' data-zoom="' + g.src + '" data-cap="' + g.cap + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, '') + '</button></div>';
+      if (g.video && g.scrub) return '<div class="gs-item" data-zoom="' + g.video + '" data-poster="' + g.poster + '"' + sav(k, g) + '><video class="vid scrub" src="' + g.video + '" poster="' + g.poster + '" width="' + g.w + '" height="' + g.h + '" muted playsinline preload="auto" aria-label="' + g.cap + '"></video></div>'; /* 19.11.: plays only while scrolling */
+      if (g.video) return '<div class="gs-item" data-zoom="' + g.video + '" data-poster="' + g.poster + '"' + sav(k, g) + '><video class="vid" src="' + g.video + '" poster="' + g.poster + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + g.cap + '"></video></div>';
+      return '<div class="gs-item' + (WB[g.src] ? ' wb' : '') + '"' + (g.zt ? ' data-zt="' + g.zt.join(',') + '"' : '') + sav(k, g) + '><button class="zoom" type="button"' + (g.zt ? ' style="aspect-ratio:' + g.w + '/' + g.h + '"' : '') + ' data-zoom="' + g.src + '" data-cap="' + g.cap + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, '') + '</button></div>';
     }
     var gal = p.gal ? p.gal.map(galItem).join('') : GAL.map(function (g, j) {
       return '<div class="gs-item"' + st(j) + '>' + ph(g.k, i * 10 + j + 1, g.ar) + '</div>';
