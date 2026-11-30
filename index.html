@@ -1512,6 +1512,11 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
     function label(t) { /* 24.11.: title of the project under the mouse, right below the arrow */
       var c = t && t.closest ? t.closest('.vc[data-ht]') : null;
       if (c && (document.body.classList.contains('ixopen') || (t.closest('.top, .ix, .lb')))) c = null;
+      if (c) { /* 30.11.: nah an der Menüleiste kein Projekttitel, sondern der Pfeil zum Klicken auf index, about … */
+        var mt = document.querySelector('.hsp .top:not(.dim):not(.blk)'), m1 = mt && (mt.querySelector('span a') || mt.firstElementChild), m2 = mt && (mt.querySelector('.lang') || mt.lastElementChild);
+        if (m1 && m2) { var r1 = m1.getBoundingClientRect(), r2 = m2.getBoundingClientRect(), near = 40;
+          if (lx > r1.left - near && lx < r2.right + near && ly > Math.min(r1.top, r2.top) - near && ly < Math.max(r1.bottom, r2.bottom) + near) c = null; }
+      }
       if (c) { var v = c.getAttribute('data-ht'); if (ht.textContent !== v) ht.textContent = v; }
       ht.classList.toggle('on', !!c && cur.classList.contains('on'));
       document.documentElement.classList.toggle('htc', !!c); /* 30.11.: über den Bildern kein Pfeil, nur der Titel */
