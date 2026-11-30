@@ -791,6 +791,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
     var tp = Math.max(0, Math.round(t.getBoundingClientRect().bottom));
     ix.style.top = tp + 'px';
     var f = t.firstElementChild, ls = t.querySelectorAll('.lang button'), l = ls[ls.length - 1], pf = t.querySelector('.nav [data-index]');
+    if (!l || !l.getClientRects().length) { var nv = [].filter.call(t.querySelectorAll('.nav a, .nav button'), function (x) { return x.getClientRects().length; }); l = nv[nv.length - 1] || l; } /* 30.11.: ohne en/de endet die Linie am Ende von contact */
     if (f && l) {
       var a = (f.firstElementChild || f).getBoundingClientRect().left, z = l.getBoundingClientRect().right, w = z - a;
       if (window.innerWidth < 700) { a = parseFloat(getComputedStyle(t).paddingLeft) || f.getBoundingClientRect().left; a = f.getBoundingClientRect().left; w = window.innerWidth - 2 * a; ix.style.removeProperty('--ixc'); }
