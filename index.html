@@ -541,7 +541,9 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 /* 30.11.: Hover überall zusätzlich 15° schräg (normale Inter verzerrt wie in InDesign, kein Italic-Schnitt), das Zittern bleibt */
 a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, #ixc .w, #ixh .w, .hsp .top.dim .hv .w, .hsp .top.blk .hv .w, .hv .w { transform: skewX(-15deg); }
 
-html.htc #cur { opacity: 0 !important; } /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
+html.htc #cur { opacity: 0 !important; }
+/* 30.11.: auf der Startseite keine Umschaltung en/de (auf den anderen Seiten bleibt sie) */
+.hsp .top .lang { display: none !important; } /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
 /* 19.11.: deutsche Seite: Projektseiten, about und kontakt fast schwarz (#070708), weiße Zeichnungen im Negativ, Großansicht im weißen Original */
@@ -1439,7 +1441,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
       var c = t && t.closest ? t.closest('.vc[data-ht]') : null;
       if (c && (document.body.classList.contains('ixopen') || (t.closest('.top, .ix, .lb')))) c = null;
       if (c) { /* 30.11.: nah an der Menüleiste kein Projekttitel, sondern der Pfeil zum Klicken auf index, about … */
-        var mt = document.querySelector('.hsp .top:not(.dim):not(.blk)'), m1 = mt && (mt.querySelector('span a') || mt.firstElementChild), m2 = mt && (mt.querySelector('.lang') || mt.lastElementChild);
+        var mt = document.querySelector('.hsp .top:not(.dim):not(.blk)'), m1 = mt && (mt.querySelector('span a') || mt.firstElementChild), nl = mt ? [].filter.call(mt.querySelectorAll('.nav > *, .nav a, .nav button'), function (x) { return x.getClientRects().length; }) : [], m2 = nl.length ? nl[nl.length - 1] : mt && mt.lastElementChild;
         if (m1 && m2) { var r1 = m1.getBoundingClientRect(), r2 = m2.getBoundingClientRect(), near = 40;
           if (lx > r1.left - near && lx < r2.right + near && ly > Math.min(r1.top, r2.top) - near && ly < Math.max(r1.bottom, r2.bottom) + near) c = null; }
       }
