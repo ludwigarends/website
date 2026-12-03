@@ -597,6 +597,7 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
 /* 03.12.: Index ohne Linien zwischen den einzelnen Zeilen (Linie oben und unten bleibt) */
 .ix li + li, html .ix li + li { border-top: 0 !important; }
+.ix ol, html .ix ol { border-top: 0 !important; } /* 03.12.: oberste Linie beim Index auch weg (unten bleibt) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
