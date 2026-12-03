@@ -544,7 +544,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 
 html.htc #cur { opacity: 0 !important; }
 /* 30.11.: auf der Startseite am Computer keine Umschaltung en/de (auf den anderen Seiten und am Handy bleibt sie) */
-@media (min-width: 701px) { .hsp .top .lang { display: none !important; } } /* am Handy bleibt en/de */ /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
+/* 03.12.: en/de jetzt auch am Computer auf der Startseite wieder sichtbar (vorher: @media (min-width: 701px) { .hsp .top .lang { display: none !important; } }) */ /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
 /* 19.11.: deutsche Seite: Projektseiten, about und kontakt fast schwarz (#070708), weiße Zeichnungen im Negativ, Großansicht im weißen Original */
@@ -1241,7 +1241,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
   }
   document.addEventListener('mouseover', function (e) { dimHover(e, true); });
   document.addEventListener('mouseout', function (e) { dimHover(e, false); });
-  document.addEventListener('focusin', function (e) { dimHover(e, true); });
+  document.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.lang') && !e.target.matches(':focus-visible')) return; dimHover(e, true); }); /* 03.12.: nach dem Klick auf en/de bleibt das Wort nicht im Hover hängen */
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
     var id = (location.hash || '').slice(1) || 'portfolio';
