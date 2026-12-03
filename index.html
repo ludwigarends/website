@@ -590,10 +590,12 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 .hsp .top.blk .hv .w { animation: vib 0.28s linear infinite; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
 .hsp .top .hvo .w, .hsp .top.dim .hv .w { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .hsp .top.blk .hv .w { animation: none; } }
+/* 03.12.: Hover: Buchstaben fallen einzeln etwas nach unten und kippen leicht (Vorbild ana-filipovic.com, schwächer); beim Verlassen steigen sie wieder hoch */
+.w .l { display: inline-block; transition: transform 0.42s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--j, 0) * 28ms); }
+a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { transform: translateY(0.45em) rotate(var(--r, 0deg)); }
+@media (prefers-reduced-motion: reduce) { .w .l { transition: none; } }
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-/* 03.12.: Hover überall zusätzlich mit Unterlinie (auch bei den Kopien der Startseiten-Menüleiste und des Index) */
-a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, .hsp .top.blk .hv .w, #ixh .w { text-decoration: underline !important; text-decoration-thickness: 0.08em !important; text-underline-offset: 0.14em !important; text-decoration-color: currentColor !important; }
 </style>
 
 <div id="app"></div>
@@ -1200,6 +1202,26 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
     fit();
   }
   /* 20.11.: dunkle Kopie der Startseiten-Menüleiste (30 % Schwarz über dem invertierten Effekt) */
+
+  /* 03.12.: Wörter in einzelne Buchstaben zerlegen, damit sie beim Hover einzeln fallen können */
+  function splitL(root) {
+    [].forEach.call((root || document).querySelectorAll('.w:not([data-l])'), function (w) {
+      w.setAttribute('data-l', '1'); var j = 0;
+      [].slice.call(w.childNodes).forEach(function (n) {
+        if (n.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        Array.from(n.nodeValue).forEach(function (ch) {
+          if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return; }
+          var e = document.createElement('span'); e.className = 'l'; e.textContent = ch;
+          e.style.setProperty('--j', j); e.style.setProperty('--r', ((((j * 7 + 3) % 11) - 5) * 2) + 'deg'); j++;
+          f.appendChild(e);
+        });
+        w.replaceChild(f, n);
+      });
+    });
+  }
+  splitL();
+  new MutationObserver(function () { splitL(); }).observe(document.body, { childList: true, subtree: true });
   function topDim() {
     var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'); if (!t) return;
     /* 23.11.: zweite Kopie .blk in reinem Schwarz: zeigt nur das Wort unter der Maus (wie beim Index), das invertierte Original wird dafür ausgeblendet */
