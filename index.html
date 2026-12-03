@@ -590,6 +590,8 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 .hsp .top.blk .hv .w { animation: vib 0.28s linear infinite; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
 .hsp .top .hvo .w, .hsp .top.dim .hv .w { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .hsp .top.blk .hv .w { animation: none; } }
+/* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
+html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
 
 <div id="app"></div>
@@ -1196,6 +1198,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
     /* 23.11.: zweite Kopie .blk in reinem Schwarz: zeigt nur das Wort unter der Maus (wie beim Index), das invertierte Original wird dafür ausgeblendet */
     ['blk', 'dim'].forEach(function (k) {
       var c = t.cloneNode(true); c.classList.add(k); c.setAttribute('aria-hidden', 'true');
+      if (k === 'blk') c.querySelectorAll('a[href="#about"], a[href="#contact"]').forEach(function (e) { e.classList.add('whc'); }); /* 03.12.: about und contact beim Hover weiß, solange die Menüleiste ganz oben steht */
       c.querySelectorAll('*').forEach(function (e) { ['data-index', 'data-lang', 'data-fk', 'href', 'id', 'aria-controls', 'aria-expanded', 'aria-pressed'].forEach(function (a) { e.removeAttribute(a); }); if (e.matches('a, button')) e.tabIndex = -1; });
       t.parentNode.insertBefore(c, t.nextSibling);
     });
