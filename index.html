@@ -595,6 +595,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
 @keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
+.ulh { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 03.12.: Linie wie beim Ot-Hoffmann-Link */
 @media (min-width: 701px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -1206,17 +1207,29 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
   /* 20.11.: dunkle Kopie der Startseiten-Menüleiste (30 % Schwarz über dem invertierten Effekt) */
 
   /* 03.12.: Wörter in einzelne Buchstaben zerlegen, damit sie beim Hover einzeln fallen können */
+  /* 03.12.: Unterstrich wie beim Ot-Hoffmann-Link: Linie als Hintergrund am Link bzw. an einer Hülle um den Titel, sie bleibt beim Hover ruhig liegen */
+  function ulHost(w) {
+    var chain = [], top = null;
+    for (var u = w, d = 0; u && d < 4; u = u.parentElement, d++) { if (/underline/.test(getComputedStyle(u).textDecorationLine)) { chain.push(u); top = u; } }
+    if (!top) return;
+    chain.forEach(function (u) { u.style.textDecorationLine = 'none'; });
+    var host = top === w ? w.parentElement : top;
+    if (!host || host.hasAttribute('data-ulh')) return;
+    if (getComputedStyle(host).display !== 'inline') {
+      var wr = document.createElement('span'); while (host.firstChild) wr.appendChild(host.firstChild); host.appendChild(wr); host.setAttribute('data-ulh', '1'); host = wr;
+    }
+    host.setAttribute('data-ulh', '1'); host.classList.add('ulh');
+  }
   function splitL(root) {
     [].forEach.call((root || document).querySelectorAll('.w:not([data-l])'), function (w) {
       w.setAttribute('data-l', '1'); var j = 0;
-      var ul = null; for (var u = w, d = 0; u && d < 4; u = u.parentElement, d++) { var us = getComputedStyle(u); if (/underline/.test(us.textDecorationLine)) { ul = us; break; } } /* 03.12.: unterstrichene Wörter (Überschriften, Links im Text) bekommen den Unterstrich direkt an jeden Buchstaben, damit er bleibt und sie trotzdem wackeln */
+      ulHost(w); /* 03.12.: unterstrichene Wörter bekommen eine ruhige Linie wie bei Ot Hoffmann, die Buchstaben wackeln darüber */
       [].slice.call(w.childNodes).forEach(function (n) {
         if (n.nodeType !== 3) return;
         var f = document.createDocumentFragment();
         Array.from(n.nodeValue).forEach(function (ch) {
           if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return; }
           var e = document.createElement('span'); e.className = 'l'; e.textContent = ch;
-          if (ul) { e.style.textDecorationLine = 'underline'; e.style.textDecorationThickness = ul.textDecorationThickness; e.style.textUnderlineOffset = ul.textUnderlineOffset; e.style.textDecorationColor = 'currentColor'; }
           e.style.setProperty('--j', j); e.style.setProperty('--r', ((j % 2 ? 1 : -1) * (4 + (j * 3) % 5)) + 'deg'); e.style.setProperty('--y', ((j % 2 ? -1 : 1) * (0.018 + ((j * 5) % 3) * 0.007)).toFixed(3) + 'em'); j++;
           f.appendChild(e);
         });
