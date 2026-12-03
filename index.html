@@ -598,6 +598,7 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 /* 03.12.: Index ohne Linien zwischen den einzelnen Zeilen (Linie oben und unten bleibt) */
 .ix li + li, html .ix li + li { border-top: 0 !important; }
 .ix ol, html .ix ol { border-top: 0 !important; } /* 03.12.: oberste Linie beim Index auch weg (unten bleibt) */
+@media (min-width: 701px) { .ix .iy { text-align: right; padding-right: var(--ixr, 0px); } } /* 03.12.: Jahreszahlen rechtsbündig unter dem Ende von „ludwig arends“ */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
@@ -806,7 +807,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
     if (f && l) {
       var a = (f.firstElementChild || f).getBoundingClientRect().left, z = l.getBoundingClientRect().right, w = z - a;
       if (window.innerWidth < 700) { a = parseFloat(getComputedStyle(t).paddingLeft) || f.getBoundingClientRect().left; a = f.getBoundingClientRect().left; w = window.innerWidth - 2 * a; ix.style.removeProperty('--ixc'); }
-      else ix.style.setProperty('--ixc', Math.max(0, Math.round(pf.getBoundingClientRect().left - a)) + 'px');
+      else { ix.style.setProperty('--ixc', Math.max(0, Math.round(pf.getBoundingClientRect().left - a)) + 'px'); ix.style.setProperty('--ixr', Math.max(0, Math.round(pf.getBoundingClientRect().left - (f.firstElementChild || f).getBoundingClientRect().right)) + 'px'); } /* 03.12.: --ixr = Abstand vom Ende von „ludwig arends“ bis „index“ */
       ix.style.left = Math.round(a) + 'px'; ix.style.right = 'auto'; ix.style.width = Math.round(w) + 'px';
     }
     ix.style.setProperty('--ixmax', (tp + 24 + 40) + 'px');
@@ -1431,7 +1432,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
       parts.forEach(function (t) {
         var r = t.getBoundingClientRect(), cs = getComputedStyle(t), sp = document.createElement('span');
         sp.innerHTML = t.innerHTML;
-        ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'fontFeatureSettings', 'fontVariantNumeric', 'wordSpacing', 'paddingTop', 'paddingLeft', 'textAlign'].forEach(function (k) { sp.style[k] = cs[k]; });
+        ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'fontFeatureSettings', 'fontVariantNumeric', 'wordSpacing', 'paddingTop', 'paddingLeft', 'paddingRight', 'textAlign', 'boxSizing'].forEach(function (k) { sp.style[k] = cs[k]; });
         sp.style.width = Math.ceil(r.width) + 'px';
         sp.style.transform = 'translate3d(' + r.left + 'px,' + r.top + 'px,0)';
         hx.appendChild(sp);
