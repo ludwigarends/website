@@ -593,7 +593,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 /* 03.12.: Hover: jeder Buchstabe dreht sich beim Zittern etwas um sich selbst (Versuch); Fallen/Hochgehen wieder entfernt */
 .w .l { display: inline-block; transform-origin: 50% 55%; }
 a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
-@keyframes lrot { 0% { transform: rotate(0deg); } 25% { transform: rotate(var(--r, 6deg)); } 75% { transform: rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: rotate(0deg); } }
+@keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -1215,7 +1215,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
         Array.from(n.nodeValue).forEach(function (ch) {
           if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return; }
           var e = document.createElement('span'); e.className = 'l'; e.textContent = ch;
-          e.style.setProperty('--j', j); e.style.setProperty('--r', ((j % 2 ? 1 : -1) * (4 + (j * 3) % 5)) + 'deg'); j++;
+          e.style.setProperty('--j', j); e.style.setProperty('--r', ((j % 2 ? 1 : -1) * (4 + (j * 3) % 5)) + 'deg'); e.style.setProperty('--y', ((j % 2 ? -1 : 1) * (0.04 + ((j * 5) % 3) * 0.015)).toFixed(3) + 'em'); j++;
           f.appendChild(e);
         });
         w.replaceChild(f, n);
