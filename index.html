@@ -595,6 +595,8 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
 @keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
+/* 03.12.: Index ohne Linien zwischen den einzelnen Zeilen (Linie oben und unten bleibt) */
+.ix li + li, html .ix li + li { border-top: 0 !important; }
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
@@ -1208,14 +1210,15 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
   function splitL(root) {
     [].forEach.call((root || document).querySelectorAll('.w:not([data-l])'), function (w) {
       w.setAttribute('data-l', '1'); var j = 0;
-      for (var u = w, d = 0; u && d < 4; u = u.parentElement, d++) { if (/underline/.test(getComputedStyle(u).textDecorationLine)) return; } /* 03.12.: unterstrichene Wörter (Titel, Links im Text) nicht zerlegen, sonst verschwindet der Unterstrich */
+      var ul = null; for (var u = w, d = 0; u && d < 4; u = u.parentElement, d++) { var us = getComputedStyle(u); if (/underline/.test(us.textDecorationLine)) { ul = us; break; } } /* 03.12.: unterstrichene Wörter (Überschriften, Links im Text) bekommen den Unterstrich direkt an jeden Buchstaben, damit er bleibt und sie trotzdem wackeln */
       [].slice.call(w.childNodes).forEach(function (n) {
         if (n.nodeType !== 3) return;
         var f = document.createDocumentFragment();
         Array.from(n.nodeValue).forEach(function (ch) {
           if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return; }
           var e = document.createElement('span'); e.className = 'l'; e.textContent = ch;
-          e.style.setProperty('--j', j); e.style.setProperty('--r', ((j % 2 ? 1 : -1) * (4 + (j * 3) % 5)) + 'deg'); e.style.setProperty('--y', ((j % 2 ? -1 : 1) * (0.04 + ((j * 5) % 3) * 0.015)).toFixed(3) + 'em'); j++;
+          if (ul) { e.style.textDecorationLine = 'underline'; e.style.textDecorationThickness = ul.textDecorationThickness; e.style.textUnderlineOffset = ul.textUnderlineOffset; e.style.textDecorationColor = 'currentColor'; }
+          e.style.setProperty('--j', j); e.style.setProperty('--r', ((j % 2 ? 1 : -1) * (4 + (j * 3) % 5)) + 'deg'); e.style.setProperty('--y', ((j % 2 ? -1 : 1) * (0.018 + ((j * 5) % 3) * 0.007)).toFixed(3) + 'em'); j++;
           f.appendChild(e);
         });
         w.replaceChild(f, n);
