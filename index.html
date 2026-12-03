@@ -595,6 +595,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
 @keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
+.ctbox { position: fixed; z-index: 2; pointer-events: auto; background: transparent; } /* 03.12.: Fläche um die Menüleiste der Kontaktseite, über dem Zeichenblatt, unter den Links */
 .ulh { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 03.12.: Linie wie beim Ot-Hoffmann-Link */
 @media (min-width: 701px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
@@ -1207,6 +1208,19 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
   /* 20.11.: dunkle Kopie der Startseiten-Menüleiste (30 % Schwarz über dem invertierten Effekt) */
 
   /* 03.12.: Wörter in einzelne Buchstaben zerlegen, damit sie beim Hover einzeln fallen können */
+  /* 03.12.: Kontaktseite: unsichtbare Fläche um die Menüleiste (40 px rundherum, wie auf der Startseite); dort wird nicht gezeichnet, statt des Stifts kommt der normale Pfeil */
+  function ctBox() {
+    var w = document.querySelector('.wrap.ctp'), old = document.querySelector('.ctbox');
+    if (!w || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) { if (old) old.remove(); return; }
+    var t = w.querySelector('.top'); if (!t) return;
+    var m1 = t.querySelector('span a') || t.firstElementChild, nl = [].filter.call(t.querySelectorAll('.nav > *, .nav a, .nav button, .lang button'), function (x) { return x.getClientRects().length; }), m2 = nl.length ? nl[nl.length - 1] : null;
+    if (!m1 || !m2) return;
+    var b = old; if (!b || b.parentNode !== w) { if (b) b.remove(); b = document.createElement('div'); b.className = 'ctbox'; b.setAttribute('aria-hidden', 'true'); w.insertBefore(b, w.firstChild); }
+    var r1 = m1.getBoundingClientRect(), r2 = m2.getBoundingClientRect(), near = 40, x0 = r1.left - near, y0 = Math.min(r1.top, r2.top) - near;
+    var st = 'left:' + Math.round(x0) + 'px;top:' + Math.round(y0) + 'px;width:' + Math.round(r2.right + near - x0) + 'px;height:' + Math.round(Math.max(r1.bottom, r2.bottom) + near - y0) + 'px';
+    if (b.getAttribute('style') !== st) b.setAttribute('style', st);
+  }
+  window.addEventListener('resize', ctBox); window.addEventListener('scroll', ctBox, { passive: true });
   /* 03.12.: Unterstrich wie beim Ot-Hoffmann-Link: Linie als Hintergrund am Link bzw. an einer Hülle um den Titel, sie bleibt beim Hover ruhig liegen */
   function ulHost(w) {
     var chain = [], top = null;
@@ -1238,7 +1252,8 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
     });
   }
   splitL();
-  new MutationObserver(function () { splitL(); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(function () { splitL(); ctBox(); }).observe(document.body, { childList: true, subtree: true });
+  ctBox();
   function topDim() {
     var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'); if (!t) return;
     /* 23.11.: zweite Kopie .blk in reinem Schwarz: zeigt nur das Wort unter der Maus (wie beim Index), das invertierte Original wird dafür ausgeblendet */
