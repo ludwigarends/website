@@ -895,7 +895,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
     if (h1 > -1 && h2 > -1) { var ht = HO[h1]; HO[h1] = HO[h2]; HO[h2] = ht; }
     var h3 = hp.indexOf('student-housing'), h4 = hp.indexOf('renaissance-theater'); /* 19.11.: student housing and renaissance theater swapped on the home page */
     if (h3 > -1 && h4 > -1) { var hu = HO[h3]; HO[h3] = HO[h4]; HO[h4] = hu; }
-    var h5 = HO.findIndex(function (p) { return p.id === 'cascading-water'; }), h6 = HO.findIndex(function (p) { return p.id === 'bda-galerie-berlin'; }); /* 03.12.: cascading water and bda galerie berlin swapped on the home page */
+    var h5 = HO.findIndex(function (p) { return p.id === 'prototype'; }), h6 = HO.findIndex(function (p) { return p.id === 'bda-galerie-berlin'; }); /* 03.12.: prototype and bda galerie berlin swapped on the home page */
     if (h5 > -1 && h6 > -1) { var hv = HO[h5]; HO[h5] = HO[h6]; HO[h6] = hv; }
     var cells = HO.map(function (p, i) {
       return '<a class="vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : '')) + '" href="#' + p.id + '" data-ht="' + String(p.t + ', ' + p.y).replace(/"/g, '&quot;') + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t) : ph(p.kind, i + 1, p.ar)) + '<span class="cap">' + words(p.t + ', ' + p.y) + '</span></a>';
