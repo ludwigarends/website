@@ -592,6 +592,8 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 @media (prefers-reduced-motion: reduce) { .hsp .top.blk .hv .w { animation: none; } }
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+/* 03.12.: Hover überall zusätzlich mit Unterlinie (auch bei den Kopien der Startseiten-Menüleiste und des Index) */
+a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, .hsp .top.blk .hv .w, #ixh .w { text-decoration: underline !important; text-decoration-thickness: 0.08em !important; text-underline-offset: 0.14em !important; text-decoration-color: currentColor !important; }
 </style>
 
 <div id="app"></div>
