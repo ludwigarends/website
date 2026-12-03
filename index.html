@@ -592,7 +592,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 @media (prefers-reduced-motion: reduce) { .hsp .top.blk .hv .w { animation: none; } }
 /* 03.12.: Hover: Buchstaben fallen einzeln etwas nach unten und kippen leicht (Vorbild ana-filipovic.com, schwächer); beim Verlassen steigen sie wieder hoch */
 .w .l { display: inline-block; transition: transform 0.42s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--j, 0) * 28ms); }
-a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { transform: translateY(0.45em) rotate(var(--r, 0deg)); }
+a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { transform: translateY(-0.45em) rotate(var(--r, 0deg)); } /* 03.12.: nach oben statt nach unten */
 @media (prefers-reduced-motion: reduce) { .w .l { transition: none; } }
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -1207,6 +1207,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
   function splitL(root) {
     [].forEach.call((root || document).querySelectorAll('.w:not([data-l])'), function (w) {
       w.setAttribute('data-l', '1'); var j = 0;
+      for (var u = w, d = 0; u && d < 4; u = u.parentElement, d++) { if (/underline/.test(getComputedStyle(u).textDecorationLine)) return; } /* 03.12.: unterstrichene Wörter (Titel, Links im Text) nicht zerlegen, sonst verschwindet der Unterstrich */
       [].slice.call(w.childNodes).forEach(function (n) {
         if (n.nodeType !== 3) return;
         var f = document.createDocumentFragment();
