@@ -596,6 +596,8 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 @keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
 .ctbox { position: fixed; z-index: 2; pointer-events: auto; background: transparent; } /* 03.12.: Fläche um die Menüleiste der Kontaktseite, über dem Zeichenblatt, unter den Links */
+.ulh, .ulh * { text-decoration-line: none !important; }
+.ulh svg.ar.u rect { display: none; } /* 06.12.: der Pfeil hat einen eigenen eingezeichneten Strich; unter der ruhigen Linie fällt er weg, sonst sind es zwei Linien */
 .ulh { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 03.12.: Linie wie beim Ot-Hoffmann-Link */
 @media (min-width: 701px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
