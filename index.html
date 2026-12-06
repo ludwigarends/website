@@ -135,8 +135,8 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .gs-item { flex: none; height: calc(var(--h) * var(--sh)); margin-top: calc(var(--mt) * var(--sh)); margin-left: calc(var(--g) * var(--sh)); }
 .gs-item .zoom, .gs-item .ph { width: auto; height: 100%; }
 .gs-item.gs-q { height: auto; width: calc(0.62 * var(--sh)); margin-top: 0; align-self: center; margin-left: calc(0.32 * var(--sh)); margin-right: calc(0.32 * var(--sh)); }
-.gs-q blockquote { margin: 0; font-size: 18px; line-height: 1.35; text-align: left; hyphens: auto; }
-.gs-q cite { display: block; margin-top: 1.1em; font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.gs-q blockquote { margin: 0; font-size: 18px; line-height: 1.35; text-align: center; hyphens: auto; } /* 06.12.: Zitat mittig (vorher linksbündig) */
+.gs-q cite { display: block; margin-top: 1.1em; font-style: normal; font-size: 0.85rem; color: var(--muted); text-align: center; }
 /* 19.11.: source of the quote as a link to the interview, in the text colour (white on the dark page), underlined, lowercase like all links */
 .gs-q cite a { color: var(--fg); text-transform: lowercase; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .gs-q cite a .w { text-decoration: none; }
