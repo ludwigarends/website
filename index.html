@@ -1516,10 +1516,10 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
       var B = Math.max(170, Math.min(320, window.innerWidth * 0.182)), /* 06.12.: Vorschaubilder im Index ca. 40 % größer (vorher 120–230 px, 13 % der Fensterbreite) */ ar = c.crop || ((c.w && c.h) ? c.w / c.h : 1);
       var w = B * Math.sqrt(ar), h = B / Math.sqrt(ar);
       if (c.crop) { w = B * c.crop; h = B; } /* 06.12.: gleiche Höhe wie das Quadrat vorher, nur schmaler */
-      var mr = tr.right; [].forEach.call(document.querySelectorAll('.ix .it'), function (it) { var ww = it.querySelectorAll('.w'); if (ww.length) mr = Math.max(mr, ww[ww.length - 1].getBoundingClientRect().right); }); /* right of the longest title, so no title is ever covered */
-      var x = mr + 18 + (c.i % 3) * 6, y = r.top - h * 0.18 + ((c.i % 2) ? 6 : -4);
-      var room = window.innerWidth - 12 - x; /* never over the text: shrink instead of moving left */
+      var ml = r.left; [].forEach.call(document.querySelectorAll('.ix .iy'), function (iy) { var rg = document.createRange(); rg.selectNodeContents(iy); ml = Math.min(ml, rg.getBoundingClientRect().left); }); /* 06.12.: Vorschau links neben der Liste statt rechts: linke Kante der Jahreszahlen */
+      var room = ml - 18 - 12; /* never over the text: shrink instead of moving right */
       if (w > room && room > 40) { var k = room / w; w *= k; h *= k; }
+      var x = ml - 18 - (c.i % 3) * 6 - w, y = r.top - h * 0.18 + ((c.i % 2) ? 6 : -4);
       if (y + h > window.innerHeight - 12) y = window.innerHeight - 12 - h;
       var ixr = document.getElementById('ix'); if (ixr) y = Math.max(y, ixr.getBoundingClientRect().top + 4);
       if (y < 12) y = 12;
