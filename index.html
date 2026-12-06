@@ -601,7 +601,8 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 .ulh { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 03.12.: Linie wie beim Ot-Hoffmann-Link */
 @media (min-width: 701px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
-html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+/* 06.12.: Startseite: Hover-Farbe (Menüleiste und Index) je nach Helligkeit des Bildes dahinter: auf dunklem Grund weiß, sonst schwarz (ersetzt die feste Regel „about/contact ganz oben weiß“) */
+.hsp .top.blk .hw, .hsp .top.blk .hw .w, html.home #ixh > span.hw, html.home #ixh > span.hw .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 </style>
 
 <div id="app"></div>
@@ -1261,16 +1262,57 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
     /* 23.11.: zweite Kopie .blk in reinem Schwarz: zeigt nur das Wort unter der Maus (wie beim Index), das invertierte Original wird dafür ausgeblendet */
     ['blk', 'dim'].forEach(function (k) {
       var c = t.cloneNode(true); c.classList.add(k); c.setAttribute('aria-hidden', 'true');
-      if (k === 'blk') c.querySelectorAll('a[href="#about"], a[href="#contact"]').forEach(function (e) { e.classList.add('whc'); }); /* 03.12.: about und contact beim Hover weiß, solange die Menüleiste ganz oben steht */
+      /* 06.12.: feste Regel „about/contact ganz oben weiß“ ersetzt durch Messung in hwMenu() */
       c.querySelectorAll('*').forEach(function (e) { ['data-index', 'data-lang', 'data-fk', 'href', 'id', 'aria-controls', 'aria-expanded', 'aria-pressed'].forEach(function (a) { e.removeAttribute(a); }); if (e.matches('a, button')) e.tabIndex = -1; });
       t.parentNode.insertBefore(c, t.nextSibling);
     });
   }
+  /* 06.12.: Helligkeit des Startseiten-Bildes hinter einem Rechteck messen (0 = schwarz, 1 = weiß); null, wenn kein Bild dahinter ist */
+  var LUMC = {};
+  function lumData(im) {
+    var k = im.currentSrc || im.src; if (LUMC[k]) return LUMC[k];
+    if (!im.complete || !im.naturalWidth) return null;
+    try {
+      var sc = Math.min(1, 240 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * sc)), h = Math.max(1, Math.round(im.naturalHeight * sc));
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h; var x = cv.getContext('2d'); x.drawImage(im, 0, 0, w, h);
+      var d = x.getImageData(0, 0, w, h).data, L = new Float32Array(w * h);
+      function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      for (var i = 0; i < w * h; i++) L[i] = 0.2126 * lin(d[i * 4]) + 0.7152 * lin(d[i * 4 + 1]) + 0.0722 * lin(d[i * 4 + 2]);
+      return (LUMC[k] = { w: w, h: h, L: L, nw: im.naturalWidth, nh: im.naturalHeight });
+    } catch (err) { return null; }
+  }
+  function lumAt(x, y, rad) {
+    var els = document.elementsFromPoint(x, y), im = null;
+    for (var i = 0; i < els.length; i++) { if (els[i].tagName === 'IMG' && els[i].closest('.vc, .vend')) { im = els[i]; break; } }
+    if (!im) return null;
+    var D = lumData(im); if (!D) return null;
+    var r = im.getBoundingClientRect(), cs = getComputedStyle(im), op = (cs.objectPosition || '50% 50%').split(' ');
+    var sc = Math.max(r.width / D.nw, r.height / D.nh), dw = D.nw * sc, dh = D.nh * sc;
+    var px = parseFloat(op[0]) / 100, py = parseFloat(op[1] || '50%') / 100; if (isNaN(px)) px = 0.5; if (isNaN(py)) py = 0.5;
+    var ox = r.left + (r.width - dw) * px, oy = r.top + (r.height - dh) * py, f = D.w / dw;
+    var u0 = Math.floor((x - rad - ox) * f), u1 = Math.ceil((x + rad - ox) * f), v0 = Math.floor((y - rad - oy) * f), v1 = Math.ceil((y + rad - oy) * f), s = 0, n = 0;
+    for (var v = Math.max(0, v0); v <= Math.min(D.h - 1, v1); v++) for (var u = Math.max(0, u0); u <= Math.min(D.w - 1, u1); u++) { s += D.L[v * D.w + u]; n++; }
+    return n ? s / n : null;
+  }
+  function lumRect(rc) {
+    var blur = document.body.classList.contains('ixopen') ? 14 : 0, rad = rc.height / 2 + blur, s = 0, n = 0;
+    for (var i = 0; i < 5; i++) { var v = lumAt(rc.left + rc.width * (i + 0.5) / 5, rc.top + rc.height / 2, rad); if (v != null) { s += v; n++; } }
+    return n ? s / n : null;
+  }
+  function wantWhite(rc) { var L = lumRect(rc); return L != null && L < 0.179; } /* gleicher Kontrast zu Schwarz und Weiß bei L = 0,179 */
+  function hwMenu() {
+    if (!document.documentElement.classList.contains('home')) return;
+    var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), b = t && t.parentNode.querySelector('.top.blk'); if (!b) return;
+    var orig = t.querySelectorAll('a, button'), cp = b.querySelectorAll('a, button');
+    [].forEach.call(cp, function (c, i) { if (c.classList.contains('hv') && orig[i]) c.classList.toggle('hw', wantWhite(orig[i].getBoundingClientRect())); else c.classList.remove('hw'); });
+  }
+  window.addEventListener('scroll', function () { hwMenu(); }, { passive: true });
   function dimHover(e, on) {
     var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a, .hsp .top:not(.dim):not(.blk) button'); if (!a) return;
     var t = a.closest('.top'), i = Array.prototype.indexOf.call(t.querySelectorAll('a, button'), a);
     a.classList.toggle('hvo', on);
     ['.top.dim', '.top.blk'].forEach(function (q) { var d = t.parentNode.querySelector(q), b = d && d.querySelectorAll('a, button')[i]; if (b) b.classList.toggle('hv', on); });
+    hwMenu();
   }
   document.addEventListener('mouseover', function (e) { dimHover(e, true); });
   document.addEventListener('mouseout', function (e) { dimHover(e, false); });
@@ -1463,6 +1505,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
         ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight', 'fontFeatureSettings', 'fontVariantNumeric', 'wordSpacing', 'paddingTop', 'paddingLeft', 'textAlign'].forEach(function (k) { sp.style[k] = cs[k]; });
         sp.style.width = Math.ceil(r.width) + 'px';
         sp.style.transform = 'translate3d(' + r.left + 'px,' + r.top + 'px,0)';
+        if (document.documentElement.classList.contains('home') && wantWhite(t.getBoundingClientRect())) sp.classList.add('hw'); /* 06.12.: auf der Startseite weiß, wenn das Bild dahinter dunkel ist */
         hx.appendChild(sp);
       });
       if (hov) hov.classList.remove('ixhov'); hov = a; a.classList.add('ixhov');
