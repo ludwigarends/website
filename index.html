@@ -1470,7 +1470,7 @@ html.attop .hsp .top.blk a.whc, html.attop .hsp .top.blk a.whc .w { color: #fff 
     }
     function show(a, c) {
       var r = a.getBoundingClientRect(), t = a.querySelector('.it') || a, ws = t.querySelectorAll('.w'), tr = ws.length ? (function () { var f = ws[0].getBoundingClientRect(), l = ws[ws.length - 1].getBoundingClientRect(); return { right: l.right, width: l.right - f.left }; })() : t.getBoundingClientRect();
-      var B = Math.max(120, Math.min(230, window.innerWidth * 0.13)), ar = c.crop || ((c.w && c.h) ? c.w / c.h : 1);
+      var B = Math.max(170, Math.min(320, window.innerWidth * 0.182)), /* 06.12.: Vorschaubilder im Index ca. 40 % größer (vorher 120–230 px, 13 % der Fensterbreite) */ ar = c.crop || ((c.w && c.h) ? c.w / c.h : 1);
       var w = B * Math.sqrt(ar), h = B / Math.sqrt(ar);
       if (c.crop) { w = B * c.crop; h = B; } /* 06.12.: gleiche Höhe wie das Quadrat vorher, nur schmaler */
       var mr = tr.right; [].forEach.call(document.querySelectorAll('.ix .it'), function (it) { var ww = it.querySelectorAll('.w'); if (ww.length) mr = Math.max(mr, ww[ww.length - 1].getBoundingClientRect().right); }); /* right of the longest title, so no title is ever covered */
