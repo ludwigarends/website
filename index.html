@@ -608,6 +608,99 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 <div id="app"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="neg" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="1.03"/><feFuncG type="linear" slope="1.03"/><feFuncB type="linear" slope="1.03"/></feComponentTransfer><feComponentTransfer><feFuncR type="linear" slope="-0.970980" intercept="1"/><feFuncG type="linear" slope="-0.970980" intercept="1"/><feFuncB type="linear" slope="-0.967059" intercept="1"/></feComponentTransfer></filter></svg>
 
+<style>
+/* 06.12./07.12. Test: Projektseite am Computer nach archundkrach.de – Menüleiste oben wie auf der Startseite (18 px),
+   links von „ludwig arends“ fest die Infos zum Projekt, ab „ludwig arends“ bis zum rechten Rand scrollen die Bilder frei angeordnet; weiß. */
+html.splp, html.splp body { background: #fff; }
+html.splp body { padding: 0 !important; overflow-x: clip; }
+html.splp { overflow-x: clip; }
+html.splp .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+html.splp .wrap > .top:not(.dim):not(.blk) { position: fixed; top: 0; left: 0; right: 0; z-index: 40; margin: 0; padding: clamp(28px, 4vw, 64px) 0 18px; background: transparent; mix-blend-mode: difference; pointer-events: none; } /* 07.12.: kein weißer Balken, Menüleiste liegt im Vordergrund über Text und Bildern, invertiert wie auf der Startseite */
+html.splp .wrap > .top:not(.dim):not(.blk), html.splp .wrap > .top:not(.dim):not(.blk) .w { color: #fff !important; }
+html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):not(.blk) button { pointer-events: auto; }
+.ak { --ax: calc(50vw - 136px); --gw: calc(100vw - var(--ax) - 1.8vw); --mt: calc(clamp(28px, 4vw, 64px) + 18px * 1.1 + 18px + 40px); position: relative; color: #000; background: #fff; font-size: 18px; font-weight: 500; line-height: 1.35; }
+.ak a { color: inherit; }
+.akl { position: fixed; top: 0; left: 0; bottom: 0; width: calc(var(--ax) - 40px); padding: var(--mt) 0 clamp(14px, 1.6vw, 26px) 1.8vw; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; z-index: 1; animation: akIn 0.5s ease both; }
+.akl::-webkit-scrollbar { display: none; }
+.akt { margin-top: 0; }
+.ak h1, .ak .aks, .ak .akl2, .ak .akb p, .ak .aq blockquote, .ak .aq cite, .akv { font-size: 15px; font-weight: 500; line-height: 1.35; } /* 07.12.: Text auf der Projektseite kleiner (Menüleiste bleibt 18 px) */
+.ak h1 { margin: 0; }
+.ak .aks { margin: 0; }
+.ak .akl2 { margin: 1.35em 0 0; }
+.ak .akl2 span { display: block; }
+.ak .akb { margin-top: 1.35em; }
+.ak .akb p { margin: 0 0 1em; text-align: justify; text-align-last: left; hyphens: auto; }
+.ak .aq { margin: 1.35em 0 0; }
+.ak .aq blockquote { margin: 0; }
+.ak .aq cite { display: block; margin-top: 0.4em; font-style: normal; }
+.akp { display: inline-block; margin-top: 1.6em; width: 44px; color: #000; transition: transform 0.25s cubic-bezier(.2,.75,.15,1); }
+.akp svg { display: block; width: 100%; height: auto; }
+.akp:hover, .akp:focus-visible { transform: translateX(6px); outline: none; }
+.akv { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 48px; }
+.akv a { text-decoration: none; display: inline-flex; align-items: center; gap: 0.35em; }
+.akv .ar { width: 0.95em; height: auto; }
+.ak footer { position: static; margin: 10px 0 0; padding: 0; display: flex; justify-content: space-between; font-size: 12px; }
+.akr { margin-left: var(--ax); width: var(--gw); padding: var(--mt) 0 clamp(14px, 1.6vw, 26px); animation: akIn 0.5s ease 0.08s both; }
+.ff { position: relative; }
+.ff .fi { position: absolute; display: block; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+.ff .im, .ff video { display: block; width: 100%; height: auto; max-width: none; }
+@keyframes akIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .akl, .akr { animation: none; } }
+/* 13.12. Test: Menüleiste auf der Handy-Projektseite so groß wie der Text (15 px), eine Zeile: ludwig arends links, index … de rechts */
+@media (max-width: 700px) {
+  html.akmp .wrap > .top { font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: nowrap; line-height: 1.35; }
+  html.akmp .wrap > .top .nav { width: auto; justify-content: flex-end; gap: 0 0.6em !important; }
+  /* 13.12.: Menüleiste bleibt beim Scrollen oben stehen, weiß hinterlegt (über die ganze Breite) */
+  html.akmp .wrap { padding-top: 0; }
+  html.akmp .wrap > .top { position: sticky; top: 0; z-index: 30; background: #fff; margin: 0 calc(-1 * var(--gut)); padding: clamp(28px, 4vw, 64px) var(--gut) 14px; }
+  html.akmp .akm { margin-top: 24px; } /* 13.12.: Titel auf derselben Höhe wie die Überschrift auf about */
+  html.akmp .akp { display: none; } /* 13.12.: am Handy kein Pfeil unter den Links */
+  html.akmp .ak h1 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 13.12.: Projekttitel unterstrichen, Linie wie bei den anderen Unterstreichungen (.ulh) */
+  /* 13.12.: about und contact am Handy wie die Projektseite: Text 15 px, Ränder 10 px (gilt über html.akmp), Menüleiste 15 px oben fest und weiß */
+  html.akmp .about h2, html.akmp .about .lead, html.akmp .about .item, html.akmp .about p, html.akmp .mail, html.akmp .mail button, html.akmp .cband .cm, html.akmp .cband .cr, html.akmp .card .addr, html.akmp .card .addr a, html.akmp .card .addr button { font-size: 15px; line-height: 1.35; }
+  html.akmp .about { margin-top: 26px; }
+  html.akmp .card { margin-top: 26px; }
+  html.akmp .card .addr { padding-left: 0; padding-right: 0; }
+  html.akmp .card .am { padding-left: 0; padding-right: 0; }
+  /* 13.12.: contact am Handy: Zeichenfläche füllt die Seite, ganz unten die 4 Farbkreise und „new“ waagerecht, darunter Mail und share artwork */
+  html.akmp .wrap.ctp { min-height: 100svh; }
+  html.akmp .wrap.ctp .card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin-bottom: 0; }
+  html.akmp .wrap.ctp .card .board { flex: 1 1 auto; min-height: 200px; }
+  html.akmp .wrap.ctp .pal { left: 0; right: auto; bottom: 0; flex-direction: row; align-items: center; gap: 14px; }
+  /* 13.12.: Farbkreise am Handy: kein grauer Tipp-Kasten von iOS und kein eckiger Fokus-Rahmen beim Antippen; der Ring um den gewählten Kreis ist ein runder Schatten statt outline (sieht gleich aus, flackert nicht) */
+  html.akmp .wrap.ctp .pal button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  html.akmp .wrap.ctp .pal .cs, html.akmp .wrap.ctp .pal .cs:focus, html.akmp .wrap.ctp .pal .cs:focus-visible { outline: none !important; transition: none; }
+  html.akmp .wrap.ctp .pal .cs[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+  html.akmp .wrap.ctp { overflow-x: visible; } html.akmp, html.akmp body { overflow-x: clip; } /* 13.12.: Ring um den ersten Kreis wurde links abgeschnitten (Seitenrand schnitt ab); jetzt schneidet erst der Bildschirmrand ab */
+  html.akmp .wrap.ctp .pal .cc { margin: 0 0 0 4px; font-size: 15px; }
+  html.akmp .wrap.ctp .card .addr { padding: 22px 0 0; }
+  html.akmp .wrap.ctp footer { margin-top: 22px; }
+  footer.g2, .vcopy { display: none !important; } /* 13.12.: am Handy auf allen Seiten keine Zeile „©2026 ludwig arends / all rights reserved“ (nur ausgeblendet, Code bleibt) */
+  html.akmp .wrap.ctp .card { padding-bottom: max(60px, calc(28px + env(safe-area-inset-bottom, 0px))); } /* 13.12.: Kreise, Mail und share artwork höher, damit sie nicht in der Rundung des iPhone-Bildschirms liegen */
+  html.akmp { --gut: 14px; }
+  html.akmp .about > .left { padding-right: 0; } /* 13.12.: rechter Rand so groß wie der linke (10 px) */
+  html.home { --gut: 14px; } /* 13.12.: Startseite am Handy mit denselben Rändern wie die Projektseiten; danach Ränder überall 10 → 14 px */ /* 13.12.: Ränder links und rechts so groß wie der Abstand zwischen den Bildern (10 px) */
+  /* 13.12.: Index auf der Handy-Projektseite in derselben Schriftgröße (15 px) */
+  html.home .ix a, html.akmp .ix a { font-size: 15px; grid-template-columns: 3.4em 1fr; line-height: 1.35; }
+  /* 13.12.: Startseite am Handy: Menüleiste und Projekttitel auf den Bildern ebenfalls 15 px, Menüleiste in einer Zeile (ludwig arends links, Rest rechts) */
+  html.home .hsp .top, html.home .hsp .top .nav > *, html.home .hsp .top .lang button, html.home .hsp .top > span:first-child a { line-height: 1.35 !important; } /* 13.12.: gleiche Höhe wie auf den anderen Seiten */
+  html.home .hsp .top { font-size: 15px; display: flex !important; justify-content: space-between; align-items: baseline; flex-wrap: nowrap; }
+  html.home .hsp .top .nav { width: auto; justify-content: flex-end; gap: 0 0.6em !important; }
+  html.home .vc .cap { font-size: 15px; }
+}
+/* 13.12. Test: Projektseite am Handy wie archundkrach.de (Bildschirmaufnahme): oben Titel und Text untereinander, darunter die Bilder
+   in derselben freien, leicht überlappenden Anordnung wie am Computer, nur über die ganze Breite; weiß; Menüleiste wie bisher am Handy. */
+.akm { --ax: 0px; --mt: 0px; margin-top: 40px; }
+.akm .akl { position: static; width: auto; padding: 0; overflow: visible; display: block; }
+.akm .akr { margin-left: 0; width: auto; padding: 48px 0 0; }
+.akm .akp { margin-top: 1.2em; }
+html.dk .akm, .akm { color: #000; background: #fff; }
+.mg .mr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; margin-bottom: 16px; } /* 13.12.: Raster etwas größer: 10/12 → 14/16 px */ /* 13.12.: Raster am Handy wie archundkrach.de */
+.mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 48px 0; }
+.mg .mr.full:first-child { margin-top: 0; }
+.mg .fi { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+.mg .im, .mg video { display: block; width: 100%; height: auto; max-width: none; }
+</style>
 <script>
 (function () {
   var LS = {
@@ -1327,11 +1420,12 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
     var active = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
     document.documentElement.lang = lang;
     document.documentElement.classList.add('noanim'); document.documentElement.classList.toggle('home', route === 'portfolio'); setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
-    document.documentElement.classList.toggle('dk', route !== 'portfolio' && lang === 'de'); /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
+    document.documentElement.classList.toggle('dk', route !== 'portfolio' && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
     var oldTop = document.querySelector('.top:not(.dim):not(.blk)'), oldFs = oldTop ? getComputedStyle(oldTop).fontSize : null;
-    var main = route === 'project' ? project(idx) : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
-    app.innerHTML = '<div class="wrap' + (route === 'portfolio' ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(route) + main + (route === 'portfolio' ? '' : footer()) + '</div>' + ixPanel();
-    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400);
+    var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akmp', !splitWide() && (route === 'project' || route === 'about' || route === 'contact')); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
+    var main = route === 'project' ? (splitWide() ? project(idx) : splitPage(idx, true)) /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
+    app.innerHTML = '<div class="wrap' + (route === 'portfolio' ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(route) + main + (route === 'portfolio' || split ? '' : footer()) + '</div>' + ixPanel();
+    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); }
     document.title = route === 'project' ? P[idx].t + ' – ludwig arends' : route === 'press' ? 'press release – ludwig arends' : 'ludwig arends';
     if (lastRoute !== null && lastRoute !== id) window.scrollTo(0, 0);
     lastRoute = id;
@@ -1619,6 +1713,72 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
   window.addEventListener('scroll', atTop, { passive: true });
   window.addEventListener('hashchange', render);
   if (/[?&]sent=1/.test(location.search)) setTimeout(function () { var n = document.querySelector('#cf .fn'); if (n) n.textContent = ui('fsent'); history.replaceState(null, '', location.pathname + location.hash); }, 300);
+
+  /* 06.12. Test: Projektseite am Computer wie archundkrach.de – links fest alle Infos und der Text, rechts scrollen die Bilder
+     in einer freien, leicht überlappenden Anordnung. Lage, Breite und Abstände der Bilder folgen der Anordnung auf archundkrach.de
+     (Projekt „repairing the forrest“): x, y und Breite in % der Bildspalte; der Abstand nach unten wird auf das Seitenverhältnis
+     von Ludwigs Bildern umgerechnet, damit die Überlappungen gleich bleiben. Nichts wird abgeschnitten. */
+  function splitWide() { return window.innerWidth > 700; }
+  var AK = [[0.0,0.0,51.7,22,91.77],[63.4,28.95,39.9,23,43.52],[54.54,89.13,70.6,25,80.55],[21.74,139.85,51.6,24,52.0],[-4.46,196.77,55.6,27,74.06],[42.78,238.42,65.43,26,91.65],[0.0,328.09,100.0,1,89.65],[53.2,425.21,65.6,2,98.25],[9.85,453.4,36.8,32,53.74],[0.0,536.32,53.7,3,71.57],[36.57,578.83,75.4,4,109.73],[0.0,644.27,38.6,5,41.9],[0.0,705.72,71.7,6,107.36],[62.14,759.15,53.3,7,84.16],[-3.83,805.34,41.5,28,58.6],[42.99,816.07,32.5,29,43.27],[4.63,871.0,100.0,30,41.77],[44.36,917.93,39.8,31,52.99],[1.54,953.38,86.2,20,59.6],[62.1,974.01,41.9,21,62.72],[11.89,1040.72,100.0,8,59.73],[-8.78,1083.44,53.4,9,69.45],[2.84,1150.25,100.0,10,32.79],[24.16,1203.81,100.0,11,69.08],[-12.88,1228.64,47.6,12,57.61],[18.58,1310.5,59.9,13,85.54],[60.56,1414.56,35.0,15,46.63],[-13.09,1417.51,60.3,14,41.52],[23.74,1476.01,50.7,16,68.2],[71.82,1522.42,25.86,33,39.65],[0.0,1562.08,99.8,17,35.79],[-0.83,1626.37,63.6,18,95.26],[56.14,1633.74,39.0,19,58.98]]; /* [x %, y %, Breite %, Ebene, Höhe % im Vorbild] */
+  function splitGallery(items) {
+    var out = [], y = 0, prevH = 0, bottom = 0;
+    items.forEach(function (g, k) {
+      var t = AK[k % AK.length], r = g.w && g.h ? g.h / g.w : 1, w = t[2], h = w * r, x = Math.max(0, Math.min(t[0], 100 - w)); /* 07.12.: Bilder bleiben ganz in ihrer Spalte, nichts ragt raus oder wird abgeschnitten */
+      if (k > 0) {
+        var tp = AK[(k - 1) % AK.length], step = (k % AK.length === 0) ? 1.08 : (t[1] - tp[1]) / tp[4];
+        y = y + step * prevH;
+      }
+      prevH = h; bottom = Math.max(bottom, y + h);
+      var st = ' style="left:' + x.toFixed(2) + '%;top:calc(var(--gw) * ' + (y / 100).toFixed(4) + ');width:' + w.toFixed(2) + '%;z-index:' + t[3] + '"';
+      if (g.video) out.push('<div class="fi"' + st + ' data-zoom="' + g.video + '" data-poster="' + (g.poster || '') + '"><video src="' + g.video + '" poster="' + (g.poster || '') + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + (g.cap || '') + '"></video></div>');
+      else out.push('<button class="fi zoom' + (WB[g.src] ? ' wb' : '') + '" type="button"' + st + ' data-zoom="' + g.src + '" data-cap="' + (g.cap || '') + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, g.cap || '') + '</button>');
+    });
+    return '<div class="ff" style="height:calc(var(--gw) * ' + (bottom / 100).toFixed(4) + ')">' + out.join('') + '</div>';
+  }
+  /* 13.12. Test: Bilder am Handy im Raster wie archundkrach.de: zwei Spalten, oben bündig, jedes Bild in seinem eigenen Seitenverhältnis
+     (nichts abgeschnitten); breite Bilder (Breite ≥ 1,5 × Höhe) gehen über die ganze Breite. */
+  var FULLM = {};
+  function mobGrid(items) {
+    function one(g, k) {
+      if (g.video) return '<div class="fi" data-zoom="' + g.video + '" data-poster="' + (g.poster || '') + '"><video src="' + g.video + '" poster="' + (g.poster || '') + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + (g.cap || '') + '"></video></div>';
+      return '<button class="fi zoom' + (WB[g.src] ? ' wb' : '') + '" type="button" data-zoom="' + g.src + '" data-cap="' + (g.cap || '') + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, g.cap || '') + '</button>';
+    }
+    var rows = [], pend = null;
+    items.forEach(function (g, k) {
+      var wide = !!FULLM[g.src]; /* 13.12.: vorerst alle Bilder klein (zwei Spalten); welche über die ganze Breite gehen, entscheidet Ludwig einzeln und sie kommen in FULLM */
+      if (wide) { if (pend) { rows.push('<div class="mr">' + pend + '</div>'); pend = null; } rows.push('<div class="mr full">' + one(g, k) + '</div>'); }
+      else if (pend) { rows.push('<div class="mr">' + pend + one(g, k) + '</div>'); pend = null; }
+      else pend = one(g, k);
+    });
+    if (pend) rows.push('<div class="mr">' + pend + '</div>');
+    return '<div class="mg">' + rows.join('') + '</div>';
+  }
+  function akAx() { /* 07.12.: Bilder beginnen genau dort, wo „ludwig arends“ in der Menüleiste beginnt; links davon stehen die Infos */
+    var m = document.querySelector('.akm .akr'); if (m) { document.querySelector('.akm').style.setProperty('--gw', m.clientWidth + 'px'); return; } /* 13.12.: am Handy volle Breite */
+    var a = document.querySelector('.top:not(.dim):not(.blk) > span:first-child a'), ak = document.querySelector('.ak');
+    if (a && ak) ak.style.setProperty('--ax', Math.round(a.getBoundingClientRect().left) + 'px');
+  }
+  window.addEventListener('resize', function () { if (document.querySelector('.ak')) akAx(); });
+  function splitPage(i, mob) {
+    var p = P[i], HN = homeOrder(), next = HN[(HN.indexOf(p) + 1) % HN.length];
+    var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote; }), quotes = all.filter(function (g) { return g.quote; });
+    var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    var body = p.text ? p.text[lang].map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+      (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(p.link.l) + ' ↗</a></p>' : '') +
+      (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '">' + words(p.pdf.l) + ' ↗</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
+    var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + words(gb) + '</a>' : gb) + '</cite></figure>'; }).join('');
+    return '<main class="ak' + (mob ? ' akm' : '') + '"><aside class="akl">' +
+      '<div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
+      '<div class="akb">' + body + '</div>' + qs +
+      /* 07.12.: nur ein kleiner Pfeil zum nächsten Projekt: gerader Schaft, Spitze wie die Pfeile der Seite (beide Seiten gleich, eckig) */
+      '<a class="akp" href="#' + next.id + '" aria-label="' + ui('nextp') + '"><svg viewBox="0 0 44 15.56" aria-hidden="true"><polygon points="44,7.78 36.22,0 34.67,1.56 39.79,6.68 0,6.68 0,8.88 39.79,8.88 34.67,14 36.22,15.56" fill="currentColor"/></svg></a></div>' +
+      '</aside><div class="akr">' + (mob ? mobGrid(pics) : splitGallery(pics)) + '</div></main>';
+  }
+  (function () {
+    var was = splitWide();
+    window.addEventListener('resize', function () { var w = splitWide(); if (w !== was) { was = w; if (true) { /* 13.12.: bei jedem Wechsel Handy/Computer (vorher nur, wenn splp gesetzt oder breit) */ var id = (location.hash || '').slice(1), isP = P.some(function (q) { return q.id === id; }) || id === 'about' || id === 'contact'; if (isP) render(); /* 13.12.: about/contact beim Wechsel Handy/Computer neu aufbauen */ } } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('splp') && !document.querySelector('.lb') && !indexOpen) location.hash = '#portfolio'; });
+  })();
   render();
 })();
 </script>
