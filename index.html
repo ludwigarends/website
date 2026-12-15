@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 <style>
 /* Layout: a small-scale gallery page. One huge running sentence of links at the top, then a loose five-column field of small images with tiny captions. Text is dark; hover sweeps a neon green highlighter over the words. */
 :root {
@@ -688,26 +688,6 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
   html.home .hsp .top .nav { width: auto; justify-content: flex-end; gap: 0 0.6em !important; }
   html.home .vc .cap { font-size: 15px; }
 }
-/* 15.12. Test: Projektseite am Computer zweigeteilt – linke Hälfte: ganzer Text rechtsbündig (bleibt beim Scrollen stehen, scrollt bei langem Text selbst),
-   rechte Hälfte: Bilder im Raster wie am Handy (zwei Spalten, 14 px / 16 px, eigenes Seitenverhältnis, nichts abgeschnitten). Schrift wie sonst am Computer 18 px. */
-@media (min-width: 701px) {
-  .ak.akd { --ax: 0px; --mt: 0px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: start; margin-top: 40px; color: inherit; background: transparent; }
-  .ak.akd .akl { position: sticky; top: 24px; width: auto; max-height: calc(100vh - 48px); padding: 0; display: block; overflow-y: auto; text-align: right; animation: none; }
-  .ak.akd .akr { margin: 0; width: auto; padding: 0; animation: none; }
-  .ak.akd h1, .ak.akd .aks, .ak.akd .akl2, .ak.akd .akb p, .ak.akd .aq blockquote, .ak.akd .aq cite { font-size: 16px; line-height: 1.35; } /* 15.12.: etwas kleiner (vorher 18 px) */
-  .ak.akd h1 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  .ak.akd .akb p, .ak.akd .aq blockquote { text-align: justify; text-align-last: right; hyphens: auto; -webkit-hyphens: auto; } /* 15.12.: Blocksatz, letzte Zeile rechtsbündig */
-  .ak.akd .akl2 span { display: block; }
-  .ak.akd .akp { display: none; }
-  /* 15.12.: Menüleiste bleibt am Computer auf der Projektseite oben stehen (hinterlegt in der Seitenfarbe), der Text links steht ebenfalls fest; beim Scrollen bewegen sich nur die Bilder rechts */
-  html.akdp .wrap { padding-top: 0; }
-  html.akdp .wrap > .top { position: sticky; top: 0; z-index: 30; background: transparent; mix-blend-mode: difference; /* 15.12.: schwebt invertiert über den Bildern, kein Kasten */ margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); padding: clamp(28px, 4vw, 64px) var(--gut) 40px; }
-  html.akdp .wrap > .top, html.akdp .wrap > .top .w, html.akdp .wrap > .top a, html.akdp .wrap > .top button { color: #fff !important; -webkit-text-fill-color: #fff; }
-  html.akdp .ak.akd { margin-top: 0; }
-  html.akdp .ak.akd .akl { position: fixed; top: var(--tb, 120px); left: var(--gut); width: calc((100vw - 2 * var(--gut) - 40px) / 2); max-height: calc(100vh - var(--tb, 120px) - 24px); z-index: 2; } /* Text steht fest, auch wenn die Bilder kürzer sind als die Seite */
-  html.akdp .ak.akd .akr { grid-column: 2; }
-  html .ak.akd.akm, html.dk .ak.akd.akm { color: var(--fg); background: transparent; } /* Farben wie die übrige Computer-Seite: englisch hell, deutsch dunkel */
-}
 /* 13.12. Test: Projektseite am Handy wie archundkrach.de (Bildschirmaufnahme): oben Titel und Text untereinander, darunter die Bilder
    in derselben freien, leicht überlappenden Anordnung wie am Computer, nur über die ganze Breite; weiß; Menüleiste wie bisher am Handy. */
 .akm { --ax: 0px; --mt: 0px; margin-top: 40px; }
@@ -716,197 +696,18 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
 .akm .akp { margin-top: 1.2em; }
 html.dk .akm, .akm { color: #000; background: #fff; }
 .mg .mr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; margin-bottom: 16px; } /* 13.12.: Raster etwas größer: 10/12 → 14/16 px */ /* 13.12.: Raster am Handy wie archundkrach.de */
-.mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 0 0 16px; } /* 15.12.: gleicher Reihenabstand wie im übrigen Raster (vorher 48 px Luft) */
+.mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 48px 0; }
 .mg .mr.full:first-child { margin-top: 0; }
 .mg .fi { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
 .mg .im, .mg video { display: block; width: 100%; height: auto; max-width: none; }
-.mg .fi.crop { overflow: hidden; } .mg .fi.crop video { height: 100%; object-fit: cover; object-position: 50% 50%; }
-/* 15.12. Test: am Computer überall dieselbe Schriftgröße wie der Text der Projektseite (16 px): Menüleiste, Index, Startseiten-Titel, about, contact, Zitate, ©-Zeilen, „new“. Handy unverändert (15 px). */
-@media (min-width: 701px) {
-  .top, .hsp .top, .ix, .ix a, #ht, .cap, .vc .cap, .gs-q blockquote, .gs-q cite, .lb span, .pinfo h1, .pinfo .sub, .lines, .body p, .tbd, .pager, .about h2, .about .lead, .item, .mail, .mail button, .cband .cm, .cband .cr, .prb,
-  .card .am, .card .al, .card .am2, .card .addr, .card .addr a, .card .addr button, .pal .cc, footer, .vcopy, .ak footer, .ak { font-size: 16px !important; }
-}
-/* 15.12. Test: Ränder links und rechts am Computer auf allen Seiten so schmal wie der Abstand zwischen den Bildern (14 px) */
-@media (min-width: 701px) {
-  /* 15.12.: Ränder und Bildabstände = Abstand zwischen „arends“ und „index“ in der Menüleiste (per JS gemessen als --mg) */
-  :root { --gut: var(--mg, 28px); }
-  .mg .mr { column-gap: var(--mg, 28px); margin-bottom: var(--mg, 28px); }
-  .mg .mr.full { margin-bottom: var(--mg, 28px); }
-}
-/* 15.12. Test 2 (nur Computer): schwarze Zeile oben mit der Menüleiste (auch en/de) auf der Startseite und auf den Projekten;
-   Projekt aus der Startseite heraus: Startbild bleibt stehen, schwarze Textfläche über der anderen Hälfte, darunter Bilder im Raster mit kleineren Abständen; Hintergrund schwarz */
-@media (min-width: 701px) {
-  :root { --mg: calc(var(--d) * 2 - 3.8px); --hb: 50vh; --gg: calc(var(--mg) / 3); } /* 15.12.: --mg = Wortabstand der Menüleiste (fest berechnet statt gemessen); schwarze Zeile höher */
-  html.home::after { display: none !important; content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--hb); background: #000; z-index: 39; pointer-events: none; opacity: 1; transform: translateY(calc(-1 * var(--by, 0px))); }
-  /* 15.12.: Menüleiste linksbündig, verschwindet beim Runterscrollen (steht nur ganz oben) */
-  html.home .hsp .top { grid-template-columns: calc(50vw - var(--gut)) auto !important; justify-content: start !important; /* 15.12.: ludwig arends links, index beginnt genau in der Bildschirmmitte */ transform: translateY(calc(-1 * var(--by, 0px))); }
-  html.home .hsp .top { padding-top: var(--mg) !important; } /* 15.12.: Menü oben im schwarzen Kasten */
-  html.home .hsp .top .nav { gap: calc(var(--d) * 4) !important; } /* 15.12.: mehr Abstand zwischen index, about, contact */
-  html.home .hsp .top .lang { display: flex !important; }
-  html.home .hsp .top > span:first-child { justify-self: start; text-align: left; padding-right: 0; }
-  html.home .hsp .top .nav { padding-left: 0 !important; }
-  html.home .hsp .top.blk a, html.home .hsp .top.blk button, html.home .hsp .top.blk .w, html.home .hsp .top.blk a .w, html.home .hsp .top.blk button .w { color: #fff !important; -webkit-text-fill-color: #fff !important; } /* Hover auf der schwarzen Menüzeile weiß */
-  html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die weiße Schrift auf Schwarz grau machen */
-  html.home .vg { margin-top: var(--hb); }
-  html.home .vc { height: 100vh; } /* 15.12.: Bilder randlos, immer so hoch wie der Bildschirm (Ränder-Versuch zurückgenommen) */
-  /* 15.12. Test 3: Projekt liegt als Ebene über der Startseite: die Startseite bleibt darunter stehen (nicht scrollbar),
-     auf der Hälfte des angeklickten Bildes läuft die Galerie, auf der anderen Hälfte liegt eine unscharfe Fläche (wie im Artefakt nach Vorlage) mit dem Text und „back“ */
-  html.akhp { overflow: hidden; }
-  .akho { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 38; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: 50vw 50vw; align-items: start; scrollbar-width: none; }
-  .akho::-webkit-scrollbar { display: none; }
-  .akho .akhc { grid-column: 1; grid-row: 1; }
-  .akho.akh-r .akhc { grid-column: 2; }
-  .akho .akhg { background: transparent; } .akho .akhg .mg { background: #000; } /* 15.12.: Cover-Bereich durchsichtig, Galerie schwarz */
-  .akho .akhcv { position: relative; height: 100vh; padding: 0; background: #000; } /* 15.12.: Cover bleibt genau wie die Kachel; der schwarze Rahmen wächst von den Bildkanten nach innen */
-  .akho .fb { position: absolute; background: #000; z-index: 2; animation: 0.4s cubic-bezier(.2,.6,.2,1) 0.05s both; } /* 15.12.: Rahmen entsteht einfach: alle vier Seiten wachsen gleichzeitig vom Bildrand nach innen */
-  .akho .fb.t { left: 0; top: 0; width: 100%; height: var(--gg); transform-origin: 50% 0; animation-name: fbY; }
-  .akho .fb.r { right: 0; top: 0; width: var(--gg); height: 100%; transform-origin: 100% 50%; animation-name: fbX; }
-  .akho .fb.b { left: 0; bottom: 0; width: 100%; height: var(--gg); transform-origin: 50% 100%; animation-name: fbY; }
-  .akho .fb.l { left: 0; top: 0; width: var(--gg); height: 100%; transform-origin: 0 50%; animation-name: fbX; }
-  @keyframes fbX { from { transform: scaleX(0); } to { transform: none; } }
-  @keyframes fbY { from { transform: scaleY(0); } to { transform: none; } }
-  .akho { transition: opacity 0.3s ease; } .akho.out { opacity: 0; pointer-events: none; }
-  @keyframes akhPp { from { padding: 0; } to { padding: var(--gg); } }
-  html.home .akho .vc, .akho .vc { display: block; height: 100%; width: 100%; aspect-ratio: auto; background: #000; }
-  .akho .vc .cap { display: none; }
-  .akho .mg { padding: 0 var(--gg); } /* 15.12.: schwarzer Rahmen um die Galerie (außer Cover) */
-  .akho .mg .mr { column-gap: var(--gg); margin-bottom: var(--gg); }
-  .akho .mg .mr.full { margin-bottom: var(--gg); }
-  .akho .mg .mr:last-child { margin-bottom: 0; padding-bottom: var(--gg); }
-  .akho .akhp { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: none; padding: calc(var(--hb) - var(--by, 0px) + var(--mg, 28px)) var(--mg, 28px) 60px; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; animation: akhBlur 0.45s cubic-bezier(.2,.6,.2,1) both; }
-  .akho .akhp > * { animation: akhFade 0.35s ease 0.12s both; }
-  @keyframes akhBlur { from { background-color: rgba(0, 0, 0, 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); } to { background-color: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } }
-  .akho .akhp::-webkit-scrollbar { display: none; }
-  .akho .akhp { cursor: auto; display: flex; flex-direction: column; }
-  .akho .akbz { flex: 1 0 140px; margin: 0 calc(-1 * var(--mg, 28px)) -60px; cursor: none; }
-  #cur { visibility: hidden !important; } /* 15.12.: eigener Pfeil aus, System-Mauszeiger; über den Bildern der Startseite weiter nur der Projektname */
-  html.htc .vg .vc, html.htc .vg .vc * { cursor: none !important; }
-  #bkc { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); }
-  #bkc.on { opacity: 1; }
-  #bkc .w { transform: skewX(-15deg); } #bkc .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
-  .akho.akh-r .akhp { grid-column: 1; text-align: right; }
-  @keyframes akhFade { from { opacity: 0; } to { opacity: 1; } }
-  .akho h1, .akho .aks, .akho .akl2, .akho .akb p, .akho .aq blockquote, .akho .aq cite, .akho .akbk { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0; }
-  .akho h1 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; }
-  .akho .akl2 { margin-top: 1.35em; } .akho .akl2 span { display: block; }
-  .akho .akb { margin-top: 1.35em; } .akho .akb p { margin: 0 0 1em; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
-  .akho.akh-r .akb p, .akho.akh-r .aq blockquote { text-align-last: right; }
-  .akho .aq { margin: 1.35em 0 0; } .akho .aq blockquote { text-align: justify; hyphens: auto; } .akho .aq cite { display: block; margin-top: 0.4em; font-style: normal; }
-  .akho a { color: inherit; }
-  .akho .akbk { display: inline-block; margin-top: 2.4em; color: #fff; text-decoration: none; background: none; padding-bottom: 0; }
-  @media (prefers-reduced-motion: reduce) { .akho .akhp, .akho .akhp > *, .akho .fb { animation: none; } }
-}
-#ixq, #bkc { display: none; } @media (min-width: 701px) { #ixq, #bkc { display: block; } } /* 15.12.: am Handy gibt es diese Elemente nicht (lagen sonst unten im Seitenfluss) */
-/* 15.12. Test: Index am Computer (Startseite und offenes Projekt): rechte Hälfte wird unscharf, Projekte untereinander über die ganze Höhe verteilt,
-   ohne Linien, linksbündig Jahr + Titel; beim Hover kleines Bild rechts daneben */
-@media (min-width: 701px) {
-  html.home #ix.ix { top: 0 !important; left: 50vw !important; right: 0 !important; width: auto !important; bottom: 0; height: 100vh; display: block; mix-blend-mode: normal; color: #fff; z-index: 38;
-    padding: calc(var(--hb) - var(--by, 0px) + var(--mg)) var(--mg) var(--mg); box-sizing: border-box; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; }
-  html.home #ix.ix.open { opacity: 1; transition: opacity 0.3s ease; }
-  html.home #ix .ix-in { height: 100%; max-height: none; overflow: visible; }
-  html.home #ix ol { height: 100%; margin: 0; border: 0 !important; display: flex; flex-direction: column; justify-content: space-between; }
-  html.home #ix li { border: 0 !important; }
-  html.home #ix a { grid-template-columns: 4.5em auto !important; justify-content: start; text-align: left; padding: 0; font-size: 16px !important; line-height: 1.35; white-space: nowrap; }
-  html.home #ix a, html.home #ix a .w, html.home #ix a:hover .w { color: #fff !important; }
-  html.home body.ixopen::before { opacity: 0 !important; }
-  html.home body.ixopen .hsp .top:not(.dim) { z-index: 41 !important; }
-  html.home #ixp { display: none !important; }
-  #ixq { position: fixed; z-index: 39; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
-  #ixq.on { opacity: 1; }
-  #ixq img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
-}
-/* 15.12. Test: schwarzer Kasten oben (Startseite, Computer) */
-#hb { display: none; }
-@media (min-width: 701px) {
-  html.home #hb { display: grid; grid-template-columns: 50vw 50vw; position: fixed; top: 0; left: 0; right: 0; height: var(--hb); z-index: 39; background: #000; color: #fff; overflow: hidden;
-    transform: translateY(calc(-1 * var(--by, 0px))); transition: height 0.55s cubic-bezier(.3,.6,.2,1); }
-  html.home #hb.m-ab { height: 100vh; transform: none; }
-  html.hbab { overflow: hidden; }
-  html.home .vg { margin-top: var(--hbh, var(--hb)); transition: margin-top 0.55s cubic-bezier(.3,.6,.2,1); } /* 15.12.: wächst der Kasten (about), rutschen die Bilder nach unten statt überdeckt zu werden */
-  #hb .hbl { padding: calc(var(--mg) * 2 + 29px) var(--mg) var(--mg) var(--gut); display: flex; flex-direction: column; justify-content: flex-end; } /* 15.12.: Text unten im Kasten, darunter die E-Mail */
-  #hb .hbi + .hbi { margin-top: 0.8em; }
-  html.home #hb .hbl { position: absolute; left: 0; top: 0; width: 50vw; height: var(--hb); } /* 15.12.: Text bleibt oben verankert, wenn about aufklappt */
-  html.home #hb .hbr { grid-column: 2; }
-  #hb .hbm { margin: 1.2em 0 0; font-size: 16px; line-height: 1.35; } #hb .hbm a { color: #fff; }
-  html.home .hsp .top { font-size: 26px !important; } /* 15.12.: Menü so groß wie bei dorsa.cc */
-  html.home .hsp .top a[href="#contact"] { display: none !important; } /* contact steht jetzt als E-Mail unter dem Text */
-  #hb .hbi { margin: 0; font-size: 16px; line-height: 1.35; max-width: none; /* 15.12.: über die ganze linke Hälfte */ text-align: justify; hyphens: auto; -webkit-hyphens: auto; white-space: pre-line; }
-  #hb .hbr { position: relative; padding: calc(var(--mg) * 2 + 29px) var(--gut) var(--mg) 0; }
-  #hb .hbx { position: absolute; left: 0; right: var(--gut); top: calc(var(--mg) * 2 + 29px); bottom: var(--mg); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  #hb.m-ab .hb-ab, #hb.m-ct .hb-ct, #hb.hix .hb-ix { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
-  #hb.hix .hb-ab, #hb.hix .hb-ct { opacity: 0; visibility: hidden; }
-  #hb.hab .hb-ab { opacity: 1; visibility: visible; transition: opacity 0.25s ease; } #hb.hab .hb-ix, #hb.hab .hb-ct { opacity: 0; visibility: hidden; }
-  #hb .hb-ab { bottom: auto !important; max-height: calc(100vh - 2 * var(--mg)); } /* 15.12.: about wie index: ab Oberkante des Textes, Kasten wächst nach unten mit */
-  #hb .hb-ix { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; bottom: auto !important; } /* 15.12.: Index beginnt auf der Oberkante des Textes */ /* 15.12.: Zeilenabstand wie der Text, unten bündig mit der E-Mail */ #hb .hb-ix li { margin: 0; }
-  #hb .hb-ix a { display: grid; grid-template-columns: 4.5em auto; justify-content: start; color: #fff; text-decoration: none; font-size: 16px; line-height: 1.35; white-space: nowrap; }
-  #hb .hb-ab { overflow-y: auto; scrollbar-width: none; font-size: 16px; line-height: 1.35; }
-  #hb .hb-ab section { margin-bottom: 1.6em; } #hb .hb-ab h2 { font: inherit; margin: 0 0 0.35em; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
-  #hb .hb-ab .item { display: grid; grid-template-columns: 7.5em 1fr; margin-bottom: 0.5em; }
-  #hb .hb-ab section { margin: 0 0 1.35em !important; } #hb .hb-ab h2 { margin: 0 !important; } #hb .hb-ab .item { margin: 0 !important; line-height: 1.35; } #hb .hb-ab .item > * { margin: 0; } /* 15.12.: Zeilenabstand wie index und Text, keine Extra-Abstände */
-  #hb .hb-ct a { display: inline-block; color: #fff; text-decoration: none; font-size: calc((50vw - var(--gut)) / 12.8); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; } /* so groß, dass die Adresse genau in die rechte Hälfte passt */
-  #ixq { z-index: 41; }
-  html.home #ix { display: none !important; }
-  html.home .hsp .top:not(.dim) { z-index: 41 !important; }
-}
-/* 15.12. Test: Schriftstärke überall zurück auf Inter Medium (500) */
-*, *::before, *::after { font-weight: 500 !important; }
-/* 15.12. Test: Scrollen wie bei dorsa.cc – kein Nachfedern an den Enden, und wo doch etwas aufgeht, ist es schwarz statt weiß */
-@media (min-width: 701px) {
-  html.home, html.home body { background: #000 !important; overscroll-behavior: none; }
-  html.home .akho { overscroll-behavior: none; }
-  .akho .akhc { box-shadow: 0 40px 0 #000; }
-  .akho .akhcv.zf { padding: var(--gg) !important; } .akho .akhcv.zf .vc { clip-path: none !important; } .akho .akhcv.zf .vc .im { transform: none; object-fit: cover; object-position: 50% 50%; } /* 15.12.: Cover in ganzer Größe mit normalem Rand (rtZoom) */ /* 15.12. renaissance theater: offenes Cover zeigt das ganze Bild; das Herauszoomen macht rtZoom() */
-}
-.mg .mr.mc { display: flex !important; justify-content: center; } .mg .mr.mc > .fi { width: calc(50% - var(--gg, 10px) / 2) !important; flex: none; } .mg .mr.mc.sm > .fi { width: 32% !important; } /* 15.12.: kleiner, mittig */
-@media (min-width: 701px) {
-  .akho .mg .fi.vh, .akho .mg .fi.vh img { display: block; width: 100%; height: calc(100vh - var(--gg)); object-fit: cover; object-position: 50% 50%; } /* 15.12. light study: Tag und Nacht bildschirmhoch und gleich beschnitten wie das Cover */ /* 15.12.: unter der Galerie kein heller Haarstrich (Rundung beim letzten Pixel) */
-}
-.mg .mr.r3 { display: flex !important; align-items: flex-start; } .mg .mr.r3 .fi { width: auto; min-width: 0; } /* Breiten nach Seitenverhältnis → alle drei gleich hoch */ .mg .mr.r3 .fi img { width: 100%; height: auto; display: block; } /* 15.12.: drei Bilder in einer Reihe */
-@media (min-width: 701px) {
-}
-img[src$="ph-11-drawing.webp"] { filter: invert(1); } /* 15.12.: phytocatalyst, 3. Bild (Handzeichnung) invertiert angezeigt – Datei unverändert */
-@media (min-width: 701px) {
-  .akho .mg .mq { display: block; background: #000; color: #fff; padding: calc(var(--mg) * 2) var(--mg); } /* Zitat in der Galerie: weiße Schrift auf Schwarz, mit etwas Luft */
-  .akho .mg .mq .aq { margin: 0; } .akho .mg .mq blockquote { margin: 0; font-size: 16px; line-height: 1.35; text-align: left; hyphens: manual; } .akho .mg .mq cite { display: block; margin-top: 0.6em; font-style: normal; font-size: 16px; } .akho .mg .mq a { color: #fff; } .akho .mg .mq, .akho .mg .mq * { text-align: left !important; text-align-last: left !important; } /* 15.12.: Zitat linksbündig */
-  html.home:not(.akhp) #hb, html.home:not(.akhp) .hsp .top:not(.dim) { position: absolute !important; transform: none !important; } /* 15.12.: Kasten und Menü hängen am Dokument und scrollen nativ mit den Bildern (kein Nachziehen per Skript) */
-  #hb .hbclose { position: absolute; right: var(--gut); top: var(--mg); bottom: auto; z-index: 2; border: 0; background: none; padding: 0; color: #fff; font: inherit; font-size: 26px; line-height: 1.1; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
-  #hb.hab .hbclose { opacity: 1; visibility: visible; transition: opacity 0.25s ease 0.2s; }
-  /* 15.12.: beim Öffnen schiebt sich das Cover mit schwarzem Rand schnell von der Außenseite herein (statt Rand-Überblendung) */
-  .akho { overflow-x: hidden; }
-  .akho .fb { display: none !important; }
-  .akho .akhcv { overflow: hidden; } /* 15.12.: Bild bleibt stehen, nur der schwarze Rahmen schiebt sich schnell von außen darüber */
-  /* 15.12. Rahmen: das Bild wird von allen vier Kanten gleichzeitig auf den Rahmen zugeschnitten, dahinter Schwarz */
-  .akho .akhcv { background: #000 !important; }
-  .akho .akhcv .vc { clip-path: inset(var(--gg)); } /* 15.12. Variante 1: harter Schnitt – Rahmen ist sofort da, nur die Textfläche blendet weich ein */
-  @keyframes akhBl { from { clip-path: inset(0); } to { clip-path: inset(var(--gg)); } }
-  @keyframes akhIn { from { transform: translateX(-100%); } to { transform: none; } }
-  @keyframes akhInR { from { transform: translateX(100%); } to { transform: none; } }
-  html.home .akho .akhcv .vc, .akho .akhcv .vc img { background: #000 !important; }
-  @media (prefers-reduced-motion: reduce) { .akho .akhcv .vc { animation: none; clip-path: inset(var(--gg)); } }
-  .vcopy span:last-child, footer.g2 span:last-child { display: none !important; } /* 15.12.: „all rights reserved“ ausgeblendet (Code bleibt), „©2026 ludwig arends“ bleibt */
-  html.home #hb .hbr { grid-column: 2; }
-  html.home .vg .vc, html.home .vg .vc img, html.home .vg .vc video, .akho .mg figure, .akho .mg .mi, .akho .mg img, .akho .mg video { background-color: #000 !important; } /* 15.12.: keine weißen Haarlinien an Bildkanten (Rundung bei halben Pixeln) */
-}
-/* 15.12. Test: alle Unterstreichungen wie in Word (normale Unterstreichung statt eigener Linie darunter) */
-.ulh { background: none !important; padding-bottom: 0 !important; }
-.ulh, .ulh .w, .ulh .l, .akho h1, .akho h1 .w, .akho h1 .l, .ak h1, .ak h1 .w, .ak h1 .l, .gs-q cite a, .gs-q cite a .w, .gs-q cite a .l, #hb .hbm a, #hb .hbm a .w, #hb .hbm a .l { text-decoration-line: underline !important; }
-.akho h1, .ak.akd h1, html.akmp .ak h1, .gs-q cite a { background: none !important; padding-bottom: 0 !important; }
-* { text-decoration-thickness: auto !important; text-underline-offset: auto !important; }
 </style>
-<script>
-function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
-window.addEventListener('resize', function () { hbAlign(); });
-document.addEventListener('transitionend', function (e) { if (e.target && e.target.id === 'hb' && e.propertyName === 'height') hbAlign(); });
-window.addEventListener('load', function () { hbAlign(); });
-</script>
 <script>
 (function () {
   var LS = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var lang = 'en'; /* english only for now; the german texts stay in the data */ /* 15.12. Test: nur Englisch */
+  var lang = 'en'; /* english only for now; the german texts stay in the data */
   var PORTRAIT = 'data:image/webp;base64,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';
 
   var UI = {
@@ -924,7 +725,7 @@ window.addEventListener('load', function () { hbAlign(); });
     copied: { en: 'copied', de: 'kopiert' },
     education: { en: 'education', de: 'ausbildung' },
     experience: { en: 'experience', de: 'erfahrung' },
-    awards: { en: 'distinctions', de: 'auszeichnungen' },
+    awards: { en: 'awards', de: 'auszeichnungen' },
     exhibitions: { en: 'exhibitions', de: 'ausstellungen' },
     publications: { en: 'publications', de: 'publikationen' },
     overview: { en: 'all projects', de: 'übersicht' },
@@ -942,7 +743,7 @@ window.addEventListener('load', function () { hbAlign(); });
     fnew: { en: 'new', de: 'neu' },
     ph: { en: 'placeholder', de: 'platzhalter' }
   };
-  var WB = {"img/pt-05-plants-v2.webp": 1, "img/ph-11-drawing.webp": 1, "img/cw-03-elevation-v3.webp": 1, "img/cw-04-plan-v3.webp": 1, "img/cw-07-axo-v2.webp": 1, "img/mu-01-thesis.webp": 1, "img/mu-03-tension.webp": 1, "img/mu-04-axo.webp": 1, "img/mu-05-plan.webp": 1, "img/mu-06-plan-basement.webp": 1, "img/mu-07-paths.webp": 1, "img/mu-09-detail-stone.webp": 1, "img/mu-10-detail-glass.webp": 1, "img/pb-02-plan-cut3.webp": 1, "img/pb-04-section.webp": 1, "img/pb-06-structure.webp": 1, "img/pb-07-detail.webp": 1, "img/ph-03-axo-1.webp": 1, "img/ph-04-axo-2.webp": 1, "img/ph-05-axo-3.webp": 1, "img/ph-06-plants-v2.webp": 1, "img/ph-07-plan-v2.webp": 1, "img/ph-08-detail.webp": 1, "img/ph-09-section-v2.webp": 1, "img/pt-01-households.webp": 1, "img/pt-02-tower-axo.webp": 1, "img/rt-01-axo.webp": 1, "img/rt-07-plan.webp": 1, "img/sh-02-axo-anim.webp": 1, "img/sh-03-plan.webp": 1, "img/sh-05-section.webp": 1, "img/sh-06-axo-color.webp": 1, "img/tf-01-plan.webp": 1};
+  var WB = {"img/pt-05-plants-v2.webp": 1, "img/ph-11-drawing.webp": 1, "img/cw-03-elevation-v2.webp": 1, "img/cw-04-plan-v2.webp": 1, "img/cw-07-axo-v2.webp": 1, "img/mu-01-thesis.webp": 1, "img/mu-03-tension.webp": 1, "img/mu-04-axo.webp": 1, "img/mu-05-plan.webp": 1, "img/mu-06-plan-basement.webp": 1, "img/mu-07-paths.webp": 1, "img/mu-09-detail-stone.webp": 1, "img/mu-10-detail-glass.webp": 1, "img/pb-02-plan-cut3.webp": 1, "img/pb-04-section.webp": 1, "img/pb-06-structure.webp": 1, "img/pb-07-detail.webp": 1, "img/ph-03-axo-1.webp": 1, "img/ph-04-axo-2.webp": 1, "img/ph-05-axo-3.webp": 1, "img/ph-06-plants-v2.webp": 1, "img/ph-07-plan-v2.webp": 1, "img/ph-08-detail.webp": 1, "img/ph-09-section-v2.webp": 1, "img/pt-01-households.webp": 1, "img/pt-02-tower-axo.webp": 1, "img/rt-01-axo.webp": 1, "img/rt-07-plan.webp": 1, "img/sh-02-axo-anim.webp": 1, "img/sh-03-plan.webp": 1, "img/sh-05-section.webp": 1, "img/sh-06-axo-color.webp": 1, "img/tf-01-plan.webp": 1};
   function tr(o) { return typeof o === 'string' ? o : o[lang]; }
   function ui(k) { return UI[k][lang]; }
   function words(s) {
@@ -951,7 +752,7 @@ window.addEventListener('load', function () { hbAlign(); });
 
   var P = [
     { id: 'cascading-water', t: 'cascading water', y: 2025, kind: 'render', ar: '1 / 1', cover: 'img/cw-02-exterior.webp', cw: 1600, ch: 1596,
-      gal: [{"src": "img/cw-02-exterior.webp", "w": 1600, "h": 1596, "cap": "exterior view", "s": 1, "sc": 1.6, "ctr": 1}, {"src": "img/cw-01-poster.webp", "w": 1191, "h": 1684, "cap": "poster, urban roof space competition", "s": 1, "ctr": 1, "off": 0.07, "bot": 1}, {"src": "img/cw-03-elevation-v3.webp", "w": 2400, "h": 1034, "cap": "elevation", "s": 3, "sc": 0.935, "ctr": 1}, {"src": "img/cw-04-plan-v3.webp", "w": 2400, "h": 733, "cap": "floor plan", "s": 3, "sc": 0.711, "ctr": 1, "mt": 0.2796}, {"src": "img/cw-05-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1}, {"src": "img/cw-06-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1, "sc": 1.5}, {"src": "img/cw-07-axo-v2.webp", "w": 2400, "h": 1734, "cap": "axonometry", "s": 1, "sc": 1.28, "ctr": 1}, {"src": "img/cw-08-block6.webp", "w": 1600, "h": 1600, "cap": "block 6, iba 84/87, \u00a9 dr. ekhart hahn", "s": 1}, {"src": "img/cw-09-pond.webp", "w": 1600, "h": 926, "cap": "\u00a9 dr. ekhart hahn", "s": 1}],
+      gal: [{"src": "img/cw-01-poster.webp", "w": 1191, "h": 1684, "cap": "poster, urban roof space competition", "s": 1, "ctr": 1, "off": 0.07, "bot": 1}, {"src": "img/cw-02-exterior.webp", "w": 1600, "h": 1596, "cap": "exterior view", "s": 1, "sc": 1.6, "ctr": 1}, {"src": "img/cw-03-elevation-v2.webp", "w": 2400, "h": 898, "cap": "elevation", "s": 3, "sc": 0.935, "ctr": 1}, {"src": "img/cw-04-plan-v2.webp", "w": 2400, "h": 597, "cap": "floor plan", "s": 3, "sc": 0.711, "ctr": 1, "mt": 0.2796}, {"src": "img/cw-05-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1}, {"src": "img/cw-06-render.webp", "w": 1600, "h": 1600, "cap": "render", "s": 1, "sc": 1.5}, {"src": "img/cw-07-axo-v2.webp", "w": 2400, "h": 1734, "cap": "axonometry", "s": 1, "sc": 1.28, "ctr": 1}, {"src": "img/cw-08-block6.webp", "w": 1600, "h": 1600, "cap": "block 6, iba 84/87, \u00a9 dr. ekhart hahn", "s": 1}, {"src": "img/cw-09-pond.webp", "w": 1600, "h": 926, "cap": "\u00a9 dr. ekhart hahn", "s": 1}],
       sub: { en: 'circular water concept for a residential building', de: 'zirkuläres wasserkonzept für ein wohngebäude' },
       place: 'berlin, germany', who: 'julius morgenstern',
       note: { en: '1. prize and schoeck hochschulpreis', de: '1. preis und schoeck hochschulpreis' },
@@ -974,8 +775,7 @@ window.addEventListener('load', function () { hbAlign(); });
         en: ['The prototype for vertical constructed wetlands was built as a mock-up to test a soil composition developed in collaboration with an ecologist. It also explored how water dripping directly onto the plants as it flows from one treatment basin to the next affects their growth. Since larger soil areas are required to properly assess the wastewater treatment capacity of reeds and rushes in greywater treatment, the prototype primarily serves as a functional demonstration of the concept and its vertical arrangement.'],
         de: ['Der Prototyp für vertikale Pflanzenkläranlagen wurde als Mock-up gebaut, um eine gemeinsam mit einer Ökologin entwickelte Bodenzusammensetzung zu testen. Außerdem wurde untersucht, wie sich Wasser, das beim Fließen von einem Klärbecken zum nächsten direkt auf die Pflanzen tropft, auf deren Wachstum auswirkt. Da für eine belastbare Aussage über die Reinigungsleistung von Schilf und Binsen bei der Grauwasserbehandlung größere Bodenflächen nötig sind, dient der Prototyp vor allem als funktionale Demonstration des Konzepts und seiner vertikalen Anordnung.']
       },
-      gal: [{"src": "img/pt-02-tower-axo.webp", "w": 1704, "h": 2362, "cap": "axonometric of the tower", "s": 1, "sc": 1.5, "max": 1}, {"src": "img/pt-01-households.webp", "w": 2200, "h": 1293, "cap": "water consumption diagrams", "s": 1, "sc": 1.0, "ctr": 1, "mid": 1, "fh": 0.62, "fmt": 0.19}, {"video": "vid/prototype.mp4", "poster": "vid/prototype-poster.jpg", "w": 720, "h": 1280, "cap": "prototype in use", "sc": 1.25, "fh": 0.875, "fmt": 0.015}, {"src": "img/pt-03-roots.webp", "w": 1662, "h": 2200, "cap": "plant roots", "s": 1, "mid": 1, "fh": 0.8, "fmt": 0.1}],
-      galOff: [{"src": "img/pt-04-tower.webp", "w": 1426, "h": 1973, "cap": "prototype in the studio", "s": 1, "fh": 1, "fmt": 0}] /* 15.12.: auf Ludwigs Wunsch aus der Galerie genommen (Datei bleibt); Video und Wurzeln getauscht */ },
+      gal: [{"src": "img/pt-02-tower-axo.webp", "w": 1704, "h": 2362, "cap": "axonometric of the tower", "s": 1, "sc": 1.5, "max": 1}, {"src": "img/pt-01-households.webp", "w": 2200, "h": 1293, "cap": "water consumption diagrams", "s": 1, "sc": 1.0, "ctr": 1, "mid": 1, "fh": 0.62, "fmt": 0.19}, {"src": "img/pt-03-roots.webp", "w": 1662, "h": 2200, "cap": "plant roots", "s": 1, "mid": 1, "fh": 0.8, "fmt": 0.1}, {"video": "vid/prototype.mp4", "poster": "vid/prototype-poster.jpg", "w": 720, "h": 1280, "cap": "prototype in use", "sc": 1.25, "fh": 0.875, "fmt": 0.015}, {"src": "img/pt-04-tower.webp", "w": 1426, "h": 1973, "cap": "prototype in the studio", "s": 1, "fh": 1, "fmt": 0}] },
     { id: 'phytocatalyst', t: 'phytocatalyst', y: 2026, kind: 'photo', ar: '1 / 1', cover: 'img/ph-cover.webp', cw: 2000, ch: 2000,
       sub: { en: 'inhabiting constructed wetlands', de: 'wohnen in pflanzenkläranlagen' },
       who: 'timo marpert', place: 'berlin, germany',
@@ -983,35 +783,30 @@ window.addEventListener('load', function () { hbAlign(); });
         en: ['Phytocatalyst is a study exploring how nature and natural processes can foster communal living. It reimagines the potentially obsolete typology of a parking garage as a new form of collective housing. Shared terraces with planting beds, a vertical constructed wetland and communal circulation spaces form a social infrastructure at the heart of the building, turning community into a lived practice.', 'A section of the existing structure is removed to provide sufficient daylight for the apartments. This opening is complemented by suspended planting beds and water basins, connecting the apartments’ outdoor spaces and transforming them into productive social spaces that strengthen neighbourhood ties. Treated greywater cascades into a central pond before being pumped back to each floor, where residents can access it for watering plants. Rainwater is collected on the roofs and reused for toilet flushing.'],
         de: ['Phytocatalyst ist eine Studie darüber, wie die Natur und natürliche Prozesse das gemeinschaftliche Wohnen fördern können. Sie denkt die potenziell überflüssig werdende Typologie des Parkhauses als neue Form kollektiven Wohnens neu. Gemeinschaftliche Terrassen mit Pflanzbeeten, eine vertikale Pflanzenkläranlage und gemeinsame Erschließungsräume bilden eine soziale Infrastruktur im Herzen des Gebäudes und machen Gemeinschaft zu gelebter Praxis.', 'Ein Teil der bestehenden Struktur wird entfernt, damit die Wohnungen ausreichend Tageslicht erhalten. Diese Öffnung wird durch abgehängte Pflanzbeete und Wasserbecken ergänzt, die die Außenräume der Wohnungen verbinden und sie in produktive soziale Räume verwandeln, welche die Nachbarschaft stärken. Gereinigtes Grauwasser fließt kaskadenartig in einen zentralen Teich, bevor es zurück in jedes Geschoss gepumpt wird, wo die Bewohnerinnen und Bewohner es zum Gießen der Pflanzen nutzen können. Regenwasser wird auf den Dächern gesammelt und für die Toilettenspülung wiederverwendet.']
       },
-      gal: [{"quote": "\u201cI realized that I can neither live without nature in the city nor spend my entire life in untouched nature. I need people, I need culture, and everything that comes with it.\u201d", "by": "Ot Hoffmann, interview for Biotope City", "href": "https://biotope-city.net/ein-pionier-interview-mit-ot-hofmann/", "quote_de": "\u201eDa ist mir bewusst geworden, dass ich weder ohne Natur in der Stadt leben kann, noch kann ich dort in dieser wundersch\u00f6nen Natur immer leben. Ich brauch die Menschen, ich brauch die Kultur und alles M\u00f6gliche.\u201c", "by_de": "Ot Hoffmann, Interview f\u00fcr Biotope City"}, {"src": "img/ph-01-existing.webp", "w": 1280, "h": 939, "cap": "existing building, \u00a9 j\u00fcrgen henschel", "s": 1, "fh": 0.86, "fmt": 0.0168}, {"src": "img/ph-11-drawing.webp", "w": 2576, "h": 955, "cap": "existing building, hand drawing", "s": 1, "sc": 0.55, "mid": 1}, {"src": "img/ph-02-interior.webp", "w": 1280, "h": 1651, "cap": "existing parking deck", "s": 1, "sc": 1.301, "fh": 0.80662, "fmt": 0.1702}, {"src": "img/ph-06-plants-v2.webp", "w": 963, "h": 963, "cap": "planting"}, {"src": "img/ph-16-axo-schnitt-v2.webp", "w": 2648, "h": 2329, "cap": "axonometries"}, /* 15.12.: Pflanzen-GIF wieder eigenes Bild (ganz groß), davor; die drei Axonometrien in einer Zeichnung, Verhältnis wie auf der alten Seite */ {"src": "img/ph-cover.webp", "w": 2000, "h": 2000, "cap": "model", "s": 1, "fh": 0.86, "fmt": 0.0168}, {"src": "img/ph-07-plan-v2.webp", "w": 2400, "h": 1395, "cap": "floor plan", "s": 1, "sc": 1.28, "ctr": 1, "fh": 0.9984, "fmt": 0.0008}, {"src": "img/ph-08-detail.webp", "w": 1459, "h": 2400, "cap": "detail axonometry", "s": 1, "sc": 1.45, "ctr": 1, "fh": 0.957, "fmt": 0.0215}, {"src": "img/ph-09-section-v2.webp", "w": 2800, "h": 1260, "cap": "section", "s": 1, "sc": 1.35, "ctr": 1, "fh": 0.999, "fmt": 0.0005}, {"src": "img/ph-10-view.webp", "w": 2728, "h": 1536, "cap": "visualisation", "s": 1, "sc": 1.387, "max": 1}],
-      qgal: 1, /* 15.12.: Zitat steht in der Galerie direkt unter dem Foto */
-      galOff: [{"src": "img/ph-06-plants-v2.webp", "w": 963, "h": 963, "cap": "planting", "s": 1, "sc": 0.98, "fh": 0.784, "fmt": 0.0259}, {"src": "img/ph-03-axo-1.webp", "w": 1938, "h": 2236, "cap": "axonometry", "s": 1, "sc": 0.463, "ctr": 1, "mid": 1, "fh": 0.3241, "fmt": 0.33795}, {"src": "img/ph-04-axo-2.webp", "g": 0.002, "w": 1327, "h": 2400, "cap": "axonometry", "s": 1, "sc": 0.956, "ctr": 1, "fh": 0.87952, "fmt": 0.106}, {"src": "img/ph-05-axo-3.webp", "g": -0.02, "w": 1947, "h": 2286, "cap": "axonometry", "s": 1, "sc": 0.591, "ctr": 1, "mid": 1, "fh": 0.33096, "fmt": 0.33452}] /* 15.12.: Pflanzen + drei Axonometrien zu einer Zeichnung zusammengesetzt (ph-12-axo-group, Anordnung wie auf der alten Seite); Einzelbilder bleiben */ },
+      gal: [{"quote": "\u201cI realized that I can neither live without nature in the city nor spend my entire life in untouched nature. I need people, I need culture, and everything that comes with it.\u201d", "by": "Ot Hoffmann, interview for Biotope City", "href": "https://biotope-city.net/ein-pionier-interview-mit-ot-hofmann/", "quote_de": "\u201eDa ist mir bewusst geworden, dass ich weder ohne Natur in der Stadt leben kann, noch kann ich dort in dieser wundersch\u00f6nen Natur immer leben. Ich brauch die Menschen, ich brauch die Kultur und alles M\u00f6gliche.\u201c", "by_de": "Ot Hoffmann, Interview f\u00fcr Biotope City"}, {"src": "img/ph-01-existing.webp", "w": 1280, "h": 939, "cap": "existing building, \u00a9 j\u00fcrgen henschel", "s": 1, "fh": 0.86, "fmt": 0.0168}, {"src": "img/ph-11-drawing.webp", "w": 2576, "h": 955, "cap": "existing building, hand drawing", "s": 1, "sc": 0.55, "mid": 1}, {"src": "img/ph-02-interior.webp", "w": 1280, "h": 1651, "cap": "existing parking deck", "s": 1, "sc": 1.301, "fh": 0.80662, "fmt": 0.1702}, {"src": "img/ph-06-plants-v2.webp", "w": 963, "h": 963, "cap": "planting", "s": 1, "sc": 0.98, "fh": 0.784, "fmt": 0.0259}, {"src": "img/ph-03-axo-1.webp", "w": 1938, "h": 2236, "cap": "axonometry", "s": 1, "sc": 0.463, "ctr": 1, "mid": 1, "fh": 0.3241, "fmt": 0.33795}, {"src": "img/ph-04-axo-2.webp", "g": 0.002, "w": 1327, "h": 2400, "cap": "axonometry", "s": 1, "sc": 0.956, "ctr": 1, "fh": 0.87952, "fmt": 0.106}, {"src": "img/ph-05-axo-3.webp", "g": -0.02, "w": 1947, "h": 2286, "cap": "axonometry", "s": 1, "sc": 0.591, "ctr": 1, "mid": 1, "fh": 0.33096, "fmt": 0.33452}, {"src": "img/ph-cover.webp", "w": 2000, "h": 2000, "cap": "model", "s": 1, "fh": 0.86, "fmt": 0.0168}, {"src": "img/ph-07-plan-v2.webp", "w": 2400, "h": 1395, "cap": "floor plan", "s": 1, "sc": 1.28, "ctr": 1, "fh": 0.9984, "fmt": 0.0008}, {"src": "img/ph-08-detail.webp", "w": 1459, "h": 2400, "cap": "detail axonometry", "s": 1, "sc": 1.45, "ctr": 1, "fh": 0.957, "fmt": 0.0215}, {"src": "img/ph-09-section-v2.webp", "w": 2800, "h": 1260, "cap": "section", "s": 1, "sc": 1.35, "ctr": 1, "fh": 0.999, "fmt": 0.0005}, {"src": "img/ph-10-view.webp", "w": 2728, "h": 1536, "cap": "visualisation", "s": 1, "sc": 1.387, "max": 1}] },
     { id: 'bda-galerie-berlin', t: 'bda galerie berlin', y: 2024, kind: 'photo', ar: '3 / 2', cover: 'img/kn-cover-v2.webp', cw: 2048, ch: 1365, cn: 7, cm: 7,
       sub: 'knaupen als kulturtechnik, vorbereitende untersuchungen einer neuen ästhetik des bauens', who: 'malik al bosta, ferdinand arends, hendrik kronenberger, jens metz,<br>frederic omlor, ulrich pantle, marco schneider, max sordon', place: 'berlin, germany',
       text: {"en": ["The exhibition Knaupen als Kulturtechnik \u2013 Vorbereitende Untersuchungen zu einer neuen \u00c4sthetik des Bauens (Knaupen as a Cultural Technique \u2013 Preliminary Studies towards a New Aesthetic of Building) was on display at the BDA Gallery in Berlin from September to October 2024.", "Knaupen, also spelled Knauben, is a term used in the Saarland region and neighbouring areas to describe a predominantly manual, amateur practice of working on buildings or around and inside the home. It can be understood as a form of DIY or bricolage (FR). The meaning is not clearly defined and ranges from poorly executed repairs using unsuitable materials that only last for a short time, to the efficient (re)establishment of the functionality of even complex building projects using the simplest means, sometimes resulting in a certain degree of elegance.", "Today, this sustainable and humanistic approach to reusing objects and building components that would otherwise be considered waste or beyond repair is more relevant than ever. The exhibition seeks to introduce this rudimentary practice, deeply rooted in the cultural fabric of the Saarland, and the different, perhaps even desirable, aesthetic of building that emerges from it.", "An exhibition catalogue was subsequently developed in collaboration with Max Sordon and published in an edition of 400 copies. Some of the exhibits were further developed and reworked for a subsequent exhibition at the Kulturzentrum am Eurobahnhof KuBa in Saarbr\u00fccken in June and July 2025. Afterwards, they were further modified, rebuilt, repurposed or dismantled, each finding its way back into a cycle of reuse and transformation."], "de": ["Die Ausstellung Knaupen als Kulturtechnik \u2013 Vorbereitende Untersuchungen zu einer neuen \u00c4sthetik des Bauens war von September bis Oktober 2024 in der BDA Galerie in Berlin zu sehen.", "Knaupen, auch Knauben geschrieben, ist ein Begriff aus dem Saarland und den angrenzenden Regionen f\u00fcr eine \u00fcberwiegend handwerkliche, laienhafte Praxis des Arbeitens an Geb\u00e4uden oder rund um und im Haus. Man kann sie als eine Form von Heimwerken oder Bricolage (FR) verstehen. Die Bedeutung ist nicht klar umrissen und reicht von schlecht ausgef\u00fchrten Reparaturen mit ungeeigneten Materialien, die nur kurz halten, bis zur effizienten (Wieder-)Herstellung der Funktion auch komplexer Bauvorhaben mit einfachsten Mitteln, bisweilen mit einem gewissen Grad an Eleganz.", "Heute ist dieser nachhaltige und humanistische Umgang mit der Wiederverwendung von Gegenst\u00e4nden und Bauteilen, die sonst als Abfall oder nicht mehr reparabel gelten w\u00fcrden, relevanter denn je. Die Ausstellung m\u00f6chte diese rudiment\u00e4re, tief in der Kultur des Saarlandes verwurzelte Praxis vorstellen und die andere, vielleicht sogar w\u00fcnschenswerte \u00c4sthetik des Bauens, die daraus entsteht.", "Anschlie\u00dfend entstand in Zusammenarbeit mit Max Sordon ein Ausstellungskatalog in einer Auflage von 400 Exemplaren. Einige der Exponate wurden f\u00fcr eine folgende Ausstellung im Kulturzentrum am Eurobahnhof KuBa in Saarbr\u00fccken im Juni und Juli 2025 weiterentwickelt und \u00fcberarbeitet. Danach wurden sie weiter ver\u00e4ndert, umgebaut, umgenutzt oder demontiert und fanden so jeweils ihren Weg zur\u00fcck in einen Kreislauf aus Wiederverwendung und Verwandlung."]},
       link: { l: 'bda-berlin.de', u: 'https://blog.bda-berlin.de/tag/knaupen/' },
       pdf: { l: 'deutsches architekt:innen blatt PDF', u: '#dab-blatt' },
-      gal2: [{"src": "img/kn-17-collage.webp", "w": 1287, "h": 1717, "cap": "collage", "s": 1, "fh": 0.9, "fmt": 0.05}, {"src": "img/kn-18-model.webp", "w": 1287, "h": 1717, "cap": "model", "s": 1, "fh": 0.86, "fmt": 0.1}, {"video": "vid/kn-film.mp4", "poster": "vid/kn-film-poster.jpg", "w": 1280, "h": 720, "cap": "model making", "fh": 0.64, "fmt": 0.18}, {"video": "vid/kn-clip.mp4", "poster": "vid/kn-clip-poster.jpg", "w": 720, "h": 1280, "cap": "preparing the panels", "fh": 0.86, "fmt": 0.07}, {"src": "img/kn-19-window.webp", "w": 1288, "h": 1717, "cap": "lettering the shop window", "s": 1, "fh": 0.8, "fmt": 0.12}, {"src": "img/kn-20-wall-drawing.webp", "w": 1288, "h": 1717, "cap": "wall drawing", "s": 1, "fh": 0.9, "fmt": 0.03}, {"video": "vid/kn-wandbau.mp4", "poster": "vid/kn-wandbau-poster.jpg", "w": 900, "h": 900, "cap": "wall construction", "fh": 0.8, "fmt": 0.1}],
+      gal2: [{"video": "vid/kn-film.mp4", "poster": "vid/kn-film-poster.jpg", "w": 1280, "h": 720, "cap": "model making", "fh": 0.64, "fmt": 0.18}, {"src": "img/kn-17-collage.webp", "w": 1287, "h": 1717, "cap": "collage", "s": 1, "fh": 0.9, "fmt": 0.05}, {"src": "img/kn-18-model.webp", "w": 1287, "h": 1717, "cap": "model", "s": 1, "fh": 0.86, "fmt": 0.1}, {"video": "vid/kn-clip.mp4", "poster": "vid/kn-clip-poster.jpg", "w": 720, "h": 1280, "cap": "preparing the panels", "fh": 0.86, "fmt": 0.07}, {"src": "img/kn-19-window.webp", "w": 1288, "h": 1717, "cap": "lettering the shop window", "s": 1, "fh": 0.8, "fmt": 0.12}, {"src": "img/kn-20-wall-drawing.webp", "w": 1288, "h": 1717, "cap": "wall drawing", "s": 1, "fh": 0.9, "fmt": 0.03}, {"video": "vid/kn-wandbau.mp4", "poster": "vid/kn-wandbau-poster.jpg", "w": 900, "h": 900, "cap": "wall construction", "fh": 0.8, "fmt": 0.1}],
       gal: [{"src": "img/kn-02-wall.webp", "w": 2362, "h": 2362, "cap": "wall installation", "s": 1, "sc": 1.125, "ctr": 1, "off": 0.03, "fh": 1, "fmt": 0}, {"zt": [0.488, 0.38, 3.6], "src": "img/kn-01-door.webp", "w": 1771, "h": 2362, "cap": "door, knaupen / knauben", "s": 1, "sc": 1.533, "ctr": 1, "fh": 0.95046, "fmt": 0.04954}, {"src": "img/kn-03-armchair-v2.webp", "w": 1287, "h": 1717, "cap": "exhibition view", "s": 1, "sc": 1.314, "ctr": 1, "off": -0.03, "fh": 0.9198, "fmt": 0.009624}, {"src": "img/kn-04-kitchen-detail-v2.webp", "w": 1287, "h": 1717, "cap": "detail", "s": 1, "sc": 1.087, "ctr": 1, "fh": 1, "fmt": 0}, {"src": "img/kn-05-brickwall-v2.webp", "w": 1287, "h": 1717, "cap": "exhibition view", "s": 1, "sc": 1.643, "ctr": 1, "fh": 0.92008, "fmt": 0.07033}, {"src": "img/kn-06-kitchen-v2.webp", "w": 1287, "h": 1717, "cap": "kitchen", "s": 1, "sc": 1.026, "ctr": 1, "off": -0.04, "fh": 0.80028, "fmt": 0.023966}, {"src": "img/kn-07-table-top-v2.webp", "w": 1717, "h": 1287, "cap": "table, view from above", "s": 1, "sc": 0.909, "ctr": 1, "off": 0.04, "fh": 0.59994, "fmt": 0.352053}, {"src": "img/kn-08-detail-v2.webp", "w": 1287, "h": 1717, "cap": "detail", "s": 1, "sc": 1.013, "ctr": 1, "off": -0.03, "fh": 0.74962, "fmt": 0.030046}, {"src": "img/kn-09-ernst-v2.webp", "w": 1287, "h": 1717, "cap": "detail", "s": 1, "sc": 0.755, "ctr": 1, "off": 0.05, "fh": 0.85, "fmt": 0.075}, {"src": "img/kn-13-poster.webp", "w": 1718, "h": 1717, "cap": "poster", "s": 1, "sc": 0.93, "ctr": 1, "fh": 0.7998, "fmt": 0.024024}, {"src": "img/kn-14-catalogue-cover.webp", "w": 1080, "h": 1080, "cap": "catalogue", "s": 1, "ctr": 1, "sc": 1.371, "fh": 0.85002, "fmt": 0.018}, {"src": "img/kn-15-catalogue-spine.webp", "w": 1080, "h": 1080, "cap": "catalogue, spine", "s": 1, "ctr": 1, "sc": 1.062, "fh": 0.8496, "fmt": 0.13235}, {"src": "img/kn-16-catalogue-back.webp", "w": 1080, "h": 1080, "cap": "catalogue, back", "s": 1, "ctr": 1, "sc": 1.214, "fh": 0.8498, "fmt": 0.018}, {"src": "img/kn-10-opening-v2.webp", "w": 2400, "h": 1600, "cap": "opening", "s": 1, "sc": 1.065, "ctr": 1, "fh": 0.9798, "fmt": 0.0101}] },
     { id: 'take-five-studio', t: 'take five studio', y: 2023, kind: 'photo', ar: '3 / 4', cover: 'img/tf-11-kitchen-2.webp', cw: 1810, ch: 2400, cm: 7,
       sub: 'transformation of a former archive into a studio space', who: 'ferdinand arends, sigrid arends,<br>hendrik kronenberger, frederic omlor', place: 'saarbr\u00fccken, germany',
       text: {"en": ["The architecture collective Take Five was founded during the pandemic in a vacant ground-floor retail space in Saarbr\u00fccken. Alongside collaborative design studies and competition entries, the collective also organised social gatherings and exhibitions in their shared space. After the pandemic, the original space was rented to new tenants, prompting the collective to look for a new studio. On the seventh floor of the same building, an opportunity arose to convert a 46 sqm archive into a workspace. The design, however, was intended to preserve the possibility of the space being used as a residential apartment in the future.", "In addition to opening up the fa\u00e7ade towards the terrace, the conversion incorporated a bathroom, a fully equipped kitchen and six workstations. The new roof insulation made the additional interior insulation and a suspended ceiling unnecessary, allowing the ceiling and the wall to remain exposed in their original, unrefined materials."], "de": ["Das Architekturkollektiv Take Five wurde w\u00e4hrend der Pandemie in einer leerstehenden Ladenfl\u00e4che im Erdgeschoss in Saarbr\u00fccken gegr\u00fcndet. Neben gemeinsamen Entwurfsstudien und Wettbewerbsbeitr\u00e4gen organisierte das Kollektiv in seinen gemeinsamen R\u00e4umen auch soziale Zusammenk\u00fcnfte und Ausstellungen. Nach der Pandemie wurde die urspr\u00fcngliche Fl\u00e4che an neue Mieter vergeben, sodass das Kollektiv ein neues Studio suchte. Im siebten Stock desselben Geb\u00e4udes ergab sich die Gelegenheit, ein 46 m\u00b2 gro\u00dfes Archiv in einen Arbeitsraum umzubauen. Der Entwurf sollte jedoch die M\u00f6glichkeit erhalten, den Raum in Zukunft als Wohnung zu nutzen.", "Neben der \u00d6ffnung der Fassade zur Terrasse umfasste der Umbau ein Bad, eine voll ausgestattete K\u00fcche und sechs Arbeitspl\u00e4tze. Die neue Dachd\u00e4mmung machte eine zus\u00e4tzliche Innend\u00e4mmung und eine abgeh\u00e4ngte Decke \u00fcberfl\u00fcssig, sodass Decke und Wand in ihren urspr\u00fcnglichen, unver\u00e4nderten Materialien sichtbar bleiben konnten."]},
-      gal: [{"src": "img/tf-01-plan.webp", "w": 1847, "h": 2400, "cap": "floor plan", "s": 1, "sc": 1.105, "ctr": 1}, {"src": "img/tf-02-archive.webp", "w": 1646, "h": 2400, "cap": "former archive", "s": 1, "sc": 1.29, "ctr": 1, "off": 0.04, "eqh": 1}, {"src": "img/tf-04-demolition-2.webp", "w": 1536, "h": 2048, "cap": "demolition", "s": 1, "sc": 1.07, "ctr": 1, "eqh": 1}, {"src": "img/tf-03-demolition-1.webp", "w": 2048, "h": 1536, "cap": "demolition", "s": 1, "sc": 0.875, "ctr": 1}, {"src": "img/tf-05-wall-opening.webp", "w": 1536, "h": 2048, "cap": "opening in the wall", "s": 1, "sc": 1.0, "ctr": 1}, {"src": "img/tf-06-windows.webp", "w": 1800, "h": 2400, "cap": "new windows", "s": 1, "sc": 1.607, "ctr": 1}, {"src": "img/tf-07-brick-wall.webp", "w": 1800, "h": 2400, "cap": "exposed brick wall", "s": 1, "sc": 0.962, "ctr": 1, "off": -0.04}, {"src": "img/tf-08-drywall.webp", "w": 1536, "h": 2048, "cap": "drywall partition", "s": 1, "sc": 1.333, "ctr": 1, "off": 0.03}, {"src": "img/tf-09-kitchen.webp", "w": 2400, "h": 1800, "cap": "kitchen", "s": 1, "sc": 0.865, "ctr": 1, "off": 0.06}, {"src": "img/tf-10-workspace.webp", "w": 2400, "h": 1800, "cap": "workspace", "s": 1, "sc": 0.814, "ctr": 1, "off": -0.03}, {"src": "img/tf-11-kitchen-2.webp", "w": 1810, "h": 2400, "cap": "kitchen", "s": 1, "sc": 1.532, "ctr": 1}] /* 15.12.: Archiv und 2. Abriss-Foto nebeneinander in gleicher Höhe (eqh), 1. Abriss-Foto danach */ },
+      gal: [{"src": "img/tf-01-plan.webp", "w": 1847, "h": 2400, "cap": "floor plan", "s": 1, "sc": 1.105, "ctr": 1}, {"src": "img/tf-02-archive.webp", "w": 1646, "h": 2400, "cap": "former archive", "s": 1, "sc": 1.29, "ctr": 1, "off": 0.04}, {"src": "img/tf-03-demolition-1.webp", "w": 2048, "h": 1536, "cap": "demolition", "s": 1, "sc": 0.875, "ctr": 1}, {"src": "img/tf-04-demolition-2.webp", "w": 1536, "h": 2048, "cap": "demolition", "s": 1, "sc": 1.07, "ctr": 1}, {"src": "img/tf-05-wall-opening.webp", "w": 1536, "h": 2048, "cap": "opening in the wall", "s": 1, "sc": 1.0, "ctr": 1}, {"src": "img/tf-06-windows.webp", "w": 1800, "h": 2400, "cap": "new windows", "s": 1, "sc": 1.607, "ctr": 1}, {"src": "img/tf-07-brick-wall.webp", "w": 1800, "h": 2400, "cap": "exposed brick wall", "s": 1, "sc": 0.962, "ctr": 1, "off": -0.04}, {"src": "img/tf-08-drywall.webp", "w": 1536, "h": 2048, "cap": "drywall partition", "s": 1, "sc": 1.333, "ctr": 1, "off": 0.03}, {"src": "img/tf-09-kitchen.webp", "w": 2400, "h": 1800, "cap": "kitchen", "s": 1, "sc": 0.865, "ctr": 1, "off": 0.06}, {"src": "img/tf-10-workspace.webp", "w": 2400, "h": 1800, "cap": "workspace", "s": 1, "sc": 0.814, "ctr": 1, "off": -0.03}, {"src": "img/tf-11-kitchen-2.webp", "w": 1810, "h": 2400, "cap": "kitchen", "s": 1, "sc": 1.532, "ctr": 1}] },
     { id: 'light-study', t: 'light study', y: 2026, kind: 'photo', ar: '4 / 5', cover: 'img/ls-cover.webp', cw: 2000, ch: 1714, cgl: 6, sub: 'vectorworks + unreal engine + lightroom', notext: true, text: {"en": [], "de": []},
-      gal: [{"src": "img/ls-03-day-v2.webp", "w": 2000, "h": 1714, "cap": "day", "vh": 1, "s": 1, "sc": 0.953, "ctr": 1, "mid": 1}, {"src": "img/ls-02-night-v2.webp", "w": 2000, "h": 1714, "cap": "night", "vh": 1, "s": 1, "sc": 1.025, "ctr": 1, "mid": 1}],
-      end3: [{"src": "img/ls-cover.webp", "w": 2000, "h": 1714, "cap": "light study"}, {"src": "img/ls-03-day-v2.webp", "w": 2000, "h": 1714, "cap": "day"}, {"src": "img/ls-02-night-v2.webp", "w": 2000, "h": 1714, "cap": "night"}], /* 15.12.: am Ende alle drei Bilder nebeneinander */
-      galOff: [{"src": "img/ls-01-dusk.webp", "w": 2000, "h": 2000, "cap": "dusk", "s": 1, "sc": 1.323, "ctr": 1, "mid": 1}] /* 15.12.: auf Ludwigs Wunsch aus der Galerie genommen (Datei bleibt) */ },
+      gal: [{"src": "img/ls-03-day.webp", "w": 2000, "h": 2000, "cap": "day", "s": 1, "sc": 0.953, "ctr": 1, "mid": 1}, {"src": "img/ls-01-dusk.webp", "w": 2000, "h": 2000, "cap": "dusk", "s": 1, "sc": 1.323, "ctr": 1, "mid": 1}, {"src": "img/ls-02-night.webp", "w": 2000, "h": 2000, "cap": "night", "s": 1, "sc": 1.025, "ctr": 1, "mid": 1}] },
     { id: 'renaissance-theater', t: 'renaissance theater berlin', y: 2026, kind: 'render', ar: '5 / 4', cover: 'img/rt-cover.webp', cw: 1886, ch: 2200, cn: 6, cm: 7,
       who: 'julia barthel, leo ruchholtz, marco schneider', place: 'berlin, germany',
       text: {"en": ["The Renaissance Theater Berlin, an important part of Berlin\u2019s cultural history since 1922, is the only fully preserved Art Deco theatre in Europe.", "During a workshop involving the theatre, TU Berlin and the architecture collective Noibau, a proposal was developed to temporarily address the ensemble\u2019s current lack of storage space. The intervention combines storage facilities, urban greenery and a social meeting place, serving not only the theatre but also the surrounding neighbourhood.", "A scaffolding structure brings together low-cost storage containers, rainwater harvesting for the irrigation of climbing plants, hydroponic modules that can be operated and maintained by local residents, and advertising surfaces facing the street. Together, these elements form a colourful, multifunctional structure that remains entirely reversible."], "de": ["Das Renaissance-Theater Berlin, seit 1922 ein wichtiger Teil der Berliner Kulturgeschichte, ist das einzige vollst\u00e4ndig erhaltene Art-D\u00e9co-Theater Europas.", "In einem Workshop mit dem Theater, der TU Berlin und dem Architekturkollektiv Noibau wurde ein Vorschlag entwickelt, um den aktuellen Lagerplatzmangel des Ensembles vor\u00fcbergehend zu beheben. Die Intervention verbindet Lagerfl\u00e4chen, urbanes Gr\u00fcn und einen sozialen Treffpunkt und dient nicht nur dem Theater, sondern auch der umliegenden Nachbarschaft.", "Eine Ger\u00fcststruktur vereint kost\u00fcnstige Lagercontainer, Regenwassernutzung zur Bew\u00e4sserung von Kletterpflanzen, hydroponische Module, die von den Anwohnerinnen und Anwohnern betrieben und gepflegt werden k\u00f6nnen, sowie Werbefl\u00e4chen zur Stra\u00dfe hin. Zusammen bilden diese Elemente eine farbenfrohe, multifunktionale Struktur, die vollst\u00e4ndig reversibel bleibt."]},
-      gal: [{"src": "img/rt-02-street.webp", "w": 2048, "h": 1536, "cap": "existing situation", "s": 1, "sc": 0.93, "ctr": 1}, {"src": "img/rt-07-plan.webp", "w": 1627, "h": 1600, "cap": "site plan over the historic floor plan", "s": 1, "sc": 1.452, "ctr": 1}, {"src": "img/rt-01-axo.webp", "w": 2400, "h": 1329, "cap": "axonometry", "s": 1, "sc": 1.225, "ctr": 1}, {"src": "img/rt-04-model-long.webp", "w": 2048, "h": 1536, "cap": "model", "s": 1, "sc": 1.2, "ctr": 1, "off": 0.05}, {"src": "img/rt-06-model-elev.webp", "w": 2048, "h": 1305, "cap": "model elevation", "s": 1, "sc": 0.717, "ctr": 1, "off": -0.04}, {"src": "img/rt-03-model-v2.webp", "w": 2048, "h": 1305, "cap": "model", "s": 1, "sc": 1.286, "ctr": 1, "off": 0.07} /* 15.12.: oben/unten je 115 px beschnitten → gleiche Höhe wie die Modellansicht daneben */, {"src": "img/rt-05-model-top.webp", "w": 1536, "h": 2048, "cap": "model detail", "s": 1, "sc": 1.077, "ctr": 1, "off": 0.03}] },
+      gal: [{"src": "img/rt-02-street.webp", "w": 2048, "h": 1536, "cap": "existing situation", "s": 1, "sc": 0.93, "ctr": 1}, {"src": "img/rt-07-plan.webp", "w": 1627, "h": 1600, "cap": "site plan over the historic floor plan", "s": 1, "sc": 1.452, "ctr": 1}, {"src": "img/rt-01-axo.webp", "w": 2400, "h": 1329, "cap": "axonometry", "s": 1, "sc": 1.225, "ctr": 1}, {"src": "img/rt-04-model-long.webp", "w": 2048, "h": 1536, "cap": "model", "s": 1, "sc": 1.2, "ctr": 1, "off": 0.05}, {"src": "img/rt-06-model-elev.webp", "w": 2048, "h": 1305, "cap": "model elevation", "s": 1, "sc": 0.717, "ctr": 1, "off": -0.04}, {"src": "img/rt-03-model.webp", "w": 2048, "h": 1536, "cap": "model", "s": 1, "sc": 1.286, "ctr": 1, "off": 0.07}, {"src": "img/rt-05-model-top.webp", "w": 1536, "h": 2048, "cap": "model detail", "s": 1, "sc": 1.077, "ctr": 1, "off": 0.03}] },
     { id: 'pedestrian-bridge', t: 'pedestrian bridge', y: 2025, kind: 'render', ar: '5 / 4', cover: 'img/pb-01-aerial.webp', cw: 2400, ch: 1666, cn: 7, cm: 7, cmt: 1,
       sub: 'scheuklappen & weitsicht',
       note: { en: 'europacity bridge design tu berlin, prize winner', de: 'europacity bridge design tu berlin, preisträger' },
       who: 'julius morgenstern', place: 'berlin, germany',
       text: {"en": ["The design for a pedestrian bridge connecting the newly developed Europacity with the residential neighbourhood to the west across the railway tracks was developed as part of a student ideas competition. The proposal builds upon the new open-space design on the western side, extending it through a carefully shaped topography that creates elevated viewpoints and new visual connections. On the eastern side, the bridge abutment is integrated into a landscaped green mound and complemented by a forecourt with seating areas.", "The bridge structure consists of cantilevered arms, each fixed at one end and arranged in a mirrored, symmetrical system. Working together, they provide the structural capacity required to span the railway tracks without the need for intermediate supports within the railway corridor."], "de": ["Der Entwurf f\u00fcr eine Fu\u00dfg\u00e4ngerbr\u00fccke, die das neu entwickelte Europacity \u00fcber die Bahngleise hinweg mit dem Wohnquartier im Westen verbindet, entstand im Rahmen eines studentischen Ideenwettbewerbs. Der Vorschlag baut auf der neuen Freiraumgestaltung auf der Westseite auf und f\u00fchrt sie durch eine sorgf\u00e4ltig modellierte Topografie weiter, die erh\u00f6hte Aussichtspunkte und neue Sichtbeziehungen schafft. Auf der Ostseite ist das Br\u00fcckenwiderlager in einen landschaftlich gestalteten gr\u00fcnen H\u00fcgel integriert und durch einen Vorplatz mit Sitzbereichen erg\u00e4nzt.", "Das Br\u00fcckentragwerk besteht aus auskragenden Armen, die jeweils an einem Ende eingespannt und in einem gespiegelten, symmetrischen System angeordnet sind. Gemeinsam erbringen sie die Tragf\u00e4higkeit, die n\u00f6tig ist, um die Bahngleise ohne Zwischenst\u00fctzen im Gleiskorridor zu \u00fcberspannen."]},
-      gal: [{"src": "img/pb-01-aerial.webp", "w": 2400, "h": 1666, "cap": "aerial view", "s": 1, "sc": 0.814, "ctr": 1}, {"src": "img/pb-04-section.webp", "w": 2239, "h": 694, "cap": "section", "s": 1, "sc": 0.8, "ctr": 1}, {"src": "img/pb-03-entrance.webp", "w": 2400, "h": 2400, "cap": "entrance", "s": 1, "sc": 1.125, "ctr": 1}, {"src": "img/pb-05-walkway.webp", "w": 2400, "h": 2400, "cap": "bridge deck", "s": 1, "sc": 0.87, "ctr": 1, "off": 0.04}, {"src": "img/pb-08-structure-row.webp", "w": 2858, "h": 914, "cap": "structural system"}, /* 15.12.: die drei übereinanderliegenden Tragwerks-Darstellungen nebeneinander (aus pb-06, Datei bleibt) */ {"src": "img/pb-07-detail.webp", "w": 2400, "h": 2400, "cap": "detail", "s": 1, "sc": 1.256, "ctr": 1}, {"src": "img/pb-01-aerial.webp", "w": 2400, "h": 1666, "cap": "aerial view", "keep": 1}] /* 15.12.: Eingang + Brückendeck nebeneinander, Schnitt groß, Detail groß, am Ende das Luftbild in Originalbeschnitt */,
-      galOff: [{"src": "img/pb-02-plan-cut3.webp", "w": 2313, "h": 2313, "cap": "site plan", "s": 1, "sc": 1.53, "ctr": 1, "fh": 0.9304, "fmt": 0.0348}] /* 15.12.: Lageplan auf Ludwigs Wunsch raus (Datei bleibt) */ },
+      gal: [{"src": "img/pb-01-aerial.webp", "w": 2400, "h": 1666, "cap": "aerial view", "s": 1, "sc": 0.814, "ctr": 1}, {"src": "img/pb-02-plan-cut3.webp", "w": 2313, "h": 2313, "cap": "site plan", "s": 1, "sc": 1.53, "ctr": 1, "fh": 0.9304, "fmt": 0.0348}, {"src": "img/pb-03-entrance.webp", "w": 2400, "h": 2400, "cap": "entrance", "s": 1, "sc": 1.125, "ctr": 1}, {"src": "img/pb-04-section.webp", "w": 2239, "h": 694, "cap": "section", "s": 1, "sc": 0.8, "ctr": 1}, {"src": "img/pb-05-walkway.webp", "w": 2400, "h": 2400, "cap": "bridge deck", "s": 1, "sc": 0.87, "ctr": 1, "off": 0.04}, {"src": "img/pb-06-structure.webp", "w": 963, "h": 1717, "cap": "structural system", "s": 1, "sc": 1.696, "ctr": 1}, {"src": "img/pb-07-detail.webp", "w": 2400, "h": 2400, "cap": "detail", "s": 1, "sc": 1.256, "ctr": 1}] },
     { id: 'student-housing', t: 'student housing', y: 2022, kind: 'render', ar: '1 / 1', cover: 'img/sh-01-render.webp', cw: 2112, ch: 2112, cn: 6, cm: 6, cmt: 2,
       sub: 'transformation of a former coal mine into a university campus', who: 'fabienne gro\u00df and max sordon', place: 'g\u00f6ttelborn, germany',
       text: {"en": ["The Schwarz-Wei\u00df-Gang (Black-and-White Corridor) at the present-day G\u00f6ttelborn Campus is a relic of the former G\u00f6ttelborn coal mine. The corridor once led miners from the changing rooms to the shaft in the morning and back again in the evening. Its name derives from the miners\u2019 clothing, which was white in the morning and black by the end of the working day.", "The approximately 100-metre-long corridor, located directly adjacent to the htw saar Faculty of Architecture, is to be converted into student housing. A second storey, constructed entirely in timber, is added to the existing structure, projecting beyond it on one side to accommodate an access corridor suspended alongside the original building. The wooden structure is articulated by landscaped communal terraces, which are connected to the shared spaces."], "de": ["Der Schwarz-Wei\u00df-Gang auf dem heutigen Campus G\u00f6ttelborn ist ein Relikt der ehemaligen Grube G\u00f6ttelborn. Der Gang f\u00fchrte die Bergleute fr\u00fcher morgens von der Waschkaue zum Schacht und abends wieder zur\u00fcck. Sein Name geht auf die Kleidung der Bergleute zur\u00fcck, die morgens wei\u00df und am Ende der Schicht schwarz war.", "Der etwa 100 Meter lange Gang, direkt neben der Fakult\u00e4t f\u00fcr Architektur der htw saar gelegen, soll zu Studierendenwohnungen umgebaut werden. Auf den Bestand wird ein zweites Geschoss aufgesetzt, das vollst\u00e4ndig in Holz errichtet ist und auf einer Seite \u00fcber ihn hinauskragt, um einen Erschlie\u00dfungsgang aufzunehmen, der neben dem urspr\u00fcnglichen Geb\u00e4ude abgeh\u00e4ngt ist. Die Holzstruktur wird durch begr\u00fcnte Gemeinschaftsterrassen gegliedert, die mit den Gemeinschaftsr\u00e4umen verbunden sind."]},
@@ -1021,8 +816,7 @@ window.addEventListener('load', function () { hbAlign(); });
       note: 'wettbewerbe aktuell f\u00f6rderpreis', place: '\u00fcberrherrn, germany',
       text: {"en": ["The Museum of Abstract Art is conceived as an experiment in spatial perception, inviting visitors to consciously leave the outside world behind through architectural means and immerse themselves in the interior world of abstract art. After experiencing the artworks, visitors return to the natural world, where a glass pavilion offers a space to reflect on their visit within the surrounding landscape.", "The concept is based on the duality between two architectural elements: the stone building represents the hidden, concealed and subterranean nature of the art world, while the glass pavilion embodies the visible and familiar qualities of the world we inhabit."], "de": ["Das Museum f\u00fcr abstrakte Kunst ist als Experiment der Raumwahrnehmung konzipiert. Es l\u00e4dt die Besucher ein, die Au\u00dfenwelt mit architektonischen Mitteln bewusst hinter sich zu lassen und in die Innenwelt der abstrakten Kunst einzutauchen. Nach der Begegnung mit den Kunstwerken kehren die Besucher in die nat\u00fcrliche Welt zur\u00fcck, in der ein Glaspavillon Raum bietet, den Besuch in der umgebenden Landschaft nachklingen zu lassen.", "Das Konzept beruht auf der Dualit\u00e4t zweier architektonischer Elemente: Das steinerne Geb\u00e4ude steht f\u00fcr die verborgene, verdeckte und unterirdische Natur der Kunstwelt, w\u00e4hrend der Glaspavillon die sichtbaren und vertrauten Eigenschaften der Welt verk\u00f6rpert, in der wir leben."]},
       link: { l: 'wettbewerbe-aktuell.de', u: 'https://www.wettbewerbe-aktuell.de/ergebnis/wa-Foerderpreis-WS-2023-24-HTW-Saar-350894' },
-      gal: [{"src": "img/mu-01-thesis.webp", "w": 2130, "h": 2400, "cap": "bachelor thesis", "s": 1, "sc": 1.163, "ctr": 1}, {"src": "img/mu-02-exterior.webp", "w": 2400, "h": 2400, "cap": "exterior view", "s": 1, "sc": 1.37, "ctr": 1}, {"src": "img/mu-03-tension.webp", "w": 2400, "h": 1535, "cap": "dramaturgy of tension", "s": 1, "sc": 0.875, "ctr": 1}, {"src": "img/mu-04-axo.webp", "w": 2121, "h": 2400, "cap": "axonometry", "s": 1, "sc": 1.357, "ctr": 1}, {"src": "img/mu-05-plan.webp", "w": 2400, "h": 1600, "cap": "ground floor plan", "s": 1, "sc": 0.76, "ctr": 1}, {"src": "img/mu-06-plan-basement.webp", "w": 2400, "h": 1600, "cap": "basement plan", "s": 1, "sc": 1.07, "ctr": 1}, {"src": "img/mu-08-interior.webp", "w": 2400, "h": 2395, "cap": "interior view", "s": 1, "sc": 1.29, "ctr": 1}, {"src": "img/mu-09-detail-stone.webp", "w": 2400, "h": 1905, "cap": "section and facade, stone building", "s": 1, "sc": 1.08, "ctr": 1, "mid": 1}, {"src": "img/mu-10-detail-glass.webp", "w": 2400, "h": 1521, "cap": "section and facade, glass pavilion", "s": 1, "sc": 0.81, "ctr": 1, "mid": 1}],
-      galOff: [{"src": "img/mu-07-paths.webp", "w": 636, "h": 2400, "cap": "circulation concepts", "s": 1, "sc": 1.22, "ctr": 1}] /* 15.12.: auf Ludwigs Wunsch raus (Datei bleibt) */ }
+      gal: [{"src": "img/mu-01-thesis.webp", "w": 2130, "h": 2400, "cap": "bachelor thesis", "s": 1, "sc": 1.163, "ctr": 1}, {"src": "img/mu-02-exterior.webp", "w": 2400, "h": 2400, "cap": "exterior view", "s": 1, "sc": 1.37, "ctr": 1}, {"src": "img/mu-03-tension.webp", "w": 2400, "h": 1535, "cap": "dramaturgy of tension", "s": 1, "sc": 0.875, "ctr": 1}, {"src": "img/mu-04-axo.webp", "w": 2121, "h": 2400, "cap": "axonometry", "s": 1, "sc": 1.357, "ctr": 1}, {"src": "img/mu-05-plan.webp", "w": 2400, "h": 1600, "cap": "ground floor plan", "s": 1, "sc": 0.76, "ctr": 1}, {"src": "img/mu-06-plan-basement.webp", "w": 2400, "h": 1600, "cap": "basement plan", "s": 1, "sc": 1.07, "ctr": 1}, {"src": "img/mu-07-paths.webp", "w": 636, "h": 2400, "cap": "circulation concepts", "s": 1, "sc": 1.22, "ctr": 1}, {"src": "img/mu-08-interior.webp", "w": 2400, "h": 2395, "cap": "interior view", "s": 1, "sc": 1.29, "ctr": 1}, {"src": "img/mu-09-detail-stone.webp", "w": 2400, "h": 1905, "cap": "section and facade, stone building", "s": 1, "sc": 1.08, "ctr": 1, "mid": 1}, {"src": "img/mu-10-detail-glass.webp", "w": 2400, "h": 1521, "cap": "section and facade, glass pavilion", "s": 1, "sc": 0.81, "ctr": 1, "mid": 1}] }
   ];
 
   var GAL = [
@@ -1065,7 +859,7 @@ window.addEventListener('load', function () { hbAlign(); });
     ],
     publications: [
       ['2026', { en: 'featured in “terra mare – desire and controvers in provincia di macerata”, tu berlin', de: 'erwähnt in „terra mare – desire and controvers in provincia di macerata“, tu berlin' }],
-      ['2024', { en: 'catalogue “knaupen als kulturtechnik”, isbn 978-3-9824746-1-9', de: 'katalog „knaupen als kulturtechnik“, isbn 978-3-9824746-1-9' }]
+      ['2024', { en: 'catalogue “knaupen als kulturtechnik”<br>isbn 978-3-9824746-1-9', de: 'katalog „knaupen als kulturtechnik“<br>isbn 978-3-9824746-1-9' }]
     ]
   };
 
@@ -1171,8 +965,7 @@ window.addEventListener('load', function () { hbAlign(); });
       '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words(ui('index')) + '</button> ' +
       '<a href="#about"' + cur('about') + ' data-fk="n2">' + words(ui('about')) + '</a> ' +
       '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
-      (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 15.12. Test: deutsche Version und en/de-Knöpfe weg (deutsche Texte bleiben in den Daten) */
-      '</span></h1>';
+      '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span></span></h1>';
   }
 
   /* Pfeil im Stil der Link-Pfeile (rechter Winkel an der Spitze, scharfe Ecke), nur waagerecht */
@@ -1219,7 +1012,7 @@ window.addEventListener('load', function () { hbAlign(); });
       return '<a class="vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : '')) + '" href="#' + p.id + '" data-ht="' + String(p.t + ', ' + p.y).replace(/"/g, '&quot;') + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t) : ph(p.kind, i + 1, p.ar)) + '<span class="cap">' + words(p.t + ', ' + p.y) + '</span></a>';
     }).join('');
     var endc = [0, 1].map(function (q) { var p = P[q]; return '<div class="ve">' + (p.cover ? img(p.cover, p.cw, p.ch, '') : '') + '</div>'; }).join('');
-    return hbox() + '<main class="vg">' + cells + '<div class="vcopy"><span>©2026 ludwig arends</span><span>' + ui('rights') + '</span></div></main>';
+    return '<main class="vg">' + cells + '<div class="vcopy"><span>©2026 ludwig arends</span><span>' + ui('rights') + '</span></div></main>';
   }
 
   function project(i) {
@@ -1626,30 +1419,15 @@ window.addEventListener('load', function () { hbAlign(); });
     var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : id === 'contact' ? 'contact' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
     var active = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
     document.documentElement.lang = lang;
-    document.documentElement.classList.add('noanim'); var akh = route === 'project' && splitWide(); document.documentElement.classList.toggle('home', route === 'portfolio' || akh); /* 15.12. Test 3: Projekt liegt über der Startseite */ setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
-    document.documentElement.classList.toggle('dk', route !== 'portfolio' && !(route === 'project' && splitWide()) && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
-    if (splitWide()) { /* 15.12.: Startseite bleibt beim Öffnen/Schließen eines Projekts stehen (nicht neu aufbauen) – kein Aufploppen */
-      var ov0 = document.querySelector('.akho'), vg0 = document.querySelector('.wrap.hsp .vg');
-      if (akh && vg0 && !ov0) {
-        document.documentElement.classList.remove('splp'); document.documentElement.classList.add('akhp');
-        vg0.parentNode.insertAdjacentHTML('beforeend', homeSplit(idx));
-        document.title = P[idx].t + ' – ludwig arends'; akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
-      }
-      if (route === 'portfolio' && ov0 && vg0) {
-        ov0.classList.add('out'); setTimeout(function () { if (ov0.parentNode) ov0.parentNode.removeChild(ov0); }, 320);
-        document.documentElement.classList.remove('akhp'); document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; barY(); return;
-      }
-    }
+    document.documentElement.classList.add('noanim'); document.documentElement.classList.toggle('home', route === 'portfolio'); setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
+    document.documentElement.classList.toggle('dk', route !== 'portfolio' && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
     var oldTop = document.querySelector('.top:not(.dim):not(.blk)'), oldFs = oldTop ? getComputedStyle(oldTop).fontSize : null;
-    var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akhp', route === 'project' && splitWide()); /* 15.12. Test: Computer-Projektseite */ document.documentElement.classList.toggle('akmp', !splitWide() && (route === 'project' || route === 'about' || route === 'contact')); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
-    var main = route === 'project' ? (splitWide() ? home() + homeSplit(idx) : splitPage(idx, true)) /* 15.12. Test 2: am Computer Ansicht aus der Startseite heraus (homeSplit); splitPage(idx, true, true) bleibt im Code */ /* 15.12. Test: am Computer links Text rechtsbündig, rechts Bilder im Raster wie am Handy (project() bleibt im Code) */ /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
-    app.innerHTML = '<div class="wrap' + (route === 'portfolio' || akh ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(akh ? 'portfolio' : route) + main + (route === 'portfolio' || split || (route === 'project' && splitWide()) ? '' : footer()) + '</div>' + ixPanel();
-    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); } setTimeout(menuGap, 0); setTimeout(menuGap, 300);
+    var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akmp', !splitWide() && (route === 'project' || route === 'about' || route === 'contact')); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
+    var main = route === 'project' ? (splitWide() ? project(idx) : splitPage(idx, true)) /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
+    app.innerHTML = '<div class="wrap' + (route === 'portfolio' ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(route) + main + (route === 'portfolio' || split ? '' : footer()) + '</div>' + ixPanel();
+    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); }
     document.title = route === 'project' ? P[idx].t + ' – ludwig arends' : route === 'press' ? 'press release – ludwig arends' : 'ludwig arends';
-    var fromHome = lastRoute === '' || lastRoute === 'portfolio' || (lastRoute !== null && !document.querySelector('.akho') && false);
-    if (lastRoute !== null && lastRoute !== id && !akh && !(route === 'portfolio' && wasAkh)) window.scrollTo(0, 0); /* 15.12.: zwischen Startseite und Projekt-Ebene bleibt die Startseite, wo sie war */
-    if (akh) akhPlace(); barY();
-    wasAkh = akh;
+    if (lastRoute !== null && lastRoute !== id) window.scrollTo(0, 0);
     lastRoute = id;
     if (route !== 'contact') strokes = [];
     if (route !== 'portfolio') document.body.style.backgroundPosition = '';
@@ -1887,7 +1665,7 @@ window.addEventListener('load', function () { hbAlign(); });
       touch = false;
       var t = e.target, native = !!(t && t.closest && t.closest('canvas, input, textarea'));
       place(e.clientX, e.clientY);
-      if (native !== nat || !cur.classList.contains('on') && !native) { nat = native; cur.classList.toggle('on', !native); root.classList.toggle('curon', false); } /* 15.12. Test: normaler System-Mauszeiger statt eigenem Pfeil */
+      if (native !== nat || !cur.classList.contains('on') && !native) { nat = native; cur.classList.toggle('on', !native); root.classList.toggle('curon', !native); }
       label(t);
     }
     function relabel() { if (lx > -100) label(document.elementFromPoint(lx, ly)); }
@@ -1899,7 +1677,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var touch = false;
     document.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; if (touch) { cur.classList.remove('on'); root.classList.remove('curon'); } }, true);
     document.addEventListener('touchstart', function () { touch = true; cur.classList.remove('on'); root.classList.remove('curon'); }, { capture: true, passive: true });
-    document.addEventListener('mouseover', function (e) { if (!nat && !touch && lx > -100) { cur.classList.add('on'); } }, true);
+    document.addEventListener('mouseover', function (e) { if (!nat && !touch && lx > -100) { root.classList.add('curon'); cur.classList.add('on'); } }, true);
     root.addEventListener('mouseleave', function () { cur.classList.remove('on'); ht.classList.remove('on'); });
     window.addEventListener('blur', function () { cur.classList.remove('on'); ht.classList.remove('on'); });
     document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') ht.classList.remove('on'); }, true);
@@ -1959,232 +1737,29 @@ window.addEventListener('load', function () { hbAlign(); });
   }
   /* 13.12. Test: Bilder am Handy im Raster wie archundkrach.de: zwei Spalten, oben bündig, jedes Bild in seinem eigenen Seitenverhältnis
      (nichts abgeschnitten); breite Bilder (Breite ≥ 1,5 × Höhe) gehen über die ganze Breite. */
-  var CROPM = { 'vid/kn-clip.mp4': '3 / 4' }; /* 15.12.: bda galerie, viertletztes (Video): oben und unten etwas beschnitten, 3:4 statt 9:16 */
-  var FULLM = { /* 15.12.: Bilder in doppelter Breite (beide Spalten), von Ludwig einzeln festgelegt */
-    'img/ph-01-existing.webp': 1, 'img/ph-11-drawing.webp': 1, 'img/ph-02-interior.webp': 1, 'img/ph-06-plants-v2.webp': 1, 'img/ph-16-axo-schnitt-v2.webp': 1 /* 15.12.: Ludwigs neue Zeichnung 3d_Schnitt_v2027 */, 'img/ph-07-plan-v2.webp': 1, 'img/ph-08-detail.webp': 1, 'img/ph-09-section-v2.webp': 1, 'img/ph-10-view.webp': 1, 'img/ph-cover.webp': 1 /* 15.12. phytocatalyst: alles ganz groß */,
-    'img/ls-03-day-v2.webp': 1, 'img/ls-02-night-v2.webp': 1 /* 15.12.: wie das Cover beschnitten (Zeilen 230–1944) */ /* 15.12. light study: ganz groß */,
-    'img/tf-01-plan.webp': 1, 'img/tf-03-demolition-1.webp': 1, 'img/tf-09-kitchen.webp': 1, 'img/tf-10-workspace.webp': 1 /* 15.12. take five studio */,
-    'img/sh-01-render.webp': 1, 'img/sh-02-axo-anim.webp': 1, 'img/sh-03-plan.webp': 1, 'img/sh-05-section.webp': 1, 'img/sh-06-axo-color.webp': 1 /* 15.12. student housing: alles groß */,
-    'img/pb-04-section.webp': 1, 'img/pb-01-aerial.webp': 1, 'img/pb-07-detail.webp': 1, 'img/pb-08-structure-row.webp': 1 /* 15.12. pedestrian bridge: Schnitt groß (Luftbild: am Handy groß) */,
-    'img/rt-02-street.webp': 1, 'img/rt-01-axo.webp': 1, 'img/rt-04-model-long.webp': 1, 'img/rt-05-model-top.webp': 1 /* 15.12. renaissance theater: 4., 5., 8. Bild groß */,
-    'img/mu-01-thesis.webp': 1, 'img/mu-02-exterior.webp': 1, 'img/mu-03-tension.webp': 1, 'img/mu-04-axo.webp': 1, 'img/mu-09-detail-stone.webp': 1, 'img/mu-10-detail-glass.webp': 1 /* 15.12. museum */,
-    'img/pt-02-tower-axo.webp': 1, 'img/pt-01-households.webp': 1 /* 15.12. prototype: 2. und 3. Bild ganz groß */,
-    'img/cw-02-exterior.webp': 1, 'img/cw-01-poster.webp': 1 /* 15.12.: Plakat (2. Bild) auch ganz groß */, 'img/cw-03-elevation-v3.webp': 1 /* 15.12.: Ansicht mit gleichem weißen Streifen unten (136 px) */, 'img/cw-04-plan-v3.webp': 1 /* 15.12.: Grundriss mit weißem Streifen unten (136 px = Abstand obere blaue Linie zur Bildkante) */, 'img/cw-07-axo-v2.webp': 1 /* cascading water: 2., 3., 4. und drittletztes Bild */,
-    'img/kn-02-wall.webp': 1, 'img/kn-07-table-top-v2.webp': 1 /* 15.12.: Tisch von oben */, 'img/kn-04-kitchen-detail-v2.webp': 1, 'img/kn-13-poster.webp': 1, 'img/kn-10-opening-v2.webp': 1, 'vid/kn-clip.mp4': 1, 'vid/kn-film.mp4': 1 /* bda galerie berlin: (15.12.: collage und Modell nach oben unter die Eröffnung, Zeitraffer danach in doppelter Breite) */ /* 1. Bild, 4. Bild, blaues Plakat, Eröffnung von außen, viertletztes (Video) */
-  };
-  function withEnd3(html, p) { /* 15.12.: Reihe mit drei Bildern nebeneinander am Ende der Galerie (p.end3) */
-    if (!p || !p.end3 || !p.end3.length) return html;
-    var row = '<div class="mr r3">' + p.end3.map(function (g, k) { return '<button class="fi zoom" type="button" style="flex: ' + (g.w / g.h).toFixed(4) + ' 1 0" data-zoom="' + g.src + '" data-cap="' + (g.cap || '') + '" aria-label="enlarge image">' + img(g.src, g.w, g.h, g.cap || '') + '</button>'; }).join('') + '</div>';
-    var i = html.lastIndexOf('</div>'); return html.slice(0, i) + row + html.slice(i);
-  }
+  var FULLM = {};
   function mobGrid(items) {
     function one(g, k) {
-      var cr = CROPM[g.src || g.video]; /* 15.12.: Ausschnitt nur wo Ludwig es verlangt (oben/unten beschnitten, mittig) */
-      if (g.video) return '<div class="fi' + (cr ? ' crop' : '') + '"' + (cr ? ' style="aspect-ratio: ' + cr + '"' : '') + ' data-zoom="' + g.video + '" data-poster="' + (g.poster || '') + '"><video src="' + g.video + '" poster="' + (g.poster || '') + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + (g.cap || '') + '"></video></div>';
-      return '<button class="fi zoom' + (WB[g.src] ? ' wb' : '') + (g.vh ? ' vh' : '') + '" type="button" data-zoom="' + g.src + '" data-cap="' + (g.cap || '') + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, g.cap || '') + '</button>';
+      if (g.video) return '<div class="fi" data-zoom="' + g.video + '" data-poster="' + (g.poster || '') + '"><video src="' + g.video + '" poster="' + (g.poster || '') + '" width="' + g.w + '" height="' + g.h + '" autoplay muted loop playsinline preload="metadata" aria-label="' + (g.cap || '') + '"></video></div>';
+      return '<button class="fi zoom' + (WB[g.src] ? ' wb' : '') + '" type="button" data-zoom="' + g.src + '" data-cap="' + (g.cap || '') + '" aria-label="enlarge image ' + (k + 1) + '">' + img(g.src, g.w, g.h, g.cap || '') + '</button>';
     }
-    var rows = [], pend = null, pendG = null;
+    var rows = [], pend = null;
     items.forEach(function (g, k) {
-      if (g.mid2) { if (pend) { rows.push('<div class="mr">' + pend + '</div>'); pend = null; pendG = null; } rows.push('<div class="mr mc' + (g.sm ? ' sm' : '') + '">' + one(g, k) + '</div>'); return; } /* 15.12.: einzelnes Bild mittig in halber Breite */
-      var wide = !!FULLM[g.src || g.video]; /* 13.12.: vorerst alle Bilder klein (zwei Spalten); welche über die ganze Breite gehen, entscheidet Ludwig einzeln und sie kommen in FULLM */
-      if (wide) { if (pend) { rows.push('<div class="mr">' + pend + '</div>'); pend = null; pendG = null; } rows.push('<div class="mr full">' + one(g, k) + '</div>'); }
-      else if (pend) { if (pendG && (pendG.eqh || g.eqh)) { var fx = function (h, gg) { return h.replace(/^<(button|div) /, '<$1 style="flex: ' + (gg.w / gg.h).toFixed(4) + ' 1 0" '); }; rows.push('<div class="mr r3">' + fx(pend, pendG) + fx(one(g, k), g) + '</div>'); } else rows.push('<div class="mr">' + pend + one(g, k) + '</div>'); pend = null; pendG = null; } /* 15.12.: eqh = beide Bilder gleich hoch */
-      else { pend = one(g, k); pendG = g; }
+      var wide = !!FULLM[g.src]; /* 13.12.: vorerst alle Bilder klein (zwei Spalten); welche über die ganze Breite gehen, entscheidet Ludwig einzeln und sie kommen in FULLM */
+      if (wide) { if (pend) { rows.push('<div class="mr">' + pend + '</div>'); pend = null; } rows.push('<div class="mr full">' + one(g, k) + '</div>'); }
+      else if (pend) { rows.push('<div class="mr">' + pend + one(g, k) + '</div>'); pend = null; }
+      else pend = one(g, k);
     });
     if (pend) rows.push('<div class="mr">' + pend + '</div>');
     return '<div class="mg">' + rows.join('') + '</div>';
   }
-  /* 15.12. Test 2: Projekt am Computer aus der Startseite heraus – das angeklickte Startbild bleibt an seinem Platz,
-     auf der anderen Hälfte schiebt sich eine schwarze Fläche mit dem Text darüber; beim Scrollen wandert das Startbild nach oben
-     und darunter folgen die Bilder im Raster (kleinere Abstände). Hintergrund schwarz. */
-  var lastTile = null, wasAkh = false;
-  document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
-    var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
-    e.preventDefault(); e.stopPropagation();
-    var y = window.scrollY + a.getBoundingClientRect().top, h = a.getAttribute('href'), done = false;
-    var kr = a.getBoundingClientRect(), hs = document.documentElement.style; hs.setProperty('--kx', ((e.clientX - kr.left) / kr.width * 100).toFixed(2) + '%'); hs.setProperty('--ky', ((e.clientY - kr.top) / kr.height * 100).toFixed(2) + '%'); /* Klickpunkt für den Rahmen */
-    function go() { if (done) return; done = true; window.scrollTo(0, y); location.hash = h; }
-    if (Math.abs(window.scrollY - y) < 2) { go(); return; }
-    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, y); }
-    var t0 = Date.now(); (function wait() { if (Math.abs(window.scrollY - y) < 2 || Date.now() - t0 > 900) go(); else requestAnimationFrame(wait); })();
-  }, true);
-  /* 15.12. Test: schwarzer Kasten oben auf der Startseite (halbe Bildschirmhöhe): links unter „ludwig arends“ der Hi-Text,
-     rechts unter index/about/contact: Index beim Hover, Lebenslauf bei about (Kasten wird bildschirmhoch), E-Mail groß bei contact */
-  var hbMode = '';
-  function hbox() {
-    var list = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.y - a.p.y) || (a.i - b.i); });
-    var ix = '<ol class="hbx hb-ix">' + list.map(function (o) { return '<li><a href="#' + o.p.id + '" data-hbix><span class="iy">' + o.p.y + '</span><span class="it">' + words(o.p.t) + '</span></a></li>'; }).join('') + '</ol>';
-    var cv = '<div class="hbx hb-ab">' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)) + '</div>';
-    var ct = '<div class="hbx hb-ct"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></div>';
-    var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*/, ''); ip[0] = ip[0].replace(/\)\. I'm currently based in/, '), currently based in'); var intro = [ip[1], ip[0]].join('</p><p class="hbi">'); /* 15.12.: Absätze getauscht, ohne „Hi,“ */ /* 15.12.: ohne den letzten Satz „This site is meant as …“ */
-    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
-  }
-  function hbSet(m) {
-    hbMode = m; var b = document.getElementById('hb'); if (!b) return;
-    b.classList.remove('m-ab', 'm-ct'); if (m) b.classList.add('m-' + m);
-    document.documentElement.classList.toggle('hbab', m === 'ab');
-  }
-  document.addEventListener('click', function (e) {
-    if (!splitWide() || !document.documentElement.classList.contains('home')) return;
-    var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a[href="#about"], .hsp .top:not(.dim):not(.blk) a[href="#contact"]'); if (!a) return;
-    e.preventDefault(); e.stopPropagation();
-    var m = a.getAttribute('href') === '#about' ? 'ab' : 'ct';
-    if (m === 'ab') return; /* 15.12.: about klappt jetzt beim Hovern auf wie index */
-    if (document.querySelector('.akho')) location.hash = '#portfolio';
-    if (m === 'ab' || hbMode === 'ab') window.scrollTo({ top: 0, behavior: 'smooth' });
-    hbSet(hbMode === m ? '' : m);
-  }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbMode) hbSet(''); });
-  /* 15.12.: index und about klappen beide beim Hovern auf (Klasse hix bzw. hab), Strecke zwischen Menüwort und Liste hält offen */
-  function hbMenu(k) { return document.querySelector('.hsp .top:not(.dim):not(.blk) ' + (k === 'ix' ? '[data-index]' : 'a[href="#about"]')); }
-  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab')) return 'ab'; return ''; }
-  function hbCur(b) { return b.classList.contains('hix') ? 'ix' : b.classList.contains('hab') ? 'ab' : ''; }
-  function hbZone(b, x, y, k) { if (k === 'ab') { var m = hbMenu('ab'), ix = hbMenu('ix'); return !!m && x >= Math.min(ix ? ix.getBoundingClientRect().left : 1e9, b.querySelector('.hb-ab').getBoundingClientRect().left) - 10 && y >= 0 && y <= b.getBoundingClientRect().bottom; } /* about offen: ganze rechte Hälfte bis zum close-Knopf hält offen */ var l = b.querySelector(k === 'ix' ? '.hb-ix' : '.hb-ab'), i = hbMenu(k); if (!l || !i) return false; var r = l.getBoundingClientRect(), q = i.getBoundingClientRect(); return x >= Math.min(r.left, q.left) - 10 && y <= r.bottom + 10 && y >= 0; }
-  function hbFit(b) { var l = b.querySelector('.hb-ab'), base = window.innerHeight / 2; if (!b.classList.contains('hab') || !l) { b.style.height = ''; document.documentElement.style.removeProperty('--hbh'); return; } var top = parseFloat(l.style.top) || 0, mg = parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingBottom) || 0; b.style.height = window.innerHeight + 'px'; document.documentElement.style.setProperty('--hbh', window.innerHeight + 'px'); } /* 15.12.: about füllt immer den ganzen Bildschirm */
-  function hbOpen(b, k) { clearTimeout(b._t); if (hbCur(b) === k) return; b.classList.remove('hix', 'hab'); if (k) { hbAlign(); b.classList.add('h' + k); } hbFit(b); }
-  function hbLater(b) { clearTimeout(b._t); b._t = setTimeout(function () { hbOpen(b, ''); }, 150); }
-  function hbCheck(e) {
-    var b = document.getElementById('hb'); if (!b || !splitWide()) return;
-    var k = hbKind(e.target), c = hbCur(b);
-    if (e.target.closest && e.target.closest('#hb .hbclose')) k = c ? 'ab' : '';
-    if (b._lock && k === 'ab' && !(e.target.closest && e.target.closest('.hsp .top a[href="#about"]'))) k = ''; if (b._lock && !k) b._lock = 0;
-    if (c === 'ab' && k !== 'ix') return clearTimeout(b._t); /* 15.12.: about bleibt offen (auch über dem Text links und beim Scrollen) – zu nur über close oder index */
-    if (k) return hbOpen(b, k);
-    if (c && !(e.target.closest && e.target.closest('.hsp .top a, .hsp .top button')) && hbZone(b, e.clientX, e.clientY, c)) return clearTimeout(b._t);
-    if (c) hbLater(b);
-  }
-  document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('#hb .hbclose'); if (!c) return; e.preventDefault(); var b = document.getElementById('hb'); b._lock = 1; hbOpen(b, ''); });
-  document.addEventListener('mouseover', hbCheck);
-  document.addEventListener('mousemove', function (e) { var b = document.getElementById('hb'); if (b && hbCur(b)) hbCheck(e); });
-  function homeSplit(i) {
-    var p = P[i], HO = homeOrder(), side = HO.indexOf(p) % 2 === 0 ? 'l' : 'r';
-    var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote && (g.src !== p.cover || g.keep); }), quotes = all.filter(function (g) { return g.quote; });
-    var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
-    var body = p.text ? p.text[lang].map(function (t) { return '<p>' + t + '</p>'; }).join('') +
-      (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(p.link.l) + ' ↗</a></p>' : '') +
-      (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '">' + words(p.pdf.l) + ' ↗</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
-    var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + gb + '</a>' : gb) + '</cite></figure>'; }).join('');
-    var vcl = 'vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : ''));
-    var back = '<p><a class="akbk" href="#portfolio">' + words('close') + '</a></p>'; /* 15.12.: ohne Pfeil und Unterstreichung, mit Wackel-Hover */
-    return '<div class="akho akh-' + side + '" data-id="' + p.id + '"><div class="akhc"><div class="akhs"></div><div class="akhg"><div class="akhcv"><div class="' + vcl + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t).replace('loading="lazy"', 'decoding="sync"') : '') + '</div><i class="fb t"></i><i class="fb r"></i><i class="fb b"></i><i class="fb l"></i></div>' + (p.qgal && qs ? withEnd3(mobGrid(pics), p).replace('<div class="mg">', '<div class="mg"><div class="mr full mq">' + qs + '</div>') : withEnd3(mobGrid(pics), p)) + '</div></div>' + /* 15.12.: bei qgal steht das Zitat in der Galerie unter dem Foto */
-      '<aside class="akhp"><div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
-      '<div class="akb">' + body + '</div>' + (p.qgal ? '' : qs) + back + '</div><div class="akbz" aria-label="close" role="link"></div></aside></div>'; /* 15.12.: freie Fläche unter dem Text = „back“, der Mauszeiger wird dort zum Wort back */
-  }
-  function rtZoom() { /* 15.12.: renaissance theater (vz) und pedestrian bridge (vl): das Cover beginnt genau wie die Kachel und geht weich in das ganze Bild über,
-       mit den normalen schwarzen Rändern (--gg) drumherum; der Cover-Block wird dabei so hoch wie das Bild, die Galerie rückt nach */
-    var vc = document.querySelector('.akho .vc.vz, .akho .vc.vl'); if (!vc || !vc.animate) return;
-    var im = vc.querySelector('.im'), box = vc.closest('.akhcv'); if (!im || !box) return;
-    var vz = vc.classList.contains('vz'), W = box.clientWidth, H0 = box.clientHeight;
-    var r = (+im.getAttribute('width')) / (+im.getAttribute('height')); if (!W || !H0 || !r) return;
-    var gg = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gg')) || 0;
-    var H1 = Math.round((W - 2 * gg) / r + 2 * gg);
-    box.classList.add('zf'); box.style.height = H1 + 'px';
-    var o = { duration: 900, delay: 80, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards' };
-    box.animate([{ height: H0 + 'px', padding: '0px' }, { height: H1 + 'px', padding: gg + 'px' }], o);
-    im.animate([{ transform: vz ? 'scale(1.84)' : 'none', transformOrigin: vz ? '42.1% 52%' : '50% 50%', objectPosition: vz ? '50% 50%' : '0% 50%' }, { transform: 'none', transformOrigin: '50% 50%', objectPosition: '50% 50%' }], o);
-  }
-  function akhPlace() { /* Startbild genau über seiner Kachel auf der Startseite (die darunter liegen bleibt) */
-    var o = document.querySelector('.akho'); if (!o) return;
-    var tile = document.querySelector('.vg .vc[href="#' + o.getAttribute('data-id') + '"]'), sp = o.querySelector('.akhs');
-    var hb = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 0)); if (!tile) return;
-    hb = document.querySelector('.vg').getBoundingClientRect().top > 0 ? 0 : 0; /* Ebene beginnt ganz oben */
-    var t = tile.getBoundingClientRect().top;
-    if (t > window.innerHeight - 40 || t + tile.offsetHeight < hb + 40) { window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
-    var d = t - hb;
-    if (d >= 0) { sp.style.height = d + 'px'; o.scrollTop = 0; } else { sp.style.height = '0px'; o.scrollTop = -d; }
-    o.addEventListener('scroll', barY, { passive: true }); barY(); rtZoom();
-  }
-  function barY() { /* schwarze Menüzeile wandert beim Scrollen mit nach oben weg */
-    var o = document.querySelector('.akho'), hb = document.documentElement; var h = parseFloat(getComputedStyle(hb).getPropertyValue('--hbpx')) || 0;
-    var y = window.scrollY + (o ? o.scrollTop - (parseFloat(o.querySelector('.akhs').style.height) || 0) * 0 : 0);
-    var bx = document.getElementById('hb'), lim = bx && bx.classList.contains('hab') ? bx.offsetHeight : barH(); /* 15.12.: about bildschirmhoch: Kasten scrollt ganz normal mit weg */
-    hb.style.setProperty('--by', Math.max(0, Math.min(lim, y)) + 'px');
-  }
-  window.addEventListener('resize', function () { barH.v = 0; barY(); });
-  function barH() { if (barH.v) return barH.v; var t = document.createElement('div'); t.style.cssText = 'position:absolute;visibility:hidden;height:var(--hb)'; document.body.appendChild(t); var h = t.offsetHeight; t.remove(); barH.v = h; return h; }
-  window.addEventListener('scroll', barY, { passive: true });
-  (function () { /* 15.12.: Index-Vorschau: Bilder liegen mittig im freien Feld rechts neben der Liste und stapeln sich – das zuletzt gehoverte Projekt liegt oben */
-    var q = document.createElement('div'); q.id = 'ixq'; q.setAttribute('aria-hidden', 'true'); document.body.appendChild(q);
-    var last = '', z = 0;
-    function clear() { q.classList.remove('on'); q.innerHTML = ''; last = ''; z = 0; }
-    function field() {
-      var b = document.getElementById('hb'), l = b && b.querySelector('.hb-ix'); if (!l) return null;
-      var mg = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg')) || 28, gut = parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingRight) || mg;
-      var mx = 0; [].forEach.call(l.querySelectorAll('.it'), function (x) { mx = Math.max(mx, x.getBoundingClientRect().right); });
-      var br = b.getBoundingClientRect(), ia = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]'), ab = document.querySelector('.hsp .top:not(.dim):not(.blk) a[href="#about"]');
-      var ar = ab ? ab.getBoundingClientRect() : null, gap = (ar && ia) ? ar.left - ia.getBoundingClientRect().right : mg;
-      /* 15.12.: freies Rechteck rechts: ab „about“ + Menüabstand (mindestens rechts der Liste) bis zum Rand, von der Menüzeile bis unten im Kasten */
-      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = br.bottom - mg;
-      return { left: left, top: top, w: Math.max(40, right - left), h: Math.max(40, bottom - top) };
-    }
-    document.addEventListener('mouseover', function (e) {
-      var b = document.getElementById('hb');
-      if (!splitWide() || !document.documentElement.classList.contains('home') || !b || !b.classList.contains('hix')) { if (!(e.target.closest && e.target.closest('.hsp .top [data-index], #hb'))) clear(); return; }
-      var a = e.target.closest && e.target.closest('#hb a[data-hbix]'); if (!a) return;
-      var p = null; P.forEach(function (x) { if ('#' + x.id === a.getAttribute('href')) p = x; }); if (!p || !p.cover || last === p.id) return;
-      var f = field(); if (!f) return; last = p.id;
-      q.style.cssText = 'left:' + f.left + 'px;top:' + f.top + 'px;width:' + f.w + 'px;height:' + f.h + 'px';
-      var h = f.h * 0.68, w = h * p.cw / p.ch; if (w > f.w * 0.68) { w = f.w * 0.68; h = w * p.ch / p.cw; }
-      var dx = (Math.random() - 0.5) * (f.w - w) * 0.5, dy = (Math.random() - 0.5) * (f.h - h) * 0.5; /* 15.12.: etwas größer, nur das aktuelle Bild, springt jedes Mal ein wenig um die Mitte */ /* ungefähr mittig, leicht versetzt */
-      var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = p.cover;
-      im.style.cssText = 'position:absolute;left:' + ((f.w - w) / 2 + dx) + 'px;top:' + ((f.h - h) / 2 + dy) + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (++z) + ';max-width:none;object-fit:contain';
-      q.innerHTML = ''; q.appendChild(im);
-      q.classList.add('on');
-    });
-    setInterval(function () { var b = document.getElementById('hb'); if (q.classList.contains('on') && !(b && b.classList.contains('hix'))) clear(); }, 120);
-    window.addEventListener('hashchange', clear);
-  })();
-  (function () { /* 15.12.: unten auf einer Projektseite angekommen → Ton des sichtbaren Videos an; wieder hochscrollen → stumm */
-    function vids() { var o = document.querySelector('.akho'); return [].slice.call((o || document).querySelectorAll(o ? '.akho video' : '.mg video')); }
-    function check() {
-      var o = document.querySelector('.akho'), atEnd;
-      if (o) atEnd = o.scrollTop + o.clientHeight >= o.scrollHeight - 40;
-      else if (document.querySelector('.mg video')) atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-      else return;
-      vids().forEach(function (v) {
-        var r = v.getBoundingClientRect(), vis = r.bottom > 0 && r.top < window.innerHeight;
-        if (atEnd && vis) { if (v.muted) { v.muted = false; var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.muted = true; v.play().catch(function () {}); }); } }
-        else if (!v.muted) v.muted = true;
-      });
-    }
-    document.addEventListener('scroll', check, { passive: true, capture: true });
-    window.addEventListener('hashchange', function () { setTimeout(check, 50); });
-  })();
-  (function () { /* 15.12.: Mauszeiger wird unter dem Text zum Wort „back“ */
-    var c = null;
-    document.addEventListener('mousemove', function (e) {
-      var z = e.target.closest && e.target.closest('.akho .akbz');
-      if (!c) { c = document.createElement('div'); c.id = 'bkc'; document.body.appendChild(c); }
-      if (z) { var t = 'close'; /* 15.12.: close statt back */ if (c.getAttribute('data-t') !== t) { c.innerHTML = words(t); c.setAttribute('data-t', t); } c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; c.classList.add('on'); }
-      else c.classList.remove('on');
-    }, { passive: true });
-    window.addEventListener('hashchange', function () { if (c) c.classList.remove('on'); });
-  })();
-  document.addEventListener('click', function (e) { /* 15.12.: Klick irgendwo auf die Textseite schließt das Projekt (Links im Text funktionieren weiter) */
-    var pnl = e.target.closest && e.target.closest('.akho .akbz'); if (!pnl) return; /* 15.12.: nur die freie Fläche unter dem Text führt zurück, Klick auf den Text tut nichts */
-    if (window.getSelection && String(window.getSelection()).length) return;
-    e.preventDefault(); location.hash = '#portfolio';
-  });
-  function menuGap() { /* 15.12.: Abstand zwischen dem Ende von „arends“ und dem Anfang von „index“ messen (am Computer) */
-    return; /* 15.12.: jetzt fest in CSS: --mg = 2 × --d − 3,8 px (gleich dem gemessenen Wert) */
-    try {
-      var t = document.querySelector('.wrap > .top'); if (!t || !splitWide()) return;
-      var a = t.querySelector('span:first-child a'), ix = t.querySelector('[data-index]'); if (!a || !ix) return;
-      var ab = t.querySelector('.nav a'), last = ix.querySelector('.w') || ix, first = ab ? (ab.querySelector('.w') || ab) : null; if (!first) return; /* 15.12.: gemessen zwischen „index“ und „about“ (gleich groß wie früher „arends“–„index“), weil „index“ auf der Startseite jetzt in der Mitte steht */
-      var g = first.getBoundingClientRect().left - last.getBoundingClientRect().right;
-      if (g > 4 && g < 200) { var old = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg')) || 0; if (Math.abs(old - g) > 0.3) { document.documentElement.style.setProperty('--mg', g.toFixed(2) + 'px'); requestAnimationFrame(menuGap); } }
-    } catch (e) {}
-  }
-  window.addEventListener('resize', menuGap); if (document.fonts && document.fonts.ready) document.fonts.ready.then(menuGap);
-  function akAx() {
-    menuGap(); /* 07.12.: Bilder beginnen genau dort, wo „ludwig arends“ in der Menüleiste beginnt; links davon stehen die Infos */
-    var dk2 = document.querySelector('.ak.akd'), tb = document.querySelector('.wrap > .top'); if (dk2 && tb) dk2.style.setProperty('--tb', tb.offsetHeight + 'px'); /* 15.12.: Höhe der festen Menüleiste */
+  function akAx() { /* 07.12.: Bilder beginnen genau dort, wo „ludwig arends“ in der Menüleiste beginnt; links davon stehen die Infos */
     var m = document.querySelector('.akm .akr'); if (m) { document.querySelector('.akm').style.setProperty('--gw', m.clientWidth + 'px'); return; } /* 13.12.: am Handy volle Breite */
     var a = document.querySelector('.top:not(.dim):not(.blk) > span:first-child a'), ak = document.querySelector('.ak');
     if (a && ak) ak.style.setProperty('--ax', Math.round(a.getBoundingClientRect().left) + 'px');
   }
   window.addEventListener('resize', function () { if (document.querySelector('.ak')) akAx(); });
-  function splitPage(i, mob, desk) {
+  function splitPage(i, mob) {
     var p = P[i], HN = homeOrder(), next = HN[(HN.indexOf(p) + 1) % HN.length];
     var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote; }), quotes = all.filter(function (g) { return g.quote; });
     var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
@@ -2192,12 +1767,12 @@ window.addEventListener('load', function () { hbAlign(); });
       (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(p.link.l) + ' ↗</a></p>' : '') +
       (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '">' + words(p.pdf.l) + ' ↗</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
     var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + words(gb) + '</a>' : gb) + '</cite></figure>'; }).join('');
-    return '<main class="ak' + (mob ? ' akm' : '') + (desk ? ' akd' : '') + '"><aside class="akl">' +
+    return '<main class="ak' + (mob ? ' akm' : '') + '"><aside class="akl">' +
       '<div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
       '<div class="akb">' + body + '</div>' + qs +
       /* 07.12.: nur ein kleiner Pfeil zum nächsten Projekt: gerader Schaft, Spitze wie die Pfeile der Seite (beide Seiten gleich, eckig) */
       '<a class="akp" href="#' + next.id + '" aria-label="' + ui('nextp') + '"><svg viewBox="0 0 44 15.56" aria-hidden="true"><polygon points="44,7.78 36.22,0 34.67,1.56 39.79,6.68 0,6.68 0,8.88 39.79,8.88 34.67,14 36.22,15.56" fill="currentColor"/></svg></a></div>' +
-      '</aside><div class="akr">' + (mob ? withEnd3(mobGrid(pics), p) : splitGallery(pics)) + '</div></main>';
+      '</aside><div class="akr">' + (mob ? mobGrid(pics) : splitGallery(pics)) + '</div></main>';
   }
   (function () {
     var was = splitWide();
