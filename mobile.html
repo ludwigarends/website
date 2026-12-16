@@ -975,9 +975,25 @@ html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !
 /* 16.12. 13:49: „https://ludwigarends.de/“ bleibt auf der Startseite beim Scrollen immer oben links stehen (Handy und Computer); geht weg, sobald ein Projekt offen ist.
    Immer invertiert zum Hintergrund (Ludwig, 16.12.) */
 html.home .hsp .top:not(.dim) { mix-blend-mode: difference !important; }
-html.home .hsp .top > span:first-child a { position: fixed; top: var(--mg); left: var(--gut); white-space: nowrap; }
+html.home:not(.akhp) .hsp .top:not(.dim) { position: fixed !important; } /* 16.12. 14:00: auch /#index und /#about bleiben stehen */
 html.home .hsp .top > span:first-child a, html.home .hsp .top > span:first-child a .w, html.home .hsp .top > span:first-child a .l { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 /* 16.12. 13:56: kein Abdecken hinter dem Namen: der Text im Kasten läuft beim Scrollen durch den Namen hindurch (Ludwig) */
+/* 16.12. 14:07: #index steht nicht mehr genau auf der Mittelachse, sondern mit demselben Abstand rechts davon wie der Name zum linken Rand; Liste und Lebenslauf fluchten mit */
+@media (min-width: 1px) { html.home .hsp .top { grid-template-columns: 50vw auto !important; } html.home #hb .hbr .hbx { left: var(--gut); }
+  /* 16.12. 14:17: Spaltenabstand überall = Abstand zwischen dem Text links und den Jahreszahlen (2 × Seitenrand): Jahr–Titel im Index, Überschrift–Jahr–Beschreibung im Lebenslauf (em = breitester Eintrag der Spalte) */
+  html.home #hb .hb-ix a { grid-template-columns: calc(2.519em + 2 * var(--gut)) auto !important; }
+  html.home #hb .hb-ab section { grid-template-columns: calc(6.066em + 2 * var(--gut)) 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: calc(6.221em + 2 * var(--gut)) 1fr !important; } }
+/* 16.12. 14:07: weiter unten auf der Seite fährt der Inhalt des Kastens von oben herein (beide nur beim Klick), der ganze Hintergrund wird unscharf */
+#hbv { position: fixed; inset: 0; z-index: 39; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+html.hbfix #hbv { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+html.hbfix { overflow: hidden; }
+html.home.hbfix:not(.akhp) #hb { position: fixed !important; top: 0 !important; height: 100vh !important; height: 100dvh !important; z-index: 40 !important; background: transparent !important; transition: none !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: hbDown 0.5s cubic-bezier(.3,.6,.2,1) both; }
+html.home.hbfix.hbout:not(.akhp) #hb { animation: hbUp 0.35s cubic-bezier(.5,0,.8,.5) both; } html.hbfix.hbout #hbv { opacity: 0; }
+@keyframes hbDown { from { transform: translateY(-100%); } to { transform: none; } } @keyframes hbUp { from { transform: none; } to { transform: translateY(-100%); } }
+html.home.hbfix .hsp .top:not(.dim) { mix-blend-mode: normal !important; }
+html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbout) #ht { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html.home.hbfix #hb { animation-duration: 0.01s !important; } }
+#hb .nb { white-space: nowrap; }
 </style>
 <style>
 /* ===== 16.12.2026: HANDY-FASSUNG =====
@@ -1015,7 +1031,7 @@ html.home #hb .hbclose { top: auto !important; bottom: var(--mg) !important; rig
 .akho .akhs { order: 0; } .akho .akhcv { order: 1; height: var(--tile); } .akho .akpdf { order: 3; } .akho .mg { order: 4; } .akho .akhp { order: 5; } .akho .akend { order: 6; }
 .akho .mg { width: 100%; box-sizing: border-box; }
 html body .akho .akhp { position: relative; top: auto; height: auto !important; min-height: 0; overflow: visible; box-sizing: border-box; padding: 9px var(--mg) var(--mg) !important; animation: none; background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 2; } 
-.akho .akbz { flex: none !important; height: calc(var(--tl) * var(--ts)) !important; pointer-events: none; } /* 16.12.: unter dem Ort bei allen Projekten eine Leerzeile bis zum Text (Ludwig, 14:00) */
+.akho .akbz { flex: none !important; height: calc(var(--tl) * var(--ts)) !important; pointer-events: none; } /* 16.12.: unter dem Ort bei allen Projekten eine Leerzeile bis zum Text (Ludwig, 14:00; vorher drei) */
 html body .akho .akhp, html body .akho .akhp *, html body .akho .akend, html body .akho .akend *, html body .akho .mg .mq * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
 .akho .akl2, .akho .akt2 .akb + .aq { margin-top: 1.2em !important; } .akho .akb p { margin-bottom: 1.2em !important; } .akho .akt2 { margin-bottom: 1.2em !important; } .akho .akt2 .akb p:last-child { margin-bottom: 0 !important; }
 html body .akho.akh-l .akbp, html body .akho.akh-r .akbp, html body .akho.akh-l .akbp *, html body .akho.akh-r .akbp * { text-align: left !important; }
@@ -1037,7 +1053,10 @@ html.home #hb, html.home .hsp .top:not(.dim):not(.blk) { top: env(safe-area-inse
 .akho .akhp .akbp, .akho.pdfon .akhp .akbp { display: none !important; } /* 16.12.: am Handy nur ein „close“, ganz am Ende (Ludwig) */
 .akho .akend .akt2 { margin-bottom: 1.2em !important; } .akho .akend .akt2:has(> .akb:empty) { display: none; } html body .akho .akend .akb a.ext { color: #000 !important; } /* 16.12.: Text steht ganz am Ende über close (Ludwig) */
 /* 16.12. 13:49: oben nur noch Bilder; Projekttitel, Angaben, Text und close stehen zusammen ganz unten (Ludwig) */
-html body .akho .akhp { padding-bottom: 0 !important; } .akho .akend { padding-top: 0; }
+html body .akho .akhp { padding-bottom: 0 !important; padding-top: 33px !important; } /* 14:13: mehr Weißraum zwischen letztem Bild und Titel: 40 px (vorher 16) */ .akho .akend { padding-top: 0; }
+html.home.hbfix #hb .hbclose { top: var(--hct, 515px) !important; bottom: auto !important; padding-bottom: 28px !important; } /* Ebene mit Index/Lebenslauf: close unter dem Inhalt */
+html.home #hb .hbr .hbx.hb-ix { left: 0 !important; } html.home #hb .hbr .hbx.hb-ab { left: var(--gut) !important; }
+html body .akho .akhp { padding-top: 33px !important; } /* 16.12. 14:09: mehr Weißraum zwischen letztem Bild und Projekttitel: 40 px (vorher 16) */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1756,7 +1775,7 @@ window.addEventListener('load', function () { hbAlign(); });
   window.addEventListener('scroll', function () { hwMenu(); }, { passive: true });
   document.addEventListener('click', function (e) { /* Klick auf den Namen: zurück nach ganz oben */
     var a = e.target.closest && e.target.closest('.hsp .top a[data-fk="brand"]'); if (!a || document.querySelector('.akho')) return;
-    e.preventDefault(); e.stopPropagation(); var b = document.getElementById('hb'); if (b) hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' });
+    e.preventDefault(); e.stopPropagation(); var b = document.getElementById('hb'); hbUnfix(true); if (b) hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' });
   }, true);
   function dimHover(e, on) {
     var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a, .hsp .top:not(.dim):not(.blk) button'); if (!a) return;
@@ -2189,16 +2208,48 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbMode) hbSet(''); });
   /* 15.12.: index und about klappen beide beim Hovern auf (Klasse hix bzw. hab), Strecke zwischen Menüwort und Liste hält offen */
   function hbMenu(k) { return document.querySelector('.hsp .top:not(.dim):not(.blk) ' + (k === 'ix' ? '[data-index]' : 'a[href="#about"]')); }
-  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab')) return 'ab'; return ''; }
+  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (document.querySelector('#hb.hab') && (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab'))) return 'ab'; return ''; } /* 16.12. 14:07: about öffnet nicht mehr beim Hovern */
   function hbCur(b) { return b.classList.contains('hix') ? 'ix' : b.classList.contains('hab') ? 'ab' : ''; }
   function hbZone(b, x, y, k) { if (k === 'ab') { var m = hbMenu('ab'), ix = hbMenu('ix'); return !!m && x >= Math.min(ix ? ix.getBoundingClientRect().left : 1e9, b.querySelector('.hb-ab').getBoundingClientRect().left) - 10 && y >= 0 && y <= b.getBoundingClientRect().bottom; } /* about offen: ganze rechte Hälfte bis zum close-Knopf hält offen */ var l = b.querySelector(k === 'ix' ? '.hb-ix' : '.hb-ab'), i = hbMenu(k); if (!l || !i) return false; var r = l.getBoundingClientRect(), q = i.getBoundingClientRect(); return x >= Math.min(r.left, q.left) - 10 && y <= r.bottom + 10 && y >= 0; }
-  function hbFit(b) { /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
+  function hbFit(b) { if (hbFixed()) { b.style.height = ''; document.documentElement.style.removeProperty('--hbh'); document.documentElement.style.setProperty('--hct', (barH() + (b.classList.contains('hab') ? b.querySelector('.hb-ab').offsetHeight + 4 : 0)) + 'px'); return; } /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
     var l = b.querySelector('.hb-ab'), r = document.documentElement.style; if (!b.classList.contains('hab') || !l) { b.style.height = ''; r.removeProperty('--hbh'); return; }
     var h = Math.ceil(Math.max(window.innerHeight, barH() + l.offsetHeight + b.querySelector('.hbclose').offsetHeight + 28)); b.style.height = h + 'px'; r.setProperty('--hbh', h + 'px');
   }
   function hbOpen(b, k) { clearTimeout(b._t); if (hbCur(b) === k) return; b.classList.remove('hix', 'hab'); if (k) { hbAlign(); b.classList.add('h' + k); } hbFit(b); }
   function hbLater(b) { clearTimeout(b._t); b._t = setTimeout(function () { hbOpen(b, ''); }, 150); }
+  /* 16.12. 14:00: Kasten als Ebene über der ganzen Seite (html.hbfix), wenn man schon runtergescrollt hat */
+  var hbv = document.createElement('div'); hbv.id = 'hbv'; hbv.setAttribute('aria-hidden', 'true'); document.body.appendChild(hbv);
+  var hbOutT = 0, hbFromFix = false;
+  function hbFixed() { return document.documentElement.classList.contains('hbfix'); }
+  function hbAway() { return window.scrollY > 24; }
+  function hbPop(k) {
+    var b = document.getElementById('hb'), r = document.documentElement; if (!b) return;
+    if (hbFixed() && !r.classList.contains('hbout')) { if (hbCur(b) === k) hbUnfix(); else { hbOpen(b, k); b.scrollTop = 0; } return; }
+    if (hbCur(b) === k && b.getBoundingClientRect().bottom > 120 && !(k === 'ix' && window.matchMedia('(hover: hover)').matches)) { hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); return; } /* oben im Kasten offen: normal schließen */
+    clearTimeout(hbOutT); r.classList.remove('hbout');
+    var v = document.querySelector('.vg'), t0 = v.getBoundingClientRect().top; v.style.transition = 'none';
+    b.classList.remove('hix', 'hab'); hbFit(b); r.classList.add('hbfix'); hbOpen(b, k); b.scrollTop = 0;
+    var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); requestAnimationFrame(function () { v.style.transition = ''; });
+  }
+  function hbUnfix(now) {
+    var b = document.getElementById('hb'), r = document.documentElement; if (!hbFixed()) return; clearTimeout(hbOutT);
+    var end = function () { r.classList.remove('hbfix', 'hbout'); if (b) { b.classList.remove('hix', 'hab'); b.scrollTop = 0; hbFit(b); } };
+    if (now) end(); else { r.classList.add('hbout'); hbOutT = setTimeout(end, 340); }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest || !document.documentElement.classList.contains('home') || document.querySelector('.akho:not(.out)')) return;
+    var m = t.closest('.hsp .top [data-index]') ? 'ix' : t.closest('.hsp .top a[href="#about"]') ? 'ab' : '';
+    if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* about öffnet nur beim Klick */
+    if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); hbPop(m); } return; }
+    if (!hbFixed()) return;
+    if (t.closest('#hb a[data-hbix]')) { hbFromFix = true; hbUnfix(true); return; }
+    if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbFixed()) hbUnfix(); });
   function hbCheck(e) {
+    var bf = document.getElementById('hb'); if (!bf || document.querySelector('.akho')) return;
+    if (hbFixed()) return; /* 16.12. 14:17: weiter unten öffnen #index und #about nur beim Klick, Hover = nur wackeln */
+    if (hbAway()) { if (hbCur(bf) === 'ix' && !(e.target.closest && e.target.closest('.hsp .top [data-index], #hb .hb-ix')) && !hbZone(bf, e.clientX, e.clientY, 'ix')) hbLater(bf); return; }
     var b = document.getElementById('hb'); if (!b || !splitWide()) return;
     var k = hbKind(e.target), c = hbCur(b);
     if (e.target.closest && e.target.closest('#hb .hbclose')) k = c ? 'ab' : '';
@@ -2301,7 +2352,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var hb = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 0)); if (!tile) return;
     hb = document.querySelector('.vg').getBoundingClientRect().top > 0 ? 0 : 0; /* Ebene beginnt ganz oben */
     var t = tile.getBoundingClientRect().top;
-    if (Math.abs(t) > 1) { window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
+    if (Math.abs(t) > 1) { hbFromFix = false; window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
     var d = t - hb;
     if (d >= 0) { sp.style.height = d + 'px'; o.scrollTop = 0; } else { sp.style.height = '0px'; o.scrollTop = -d; }
     o.addEventListener('scroll', barY, { passive: true }); barY(); rtZoom();
@@ -2326,7 +2377,7 @@ window.addEventListener('load', function () { hbAlign(); });
       var br = b.getBoundingClientRect(), ia = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]'), ab = document.querySelector('.hsp .top:not(.dim):not(.blk) a[href="#about"]');
       var ar = ab ? ab.getBoundingClientRect() : null, gap = (ar && ia) ? ar.left - ia.getBoundingClientRect().right : mg;
       /* 15.12.: freies Rechteck rechts: ab „about“ + Menüabstand (mindestens rechts der Liste) bis zum Rand, von der Menüzeile bis unten im Kasten */
-      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = br.bottom - mg;
+      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = (hbFixed() ? window.innerHeight / 2 : br.bottom) - mg;
       var lr = l.getBoundingClientRect(); left = mx + 14; return { left: left, top: lr.top, w: Math.max(40, right - left), h: Math.max(40, lr.height) };
     }
     document.addEventListener('mouseover', function (e) {
