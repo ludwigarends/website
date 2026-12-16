@@ -713,6 +713,15 @@ html.dk .akm, .akm { color: #000; background: #fff; }
 body.ixopen #hb p { opacity: 0; } /* offener Index liegt sonst über dem Text */
 html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die weiße Schrift auf Schwarz grau machen */
 @media (min-width: 701px) { html.home .hsp .top { padding-top: clamp(28px, 4vw, 64px); } } /* Handy quer: Menü oben im Kasten statt auf dem Bild */
+/* 16.12. 10:40: Schrift im Kasten kleiner, Stil wie dorsa.cc: Text und E-Mail klein, linksbündig, unten im Kasten; Kasten bleibt so hoch wie vorher (515 px) */
+@media (max-width: 700px) {
+  #hb { display: flex; flex-direction: column; box-sizing: border-box; min-height: 515px; font-size: 11.5px; line-height: 1.2; }
+  #hb::before { flex: none; }
+  #hb .hbi { text-align: left; hyphens: none; -webkit-hyphens: none; }
+  #hb .hbi:first-of-type { margin-top: auto; }
+  #hb .hbi + .hbi, #hb .hbm { margin-top: 1.2em; }
+  #hb .hbm { padding-bottom: 12px; }
+}
 .mg .mr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; margin-bottom: 16px; } /* 13.12.: Raster etwas größer: 10/12 → 14/16 px */ /* 13.12.: Raster am Handy wie archundkrach.de */
 .mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 48px 0; }
 .mg .mr.full:first-child { margin-top: 0; }
