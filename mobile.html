@@ -1048,9 +1048,6 @@ html.home .hsp .top .hvo .w { opacity: 1 !important; }
 .wrap:not(:has(#hb.hix)) .top .ixb .w, .wrap:not(:has(#hb.hix)) .top .ixb .l, .wrap:not(:has(#hb.hab)) .top a[href="#about"] .w, .wrap:not(:has(#hb.hab)) .top a[href="#about"] .l { animation: none !important; transform: none !important; } /* wackelt nur, solange Index bzw. Lebenslauf offen ist */
 .akho .akend .akbk { margin: 0 !important; }
 #hb .nb { white-space: nowrap; }
-/* 16.12. 22:05: schwarzer Kasten läuft unten mit einem weichen Verlauf in die Bilder aus, ohne Unschärfe (Ludwig) – Höhe über --fade; liegt nur über den Bildern, fängt keine Klicks ab */
-:root { --fade: 17vw; }
-html.home .vg::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: var(--fade); pointer-events: none; z-index: 2; background: linear-gradient(#000, rgba(0,0,0,.94) 12%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.58) 45%, rgba(0,0,0,.34) 63%, rgba(0,0,0,.14) 81%, transparent); }
 html.home #hb, html.home .hsp .top:not(.dim):not(.blk) { top: env(safe-area-inset-top, 0px) !important; } .akho { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; } /* falls oben eine Leiste über der Seite liegt (Claude-App) */
 .akho:has(.akend .akb:empty) .akbz { height: calc(var(--tl) * var(--ts)) !important; } /* Projekt ohne Text (light study): close wie sonst eine Zeile unter der letzten Angabe */
 .akho .akhp .akbp, .akho.pdfon .akhp .akbp { display: none !important; } /* 16.12.: am Handy nur ein „close“, ganz am Ende (Ludwig) */
