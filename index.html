@@ -970,6 +970,8 @@ html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !
   .akho .akt2 { flex: none; margin-bottom: 1.35em; }
   .akho .akt2 .akb { margin-top: 0 !important; }
 }
+/* 16.12. 12:57: Index-Bilder im Kasten statt fest am Bildschirm */
+@media (min-width: 701px) { html.home #hb > #ixq { position: absolute !important; z-index: 3 !important; } }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -2241,7 +2243,8 @@ window.addEventListener('load', function () { hbAlign(); });
       var a = e.target.closest && e.target.closest('#hb a[data-hbix]'); if (!a) return;
       var p = null; P.forEach(function (x) { if ('#' + x.id === a.getAttribute('href')) p = x; }); if (!p || !p.cover || last === p.id) return;
       var f = field(); if (!f) return; last = p.id;
-      q.style.cssText = 'left:' + f.left + 'px;top:' + f.top + 'px;width:' + f.w + 'px;height:' + f.h + 'px';
+      var hbr = b.getBoundingClientRect(); if (q.parentNode !== b) b.appendChild(q); /* 16.12. 12:57: Bilder sitzen im Kasten und scrollen mit ihm, statt am Bildschirm stehen zu bleiben */
+      q.style.cssText = 'left:' + (f.left - hbr.left) + 'px;top:' + (f.top - hbr.top) + 'px;width:' + f.w + 'px;height:' + f.h + 'px';
       var h = f.h * 0.68, w = h * p.cw / p.ch; if (w > f.w * 0.68) { w = f.w * 0.68; h = w * p.ch / p.cw; }
       var dx = (Math.random() - 0.5) * (f.w - w) * 0.5, dy = (Math.random() - 0.5) * (f.h - h) * 0.5; /* 15.12.: etwas größer, nur das aktuelle Bild, springt jedes Mal ein wenig um die Mitte */ /* ungefähr mittig, leicht versetzt */
       var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = p.cover;
