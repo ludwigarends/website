@@ -2492,7 +2492,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function off(w) { w.classList.remove('sf'); }
   function tick() {
     n++;
-    var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && !w.closest('#ht, #bkc') && getComputedStyle(l).animationName === 'lrot'; });
+    var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && !w.closest('#ht, #bkc') && (w.closest('.akho h1') || getComputedStyle(l).animationName === 'lrot'); });
     act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches && n % 1e9 > 1) n = 1;
     c.forEach(function (w, k) {
