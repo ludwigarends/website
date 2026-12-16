@@ -742,11 +742,12 @@ html.hbab #hb .hb-ab { grid-template-rows: 1fr; visibility: visible; transition:
 #hb .hbcl { margin: 0; } #hb .hbclose { border: 0; background: none; margin: 0; padding: 8px 14px 14px 0; color: #fff; font: inherit; cursor: pointer; }
 #hb .hbclose .w { color: #fff !important; }
 @media (prefers-reduced-motion: reduce) { #hb .hb-ab, html.hbab #hb .hb-ab { transition: none; } }
-/* Projektseiten: schwarze Menüleiste, Index klappt darunter auf */
+/* Projektseiten: Menüleiste und der darunter aufklappende Index weiß mit schwarzer Schrift (16.12. 10:53, vorher schwarz) */
 html.akmp { --gut: 14px; }
-html.akmp .wrap > .top { background: #000 !important; color: #fff; }
-html.akmp .wrap > .top a, html.akmp .wrap > .top button, html.akmp .wrap > .top .w { color: #fff !important; -webkit-text-fill-color: #fff; }
-.hbd { position: fixed; left: 0; right: 0; top: calc(clamp(28px, 4vw, 64px) + 20px + 13px); z-index: 29; background: #000; padding: 14px 14px 12px; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+html.akmp .wrap > .top { background: #fff !important; color: #000; }
+html.akmp .wrap > .top a, html.akmp .wrap > .top button, html.akmp .wrap > .top .w { color: #000 !important; -webkit-text-fill-color: #000; }
+.hbd { position: fixed; left: 0; right: 0; top: calc(clamp(28px, 4vw, 64px) + 20px + 13px); z-index: 29; background: #fff; padding: 14px 14px 12px; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+.hbd .hb-ix a, .hbd .hb-ix a .w { color: #000 !important; -webkit-text-fill-color: #000; }
 html.hbix .hbd { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
 html.akmp .akm, html.akmp .akm .akt { font-size: var(--ts); line-height: var(--tl); } html.akmp .akm { margin-top: 16px; }
 html.akmp .akm h1, html.akmp .akm .aks, html.akmp .akm .akl2, html.akmp .akm .akb p, html.akmp .akm .aq blockquote, html.akmp .akm .aq cite, html.akmp .akcl, html.akmp .prb, html.akmp .prb a { font-size: var(--ts); line-height: var(--tl); font-weight: 500; }
