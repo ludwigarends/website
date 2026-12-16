@@ -990,7 +990,7 @@ html.home .hsp .top.blk, html.home .hsp .top.dim { display: none !important; }
 /* Startseite: Bilder untereinander, im selben Hochformat wie die Kacheln am Computer (4:5) */
 html.home .vg { grid-template-columns: 1fr !important; }
 html.home .vg .vc { height: var(--tile) !important; }
-html.home .vc .cap { font-size: 15px !important; }
+html.home .vc .cap { display: none !important; } /* 16.12.: am Handy keine Projekttitel auf den Startbildern (Ludwig) */
 /* Schwarzer Kasten: Index (oben), Text und E-Mail (unten), Lebenslauf (darunter) */
 html.home #hb { display: block !important; }
 html.home #hb .hbl { width: 100% !important; box-sizing: border-box; padding: 0 var(--gut) var(--mg) !important; }
@@ -1028,6 +1028,7 @@ html.home .hsp .top .hvo .w { opacity: 1 !important; }
 #hb .nb { white-space: nowrap; }
 html.home #hb, html.home .hsp .top:not(.dim):not(.blk) { top: env(safe-area-inset-top, 0px) !important; } .akho { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; } /* falls oben eine Leiste über der Seite liegt (Claude-App) */
 .akho .akbz:has(+ .akt2 > .akb:empty) { height: 0 !important; } /* Projekt ohne Text (light study): close wie sonst eine Zeile unter der letzten Angabe */
+.akho .akhp .akbp, .akho.pdfon .akhp .akbp { display: none !important; } .akho .akt2 { margin-bottom: 0 !important; } /* 16.12.: am Handy nur ein „close“, ganz am Ende (Ludwig) */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
