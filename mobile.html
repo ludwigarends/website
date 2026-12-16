@@ -2208,7 +2208,7 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbMode) hbSet(''); });
   /* 15.12.: index und about klappen beide beim Hovern auf (Klasse hix bzw. hab), Strecke zwischen Menüwort und Liste hält offen */
   function hbMenu(k) { return document.querySelector('.hsp .top:not(.dim):not(.blk) ' + (k === 'ix' ? '[data-index]' : 'a[href="#about"]')); }
-  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (document.querySelector('#hb.hab') && (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab'))) return 'ab'; return ''; } /* 16.12. 14:07: about öffnet nicht mehr beim Hovern */
+  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab')) return 'ab'; return ''; }
   function hbCur(b) { return b.classList.contains('hix') ? 'ix' : b.classList.contains('hab') ? 'ab' : ''; }
   function hbZone(b, x, y, k) { if (k === 'ab') { var m = hbMenu('ab'), ix = hbMenu('ix'); return !!m && x >= Math.min(ix ? ix.getBoundingClientRect().left : 1e9, b.querySelector('.hb-ab').getBoundingClientRect().left) - 10 && y >= 0 && y <= b.getBoundingClientRect().bottom; } /* about offen: ganze rechte Hälfte bis zum close-Knopf hält offen */ var l = b.querySelector(k === 'ix' ? '.hb-ix' : '.hb-ab'), i = hbMenu(k); if (!l || !i) return false; var r = l.getBoundingClientRect(), q = i.getBoundingClientRect(); return x >= Math.min(r.left, q.left) - 10 && y <= r.bottom + 10 && y >= 0; }
   function hbFit(b) { if (hbFixed()) { b.style.height = ''; document.documentElement.style.removeProperty('--hbh'); document.documentElement.style.setProperty('--hct', (barH() + (b.classList.contains('hab') ? b.querySelector('.hb-ab').offsetHeight + 4 : 0)) + 'px'); return; } /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
@@ -2233,13 +2233,13 @@ window.addEventListener('load', function () { hbAlign(); });
   }
   function hbUnfix(now) {
     var b = document.getElementById('hb'), r = document.documentElement; if (!hbFixed()) return; clearTimeout(hbOutT);
-    var end = function () { r.classList.remove('hbfix', 'hbout'); if (b) { b.classList.remove('hix', 'hab'); b.scrollTop = 0; hbFit(b); } };
+    var end = function () { if (b) b.style.setProperty('transition', 'none', 'important'); r.classList.remove('hbfix', 'hbout'); if (b) { b.classList.remove('hix', 'hab'); b.scrollTop = 0; hbFit(b); void b.offsetHeight; requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.removeProperty('transition'); }); }); } }; /* 16.12. 14:24: Höhe ohne Übergang zurück, sonst rutscht der schwarze Kasten kurz sichtbar hoch */
     if (now) end(); else { r.classList.add('hbout'); hbOutT = setTimeout(end, 340); }
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest || !document.documentElement.classList.contains('home') || document.querySelector('.akho:not(.out)')) return;
     var m = t.closest('.hsp .top [data-index]') ? 'ix' : t.closest('.hsp .top a[href="#about"]') ? 'ab' : '';
-    if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* about öffnet nur beim Klick */
+    if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); if (window.matchMedia('(hover: hover)').matches) { if (!ba._lock) hbOpen(ba, 'ab'); return; } hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* ganz oben: am Computer öffnet about schon beim Hovern (Klick lässt es offen), am Handy per Tippen */
     if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); hbPop(m); } return; }
     if (!hbFixed()) return;
     if (t.closest('#hb a[data-hbix]')) { hbFromFix = true; hbUnfix(true); return; }
