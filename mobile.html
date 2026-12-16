@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* viewport muss vor diesem Skript stehen, sonst misst das Handy 980 px *//* 16.12.: Handy-Fassung (Stand vom 15.12. 15:19); breite Bildschirme bekommen die Computer-Fassung */if(window.matchMedia&&!(matchMedia('(max-width: 700px)').matches||matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=500))location.replace('./'+location.hash);/* Handy quer: dieselbe Gestaltung, nur größer */(function(){var m=document.querySelector('meta[name=viewport]'),L=matchMedia('(orientation: landscape)');function f(){m.setAttribute('content',L.matches?'width=640,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover')}if(matchMedia('(pointer: coarse)').matches){f();if(L.addEventListener)L.addEventListener('change',f)}})()</script><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* viewport muss vor diesem Skript stehen, sonst misst das Handy 980 px *//* 16.12.: Handy-Fassung (Stand vom 15.12. 15:19); breite Bildschirme bekommen die Computer-Fassung */if(window.matchMedia&&!(matchMedia('(max-width: 1px)').matches||matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=500))location.replace('./'+location.hash);/* Handy quer: dieselbe Gestaltung, nur größer */(function(){var m=document.querySelector('meta[name=viewport]'),L=matchMedia('(orientation: landscape)');function f(){m.setAttribute('content',L.matches?'width=640,viewport-fit=cover':'width=device-width,initial-scale=1,viewport-fit=cover')}if(matchMedia('(pointer: coarse)').matches){f();if(L.addEventListener)L.addEventListener('change',f)}})()</script><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
 <link rel="icon" href="/favicon.ico?v=la6" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=la6"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=la6"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=la6">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=la6">
 <link rel="apple-touch-icon" sizes="512x512" href="/apple-touch-icon.png?v=la6">
@@ -18,7 +18,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
 <style>
 /* Layout: a small-scale gallery page. One huge running sentence of links at the top, then a loose five-column field of small images with tiny captions. Text is dark; hover sweeps a neon green highlighter over the words. */
 :root {
@@ -95,7 +95,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .ix li + li { border-top: 1px solid var(--fg); }
 .ix a { display: grid; grid-template-columns: max(var(--ixc, 50%), 3.6em) 1fr; align-items: baseline; padding: 0.55em 0; font-size: clamp(18px, 1.8vw, 1.7rem); line-height: 1.15; letter-spacing: -0.01em; }
 .ix .iy { font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) { .ix a { grid-template-columns: 4.2em 1fr; } }
+@media (max-width: 1px) { .ix a { grid-template-columns: 4.2em 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ix, .ix.open { transition: none; } }
 .top .dash { margin: 0 -0.12em; }
 .top.g2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7em; }
@@ -105,7 +105,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
 .pager.g2 { display: grid; column-gap: 0; }
 .pager.g2 .next { text-align: left; margin-left: 0; }
-@media (max-width: 560px) {
+@media (max-width: 1px) {
   .top .nav { width: auto; flex-wrap: wrap; gap: 0 0.7em; }
   .top.g2 { grid-template-columns: 1fr; row-gap: 2px; }
   .pager.g2, footer.g2 { display: flex; justify-content: space-between; }
@@ -144,20 +144,20 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .gs-item .im { width: auto; height: 100%; max-width: none; }
 .gs-item[data-zt] .zoom { overflow: hidden; position: relative; }
 .gs-item[data-zt] .im { transform-origin: 0 0; position: absolute; left: 0; top: 0; height: auto; width: calc(100% * var(--zs, 1)); }
-@media (max-width: 700px) { .gs { --sh: clamp(240px, 52vh, 520px); } }
+@media (max-width: 1px) { .gs { --sh: clamp(240px, 52vh, 520px); } }
 .hs-row { display: flex; align-items: flex-start; width: max-content; }
 .hs-row.r2 { padding-left: 9vw; }
 .hs .cell { flex: none; width: calc(var(--w) * min(25vw, 29vh)); margin-left: calc(5vw + var(--ml) * 0.7vw); margin-top: calc(var(--mt) * 1vh); }
 .hs-row .cell:first-child { margin-left: 0; }
 .hs .cell .im, .hs .cell .ph { width: 100%; }
 .hs .cap { width: 100%; margin-top: 9px; }
-@media (max-width: 700px) { .hs .cell { width: calc(var(--w) * min(56vw, 22vh)); margin-left: calc(9vw + var(--ml) * 0.8vw); } .hs-row.r2 { padding-left: 24vw; } }
+@media (max-width: 1px) { .hs .cell { width: calc(var(--w) * min(56vw, 22vh)); margin-left: calc(9vw + var(--ml) * 0.8vw); } .hs-row.r2 { padding-left: 24vw; } }
 @media (prefers-reduced-motion: reduce) { .hs-track { will-change: auto; } }
 .field.scatter { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 4vw, 60px); row-gap: clamp(48px, 8vw, 120px); margin-top: clamp(40px, 7vw, 100px); }
 .scatter .cell { padding-top: var(--mt); }
 .scatter .cell .im, .scatter .cell .ph, .scatter .cap { width: var(--w); margin-left: var(--ml); }
 .scatter .cap { margin-top: 9px; }
-@media (max-width: 900px) {
+@media (max-width: 1px) {
   .field.scatter { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 48px; }
   .scatter .cell { padding-top: calc(var(--mt) * .6); }
   .scatter .cell .im, .scatter .cell .ph, .scatter .cap { width: min(calc(var(--w) * 1.15), calc(100% - var(--ml) * .4)); margin-left: calc(var(--ml) * .4); }
@@ -220,10 +220,10 @@ html.gsdragging, html.gsdragging * { user-select: none; -webkit-user-select: non
 
 footer { margin-top: clamp(64px, 9vw, 130px); padding-block: 0 clamp(28px, 4vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 12px; color: var(--muted); }
 
-@media (max-width: 900px) {
+@media (max-width: 1px) {
   .field { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 560px) {
+@media (max-width: 1px) {
   .field.tight .cell > .im, .field.tight .zoom { width: 92%; }
   .field.tight .cell.s3 .zoom { width: 70%; }
   .field { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
@@ -237,7 +237,7 @@ footer { margin-top: clamp(64px, 9vw, 130px); padding-block: 0 clamp(28px, 4vw, 
 @media (prefers-reduced-motion: reduce) {
   .w, a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w { transition: none !important; animation: none !important; }
 }
-@media (min-width: 700px) {
+@media (min-width: 1px) {
   .top.g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; margin-left: 0; white-space: nowrap; }
   .top .dash { display: none; }
   .top.g2 > :first-child { text-align: right; padding-right: 0.7em; }
@@ -261,13 +261,13 @@ body.ixopen .top { z-index: 35; background: transparent; }
 .cband .cm, .cband .cr { margin: 0; font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 2.1rem); line-height: 1.08; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .cband .cr { justify-self: start; background: var(--hover); color: var(--marker-fg); padding: 0 0.12em; margin-left: -0.12em; }
 .cband .cm { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
-@media (max-width: 700px) { .cband { grid-template-columns: 1fr; row-gap: 12px; min-height: 0; } .cband .cl { text-align: left; padding-right: 0; order: 2; } }
+@media (max-width: 1px) { .cband { grid-template-columns: 1fr; row-gap: 12px; min-height: 0; } .cband .cl { text-align: left; padding-right: 0; order: 2; } }
 
 /* current page stays marked */
 
 .wrap.ctp { min-height: 100vh; display: flex; flex-direction: column; }
 .wrap.ctp footer { margin-top: auto; padding-bottom: calc(clamp(28px, 4vw, 64px) - 12px); }
-@media (max-width: 560px) { .wrap.ctp footer { padding-bottom: clamp(28px, 4vw, 64px); } }
+@media (max-width: 1px) { .wrap.ctp footer { padding-bottom: clamp(28px, 4vw, 64px); } }
 
 .wrap.ctp main { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .board { flex: 1 1 auto; min-height: clamp(220px, 38vh, 520px); margin-top: clamp(28px, 4vw, 56px); margin-bottom: clamp(24px, 3vw, 44px); position: relative; }
@@ -305,11 +305,11 @@ body:has(.wrap.hsp), .hs .cell { --grid: transparent; }
 .hs-stage footer > span { background: var(--bg); height: calc(var(--u, 32px) - 2px); line-height: calc(var(--u, 32px) - 2px); margin-top: 1px; padding: 0 0.3em; width: fit-content; }
 .hs-stage footer > span:first-child { justify-self: end; margin-right: -0.3em; padding-right: 0.5em; }
 .hs-stage footer > span:last-child { justify-self: start; margin-left: -0.3em; padding-left: 0.3em; }
-@media (max-width: 700px) { .hs-stage footer { display: flex; justify-content: space-between; } .hs-stage footer > span { margin: 1px 0 0; } }
+@media (max-width: 1px) { .hs-stage footer { display: flex; justify-content: space-between; } .hs-stage footer > span { margin: 1px 0 0; } }
 .hsp .top .dash { display: none; }
 
 .hs .cell .im, .hs .cell .ph { box-sizing: border-box; border: 1px solid var(--grid, #b3b3b3); }
-@media (min-width: 701px) {
+@media (min-width: 1px) {
   .hs-stage footer { grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 0; }
   .hs-stage footer > span:first-child { justify-self: end; margin: 1px 0 0; padding: 0 .5em 0 .3em; }
   .hs-stage footer > span:last-child { justify-self: start; margin: 1px 0 0; padding: 0 .3em 0 .5em; }
@@ -346,10 +346,10 @@ body:has(.wrap.hsp) { background-image: none; }
 .vc .cap .w { color: #fff !important; }
 .vc:hover .cap .w, .vc:focus-visible .cap .w { color: #000 !important; }
 .hsp footer { padding: clamp(20px, 2.4vw, 40px) var(--gut); }
-@media (max-width: 700px) { .vg { grid-template-columns: 1fr; } }
+@media (max-width: 1px) { .vg { grid-template-columns: 1fr; } }
 /* one centre axis: everything left of it ends --d before, everything right of it starts --d after */
 :root { --d: calc(clamp(16px, 3vw, 48px) * 0.375); }
-@media (min-width: 701px) {
+@media (min-width: 1px) {
   .g2 > :first-child, .pinfo > :first-child, .about > .left, .cband .cl { padding-right: var(--d); }
   .pinfo > :nth-child(2), .about > .right { padding-left: var(--d); }
   .about > .portrait { margin-left: var(--d); }
@@ -365,7 +365,7 @@ body:has(.wrap.hsp) { background-image: none; }
 /* end of page: first two covers cropped to the height of the former white strip, footer text on top */
 .vg { position: relative; }
 .vcopy { position: absolute; right: var(--gut); bottom: clamp(10px, 1.2vw, 20px); display: flex; gap: 1.2em; color: #fff; mix-blend-mode: difference; font-size: 12px; line-height: 1.1; pointer-events: none; z-index: 3; }
-@media (max-width: 700px) { .vcopy { flex-direction: column; gap: 0.2em; text-align: right; } }
+@media (max-width: 1px) { .vcopy { flex-direction: column; gap: 0.2em; text-align: right; } }
 .vend { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 calc(-1 * var(--gut)); height: calc(clamp(64px, 9vw, 130px) + clamp(20px, 2.4vw, 40px) * 2 + 1.1rem); overflow: hidden; }
 .vend .ve { overflow: hidden; }
 .vend .ve .im { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center top; border: 0; }
@@ -373,7 +373,7 @@ body:has(.wrap.hsp) { background-image: none; }
 .vend footer span { color: #fff; }
 /* 19.11.: footer on all pages except the start page in full text colour (black, white on the dark pages) instead of grey */
 footer.g2:not(.hs-stage footer):not(.vend footer) { color: var(--fg); }
-@media (max-width: 700px) { .vend { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1px) { .vend { grid-template-columns: 1fr 1fr; } }
 /* hover: glyphs are cut out of the marker with a real alpha mask (no outline), marker stays inverted around them */
 .hsp .top a:hover .w, .hsp .top button:hover .w, .hsp .top a:focus-visible .w, .hsp .top button:focus-visible .w, .vc:hover .cap .w, .vc:focus-visible .cap .w {
   color: transparent !important; -webkit-text-fill-color: transparent;
@@ -438,7 +438,7 @@ footer, .vcopy { font-weight: 500; }
 .card .am2 { font-size: 18px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .card .am2 .w { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.14em; }
 /* 18.11.: on the computer the drawing surface covers the whole contact page; menu, colours, e-mail and button stay on top */
-@media (min-width: 701px) {
+@media (min-width: 1px) {
   .wrap.ctp .card .board canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
   .wrap.ctp .top, .wrap.ctp .card .addr, .wrap.ctp footer, .wrap.ctp .pal { position: relative; z-index: 2; }
   body.ixopen .wrap.ctp .top { z-index: 35; } /* menu bar stays sharp above the blur while the index is open */
@@ -458,7 +458,7 @@ html.away .w, .still .w { animation: none !important; }
 .wrap.ctp { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .card .shoot, .card .back { animation: none; } }
 /* 18.11.: colours in one row at the height of "share artwork", "new" on the left */
-@media (min-width: 701px) {
+@media (min-width: 1px) {
   .pal { flex-direction: row; align-items: center; gap: 14px; bottom: var(--palb, 0px); }
   .pal .cc { order: -1; margin: 0 4px 0 0; }
 }
@@ -473,9 +473,9 @@ html.away .w, .still .w { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { #ixc .w { animation: none; } }
 html.away #ixc .w { animation: none; }
 /* 23.11.: Menüleiste und Index-Liste am Computer in derselben Schriftgröße wie der Text auf der ganzen Seite; die Mitte zwischen arends und index bleibt auf der Achse */
-@media (min-width: 701px) { .top, .hsp .top, .ix a { font-size: 18px; } }
+@media (min-width: 1px) { .top, .hsp .top, .ix a { font-size: 18px; } }
 /* 19.11.: phone only: no dash after the name, bigger menu bar whose second line (index … de) runs from the left to the right edge, index titles in the same size */
-@media (max-width: 700px) {
+@media (max-width: 1px) {
   .top .dash, .hsp .top .dash { display: none; }
   .top, .hsp .top { font-size: calc((100vw - 2 * var(--gut)) * 0.072); }
   .top .nav, .hsp .top .nav, .wrap .top .nav { width: 100%; justify-content: space-between; gap: 0 !important; flex-wrap: nowrap; padding-left: 0; }
@@ -499,10 +499,10 @@ html.dk #ixh, html.dk #ixh .w { color: #fff !important; -webkit-text-fill-color:
 
 /* 18.11.: about without portrait */
 .about { grid-template-areas: "left right"; }
-@media (max-width: 560px) { .about, .about.solo { grid-template-areas: "left" "right"; } }
+@media (max-width: 1px) { .about, .about.solo { grid-template-areas: "left" "right"; } }
 /* 18.11.: contact without the middle line, form lines end where the menu bar ends */
 .card .board { border-right: 0; }
-@media (min-width: 701px) { .card .al { max-width: 100%; } }
+@media (min-width: 1px) { .card .al { max-width: 100%; } }
 
 /* 18.11.: hover without coloured marker, only the (stronger) wobble stays */
 .w { background-image: none !important; }
@@ -521,13 +521,13 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
   83% { transform: translate(0.021em, -0.035em) rotate(0.42deg) skewX(-15deg); }
   100% { transform: translate(0, 0) rotate(0) skewX(-15deg); }
 }
-@media (max-width: 700px) { .card { grid-template-columns: 1fr; } .card .am { position: static; max-width: none; width: auto; padding: 0 20px 14px; } .card .board { min-height: 300px; border-right: 0; border-bottom: 0; } .card .addr { padding: 20px; padding-bottom: 28px; } }
+@media (max-width: 1px) { .card { grid-template-columns: 1fr; } .card .am { position: static; max-width: none; width: auto; padding: 0 20px 14px; } .card .board { min-height: 300px; border-right: 0; border-bottom: 0; } .card .addr { padding: 20px; padding-bottom: 28px; } }
 
 .card .ln.ta { display: block; }
 .card .ln textarea { display: block; width: 100%; box-sizing: border-box; border: 0; background: transparent; color: var(--fg); font: inherit; line-height: 1.35; resize: none; overflow: hidden; outline: none; padding: 0; margin: 0; }
 .card .ln textarea::placeholder, .card .ln input::placeholder { color: var(--fg); opacity: 1; }
 /* Startseite: jedes Cover ist so hoch wie der Bildschirm (am Computer) */
-@media (min-width: 701px) { .vc { aspect-ratio: auto; height: 100vh; height: 100dvh; } }
+@media (min-width: 1px) { .vc { aspect-ratio: auto; height: 100vh; height: 100dvh; } }
 svg.ar { display: inline-block; width: 0.79em; height: 0.65em; vertical-align: 0.02em; }
 svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 /* Mauszeiger: Link-Pfeil gespiegelt, immer invertiert zum Hintergrund (Zeichenfläche behält den Stift, Textfelder den Textcursor) */
@@ -544,7 +544,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 
 html.htc #cur { opacity: 0 !important; }
 /* 30.11.: auf der Startseite am Computer keine Umschaltung en/de (auf den anderen Seiten und am Handy bleibt sie) */
-@media (min-width: 701px) { .hsp .top .lang { display: none !important; } } /* am Handy bleibt en/de */ /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
+@media (min-width: 1px) { .hsp .top .lang { display: none !important; } } /* am Handy bleibt en/de */ /* 30.11.: Pfeil weg, solange der Projekttitel zu sehen ist */
 @media (hover: hover) and (pointer: fine) { .vc .cap { display: none; } }
 @media (hover: none), (pointer: coarse) { #ht { display: none !important; } }
 /* 19.11.: deutsche Seite: Projektseiten, about und kontakt fast schwarz (#070708), weiße Zeichnungen im Negativ, Großansicht im weißen Original */
@@ -575,7 +575,7 @@ html.attop body:not(.ixopen) .hsp .top.dim { visibility: visible; }
 
 html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4XmNgYGBgAAAABQABGWkDzwAAAABJRU5ErkJggg==") 0 0, none !important; } /* 19.11.: invisible image cursor: Safari no longer brings the system arrow back while scrolling */
 /* 23.11.: Startseite: ganz oben Menüleiste und Index in der großen Größe von früher, beim Runterscrollen werden beide klein (Textgröße) */
-@media (min-width: 701px) {
+@media (min-width: 1px) {
   /* 30.11.: Menüleiste und Index auf der Startseite auch ganz oben 18 px wie auf der restlichen Seite */
   html.home .hsp .top { padding-top: max(clamp(28px, 4vw, 64px), calc(24.25vh - 0.27em + 2px - var(--sy, 0px))); /* 03.12.: dann wieder ganz bisschen (2 px) nach unten */ /* 03.12.: höher, Mitte der Schrift auf der blauen Linie aus Ludwigs Bildschirmfoto (vorher 32.5vh + 8px), dann noch eine halbe n-Höhe höher (Inter: x-Höhe 0,546 em) */ } /* 30.11.: Menüleiste nur auf der Startseite tiefer, knapp ein Drittel der Fensterhöhe von oben (wie im markierten Bild); beim Runterscrollen wandert sie mit nach oben, bis sie dort sitzt, wo sie auf den anderen Seiten ist */
   html.home .hsp .top, html.home .ix a { transition: font-size 0.4s cubic-bezier(0.3, 0.6, 0.3, 1); }
@@ -599,7 +599,7 @@ a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .
 .ulh, .ulh * { text-decoration-line: none !important; }
 .ulh svg.ar.u rect { display: none; } /* 06.12.: der Pfeil hat einen eigenen eingezeichneten Strich; unter der ruhigen Linie fällt er weg, sonst sind es zwei Linien */
 .ulh { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } /* 03.12.: Linie wie beim Ot-Hoffmann-Link */
-@media (min-width: 701px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
+@media (min-width: 1px) { .ix .it { text-align: right; } } /* 03.12.: Index: Projektnamen rechtsbündig unter „de“, Jahreszahlen links, Linien bleiben (Variante 3) */
 /* 03.12.: Startseite ganz oben (Menüleiste noch an ihrer tiefen Stelle): Hover bei about und contact weiß statt schwarz; sobald gescrollt wird, wieder schwarz */
 /* 06.12.: Startseite: Hover-Farbe (Menüleiste und Index) je nach Helligkeit des Bildes dahinter: auf dunklem Grund weiß, sonst schwarz (ersetzt die feste Regel „about/contact ganz oben weiß“) */
 .hsp .top.blk .hw, .hsp .top.blk .hw .w, html.home #ixh > span.hw, html.home #ixh > span.hw .w { color: #fff !important; -webkit-text-fill-color: #fff !important; }
@@ -647,7 +647,7 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
 @keyframes akIn { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .akl, .akr { animation: none; } }
 /* 13.12. Test: Menüleiste auf der Handy-Projektseite so groß wie der Text (15 px), eine Zeile: ludwig arends links, index … de rechts */
-@media (max-width: 700px) {
+@media (max-width: 1px) {
   html.akmp .wrap > .top { font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: nowrap; line-height: 1.35; }
   html.akmp .wrap > .top .nav { width: auto; justify-content: flex-end; gap: 0 0.6em !important; }
   /* 13.12.: Menüleiste bleibt beim Scrollen oben stehen, weiß hinterlegt (über die ganze Breite) */
@@ -688,6 +688,26 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
   html.home .hsp .top .nav { width: auto; justify-content: flex-end; gap: 0 0.6em !important; }
   html.home .vc .cap { font-size: 15px; }
 }
+/* 15.12. Test: Projektseite am Computer zweigeteilt – linke Hälfte: ganzer Text rechtsbündig (bleibt beim Scrollen stehen, scrollt bei langem Text selbst),
+   rechte Hälfte: Bilder im Raster wie am Handy (zwei Spalten, 14 px / 16 px, eigenes Seitenverhältnis, nichts abgeschnitten). Schrift wie sonst am Computer 18 px. */
+@media (min-width: 1px) {
+  .ak.akd { --ax: 0px; --mt: 0px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; align-items: start; margin-top: 40px; color: inherit; background: transparent; }
+  .ak.akd .akl { position: sticky; top: 24px; width: auto; max-height: calc(100vh - 48px); padding: 0; display: block; overflow-y: auto; text-align: right; animation: none; }
+  .ak.akd .akr { margin: 0; width: auto; padding: 0; animation: none; }
+  .ak.akd h1, .ak.akd .aks, .ak.akd .akl2, .ak.akd .akb p, .ak.akd .aq blockquote, .ak.akd .aq cite { font-size: 16px; line-height: 1.35; } /* 15.12.: etwas kleiner (vorher 18 px) */
+  .ak.akd h1 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ak.akd .akb p, .ak.akd .aq blockquote { text-align: justify; text-align-last: right; hyphens: auto; -webkit-hyphens: auto; } /* 15.12.: Blocksatz, letzte Zeile rechtsbündig */
+  .ak.akd .akl2 span { display: block; }
+  .ak.akd .akp { display: none; }
+  /* 15.12.: Menüleiste bleibt am Computer auf der Projektseite oben stehen (hinterlegt in der Seitenfarbe), der Text links steht ebenfalls fest; beim Scrollen bewegen sich nur die Bilder rechts */
+  html.akdp .wrap { padding-top: 0; }
+  html.akdp .wrap > .top { position: sticky; top: 0; z-index: 30; background: transparent; mix-blend-mode: difference; /* 15.12.: schwebt invertiert über den Bildern, kein Kasten */ margin-left: calc(-1 * var(--gut)); margin-right: calc(-1 * var(--gut)); padding: clamp(28px, 4vw, 64px) var(--gut) 40px; }
+  html.akdp .wrap > .top, html.akdp .wrap > .top .w, html.akdp .wrap > .top a, html.akdp .wrap > .top button { color: #fff !important; -webkit-text-fill-color: #fff; }
+  html.akdp .ak.akd { margin-top: 0; }
+  html.akdp .ak.akd .akl { position: fixed; top: var(--tb, 120px); left: var(--gut); width: calc((100vw - 2 * var(--gut) - 40px) / 2); max-height: calc(100vh - var(--tb, 120px) - 24px); z-index: 2; } /* Text steht fest, auch wenn die Bilder kürzer sind als die Seite */
+  html.akdp .ak.akd .akr { grid-column: 2; }
+  html .ak.akd.akm, html.dk .ak.akd.akm { color: var(--fg); background: transparent; } /* Farben wie die übrige Computer-Seite: englisch hell, deutsch dunkel */
+}
 /* 13.12. Test: Projektseite am Handy wie archundkrach.de (Bildschirmaufnahme): oben Titel und Text untereinander, darunter die Bilder
    in derselben freien, leicht überlappenden Anordnung wie am Computer, nur über die ganze Breite; weiß; Menüleiste wie bisher am Handy. */
 .akm { --ax: 0px; --mt: 0px; margin-top: 40px; }
@@ -695,90 +715,333 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
 .akm .akr { margin-left: 0; width: auto; padding: 48px 0 0; }
 .akm .akp { margin-top: 1.2em; }
 html.dk .akm, .akm { color: #000; background: #fff; }
-/* 16.12.: lange Kopfzeile am Handy immer in einer Zeile, auf sehr schmalen Handys etwas kleiner */
-@media (max-width: 700px) {
-  .wrap .top.g2, .wrap .top.g2 * { font-size: min(15px, calc((100vw - 28px) / 20)) !important; white-space: nowrap; }
-  .wrap .top.g2 .nav { gap: 0 0.8em !important; }
-}
-/* 16.12.: schwarzer Kasten mit Text und E-Mail oben auf der Startseite (wie am Computer); die Menüleiste liegt darüber und ist dort weiß */
-#hb { background: #000; color: #fff; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); font-size: 15px; font-weight: 500; line-height: 1.35; }
-#hb::before { content: ""; display: block; position: sticky; top: 0; z-index: 1; height: calc(clamp(28px, 4vw, 64px) + 20px + 14px); background: #000; } /* schwarzer Streifen hinter der Menüleiste, damit der Text beim Scrollen nicht durch das Menü läuft */
-#hb p { margin: 0; transition: opacity 0.25s ease; }
-#hb .hbi { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-#hb .hbi:first-child { margin-top: 30px; }
-#hb .hbi + .hbi { margin-top: 0.8em; }
-#hb .hbm { margin-top: 1.2em; padding-bottom: 28px; }
-#hb a, #hb a .w { color: #fff !important; -webkit-text-fill-color: #fff; }
-#hb .hbm a { text-decoration: none; } #hb .hbm a .w { text-decoration-line: underline !important; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
-body.ixopen #hb p { opacity: 0; } /* offener Index liegt sonst über dem Text */
-html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die weiße Schrift auf Schwarz grau machen */
-@media (min-width: 701px) { html.home .hsp .top { padding-top: clamp(28px, 4vw, 64px); } } /* Handy quer: Menü oben im Kasten statt auf dem Bild */
-/* 16.12.: Stil der Computer-Fassung am Handy: schwarzer Kasten mit Text, Index und Lebenslauf; kleine Schrift (--ts) im Kasten und auf den Projektseiten gleich, wie am Computer */
-:root { --ts: 11.5px; --tl: 1.2; --gg: 7px; }
-#hb { font-size: var(--ts); line-height: var(--tl); }
-#hb .hbt { box-sizing: border-box; min-height: calc(515px - clamp(28px, 4vw, 64px) - 34px); padding-top: 30px; display: flex; flex-direction: column; justify-content: flex-end; } /* Kasten 515 px hoch; der Text bleibt stehen, wenn der Lebenslauf aufklappt */
-@media (orientation: landscape) { #hb .hbt { min-height: 0; } }
-#hb .hbw { position: relative; }
-#hb .hbi { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
-#hb .hbi:first-child { margin-top: 0; }
-#hb .hbi + .hbi, #hb .hbm { margin-top: 1.2em; }
-#hb .hbm { padding-bottom: 12px; }
-#hb .hbx, #hb .hb-ix { transition: opacity 0.25s ease, visibility 0s; }
-#hb .hb-ix { position: absolute; left: 0; right: 0; top: -5px; }
-#hb .hb-ix, html.hbix #hb .hbx { opacity: 0; visibility: hidden; }
-html.hbix #hb .hb-ix { opacity: 1; visibility: visible; }
-.hb-ix { list-style: none; margin: 0; padding: 0; font-size: var(--ts); line-height: var(--tl); font-weight: 500; }
-.hb-ix a { display: grid; grid-template-columns: 4.5em 1fr; padding: 5px 0; color: #fff !important; text-decoration: none; }
-.hb-ix a .w { color: #fff !important; -webkit-text-fill-color: #fff; }
-#hb .hb-ab { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.6, 0.3, 1), visibility 0s 0.45s; }
-html.hbab #hb .hb-ab { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.6, 0.3, 1), visibility 0s; }
-#hb .hb-ab > div { min-height: 0; overflow: hidden; }
-#hb .hb-ab section { display: grid; grid-template-columns: 7em 1fr; align-items: start; margin: 0 0 1.2em; }
-#hb .hb-ab section:first-child { padding-top: 14px; }
-#hb .hb-ab h2 { font: inherit; letter-spacing: inherit; margin: 0; grid-column: 1; grid-row: 1 / span 99; text-decoration: none !important; }
-#hb .hb-ab h2 * { text-decoration: none !important; }
-#hb .hb-ab .item { grid-column: 2; display: grid; grid-template-columns: 7em 1fr; gap: 0; margin: 0; padding: 0; font: inherit; letter-spacing: inherit; }
-#hb .hb-ab .item > * { margin: 0; color: #fff; font: inherit; }
-#hb .hbcl { margin: 0; } #hb .hbclose { border: 0; background: none; margin: 0; padding: 8px 14px 14px 0; color: #fff; font: inherit; cursor: pointer; }
-#hb .hbclose .w { color: #fff !important; }
-@media (prefers-reduced-motion: reduce) { #hb .hb-ab, html.hbab #hb .hb-ab { transition: none; } }
-/* Projektseiten: Menüleiste und der darunter aufklappende Index weiß mit schwarzer Schrift (16.12. 10:53, vorher schwarz) */
-html.akmp { --gut: 14px; }
-html.akmp .wrap > .top { background: #fff !important; color: #000; }
-html.akmp .wrap > .top a, html.akmp .wrap > .top button, html.akmp .wrap > .top .w { color: #000 !important; -webkit-text-fill-color: #000; }
-.hbd { position: fixed; left: 0; right: 0; top: calc(clamp(28px, 4vw, 64px) + 20px + 13px); z-index: 29; background: #fff; padding: 14px 14px 12px; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
-.hbd .hb-ix a, .hbd .hb-ix a .w { color: #000 !important; -webkit-text-fill-color: #000; }
-html.hbix .hbd { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s; }
-html.akmp .akm, html.akmp .akm .akt { font-size: var(--ts); line-height: var(--tl); } html.akmp .akm { margin-top: 16px; }
-html.akmp .akm h1, html.akmp .akm .aks, html.akmp .akm .akl2, html.akmp .akm .akb p, html.akmp .akm .aq blockquote, html.akmp .akm .aq cite, html.akmp .akcl, html.akmp .prb, html.akmp .prb a { font-size: var(--ts); line-height: var(--tl); font-weight: 500; }
-html.akmp .akm .akb p { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; margin: 0 0 1.2em; }
-html.akmp .akm .akl2, html.akmp .akm .akb, html.akmp .akm .aq { margin-top: 1.2em; }
-html.akmp .akm a.ext { overflow-wrap: anywhere; word-break: break-all; hyphens: none; -webkit-hyphens: none; text-transform: none !important; } html.akmp .akm a.ext * { text-transform: none !important; }
-html.akmp .akm .aq blockquote { text-align: left; }
-html.akmp .akm .akr { margin: 0 calc(var(--gg) - var(--gut)); padding: 16px 0 0; }
-html.akmp .mg .mr, html.akmp .mg .mr.full { column-gap: var(--gg); margin: 0 0 var(--gg); }
-.mg .mr.mc { display: flex !important; justify-content: center; } .mg .mr.mc > .fi { width: calc(50% - var(--gg) / 2); flex: none; } .mg .mr.mc.sm > .fi { width: 32%; }
-.mg .mr.r3 { display: flex !important; align-items: flex-start; } .mg .mr.r3 .fi { width: auto; min-width: 0; }
-.mg .fi.crop { overflow: hidden; } .mg .fi.crop video { height: 100%; object-fit: cover; object-position: 50% 50%; }
-html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
-.akcl { margin: 0; } .akcl a { display: inline-block; padding: 14px 20px 30px 0; color: #000; text-decoration: none; }
 .mg .mr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; margin-bottom: 16px; } /* 13.12.: Raster etwas größer: 10/12 → 14/16 px */ /* 13.12.: Raster am Handy wie archundkrach.de */
-.mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 48px 0; }
+.mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 0 0 16px; } /* 15.12.: gleicher Reihenabstand wie im übrigen Raster (vorher 48 px Luft) */
 .mg .mr.full:first-child { margin-top: 0; }
 .mg .fi { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
 .mg .im, .mg video { display: block; width: 100%; height: auto; max-width: none; }
-/* 16.12.: alle Unterstreichungen wie am Computer (normale Textunterstreichung wie in Google Docs statt eigener Linie darunter) */
-.ulh, .gs-q cite a, html.akmp .ak h1 { background: none !important; padding-bottom: 0 !important; }
-.ulh, .ulh .w, .ulh .l, .ak h1, .ak h1 .w, .ak h1 .l, .gs-q cite a, .gs-q cite a .w, .gs-q cite a .l, #hb .hbm a, #hb .hbm a .w, #hb .hbm a .l { text-decoration-line: underline !important; }
+.mg .fi.crop { overflow: hidden; } .mg .fi.crop video { height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* 15.12. Test: am Computer überall dieselbe Schriftgröße wie der Text der Projektseite (16 px): Menüleiste, Index, Startseiten-Titel, about, contact, Zitate, ©-Zeilen, „new“. Handy unverändert (15 px). */
+@media (min-width: 1px) {
+  .top, .hsp .top, .ix, .ix a, #ht, .cap, .vc .cap, .gs-q blockquote, .gs-q cite, .lb span, .pinfo h1, .pinfo .sub, .lines, .body p, .tbd, .pager, .about h2, .about .lead, .item, .mail, .mail button, .cband .cm, .cband .cr, .prb,
+  .card .am, .card .al, .card .am2, .card .addr, .card .addr a, .card .addr button, .pal .cc, footer, .vcopy, .ak footer, .ak { font-size: 16px !important; }
+}
+/* 15.12. Test: Ränder links und rechts am Computer auf allen Seiten so schmal wie der Abstand zwischen den Bildern (14 px) */
+@media (min-width: 1px) {
+  /* 15.12.: Ränder und Bildabstände = Abstand zwischen „arends“ und „index“ in der Menüleiste (per JS gemessen als --mg) */
+  :root { --gut: var(--mg, 28px); }
+  .mg .mr { column-gap: var(--mg, 28px); margin-bottom: var(--mg, 28px); }
+  .mg .mr.full { margin-bottom: var(--mg, 28px); }
+}
+/* 15.12. Test 2 (nur Computer): schwarze Zeile oben mit der Menüleiste (auch en/de) auf der Startseite und auf den Projekten;
+   Projekt aus der Startseite heraus: Startbild bleibt stehen, schwarze Textfläche über der anderen Hälfte, darunter Bilder im Raster mit kleineren Abständen; Hintergrund schwarz */
+@media (min-width: 1px) {
+  :root { --mg: calc(var(--d) * 2 - 3.8px); --hb: 50vh; --gg: calc(var(--mg) / 3); } /* 15.12.: --mg = Wortabstand der Menüleiste (fest berechnet statt gemessen); schwarze Zeile höher */
+  html.home::after { display: none !important; content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--hb); background: #000; z-index: 39; pointer-events: none; opacity: 1; transform: translateY(calc(-1 * var(--by, 0px))); }
+  /* 15.12.: Menüleiste linksbündig, verschwindet beim Runterscrollen (steht nur ganz oben) */
+  html.home .hsp .top { grid-template-columns: calc(50vw - var(--gut)) auto !important; justify-content: start !important; /* 15.12.: ludwig arends links, index beginnt genau in der Bildschirmmitte */ transform: translateY(calc(-1 * var(--by, 0px))); }
+  html.home .hsp .top { padding-top: var(--mg) !important; } /* 15.12.: Menü oben im schwarzen Kasten */
+  html.home .hsp .top .nav { gap: calc(var(--d) * 4) !important; } /* 15.12.: mehr Abstand zwischen index, about, contact */
+  html.home .hsp .top .lang { display: flex !important; }
+  html.home .hsp .top > span:first-child { justify-self: start; text-align: left; padding-right: 0; }
+  html.home .hsp .top .nav { padding-left: 0 !important; }
+  html.home .hsp .top.blk a, html.home .hsp .top.blk button, html.home .hsp .top.blk .w, html.home .hsp .top.blk a .w, html.home .hsp .top.blk button .w { color: #fff !important; -webkit-text-fill-color: #fff !important; } /* Hover auf der schwarzen Menüzeile weiß */
+  html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die weiße Schrift auf Schwarz grau machen */
+  html.home .vg { margin-top: var(--hb); }
+  html.home .vc { height: 100vh; } /* 15.12.: Bilder randlos, immer so hoch wie der Bildschirm (Ränder-Versuch zurückgenommen) */
+  /* 15.12. Test 3: Projekt liegt als Ebene über der Startseite: die Startseite bleibt darunter stehen (nicht scrollbar),
+     auf der Hälfte des angeklickten Bildes läuft die Galerie, auf der anderen Hälfte liegt eine unscharfe Fläche (wie im Artefakt nach Vorlage) mit dem Text und „back“ */
+  html.akhp { overflow: hidden; }
+  .akho { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 38; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: 50vw 50vw; align-items: start; scrollbar-width: none; }
+  .akho::-webkit-scrollbar { display: none; }
+  .akho .akhc { grid-column: 1; grid-row: 1; }
+  .akho.akh-r .akhc { grid-column: 2; }
+  .akho .akhg { background: transparent; } .akho .akhg .mg { background: #000; } /* 15.12.: Cover-Bereich durchsichtig, Galerie schwarz */
+  .akho .akhcv { position: relative; height: 100vh; padding: 0; background: #000; } /* 15.12.: Cover bleibt genau wie die Kachel; der schwarze Rahmen wächst von den Bildkanten nach innen */
+  .akho .fb { position: absolute; background: #000; z-index: 2; animation: 0.4s cubic-bezier(.2,.6,.2,1) 0.05s both; } /* 15.12.: Rahmen entsteht einfach: alle vier Seiten wachsen gleichzeitig vom Bildrand nach innen */
+  .akho .fb.t { left: 0; top: 0; width: 100%; height: var(--gg); transform-origin: 50% 0; animation-name: fbY; }
+  .akho .fb.r { right: 0; top: 0; width: var(--gg); height: 100%; transform-origin: 100% 50%; animation-name: fbX; }
+  .akho .fb.b { left: 0; bottom: 0; width: 100%; height: var(--gg); transform-origin: 50% 100%; animation-name: fbY; }
+  .akho .fb.l { left: 0; top: 0; width: var(--gg); height: 100%; transform-origin: 0 50%; animation-name: fbX; }
+  @keyframes fbX { from { transform: scaleX(0); } to { transform: none; } }
+  @keyframes fbY { from { transform: scaleY(0); } to { transform: none; } }
+  .akho { transition: opacity 0.3s ease; } .akho.out { opacity: 0; pointer-events: none; }
+  @keyframes akhPp { from { padding: 0; } to { padding: var(--gg); } }
+  html.home .akho .vc, .akho .vc { display: block; height: 100%; width: 100%; aspect-ratio: auto; background: #000; }
+  .akho .vc .cap { display: none; }
+  .akho .mg { padding: 0 var(--gg); } /* 15.12.: schwarzer Rahmen um die Galerie (außer Cover) */
+  .akho .mg .mr { column-gap: var(--gg); margin-bottom: var(--gg); }
+  .akho .mg .mr.full { margin-bottom: var(--gg); }
+  .akho .mg .mr:last-child { margin-bottom: 0; padding-bottom: var(--gg); }
+  .akho .akhp { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; overflow-y: auto; scrollbar-width: none; padding: calc(var(--hb) - var(--by, 0px) + var(--mg, 28px)) var(--mg, 28px) 60px; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; animation: akhBlur 0.45s cubic-bezier(.2,.6,.2,1) both; }
+  .akho .akhp > * { animation: akhFade 0.35s ease 0.12s both; }
+  @keyframes akhBlur { from { background-color: rgba(0, 0, 0, 0); -webkit-backdrop-filter: blur(0px); backdrop-filter: blur(0px); } to { background-color: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } }
+  .akho .akhp::-webkit-scrollbar { display: none; }
+  .akho .akhp { cursor: auto; display: flex; flex-direction: column; }
+  .akho .akbz { flex: 1 0 140px; margin: 0 calc(-1 * var(--mg, 28px)) -60px; cursor: none; }
+  #cur { visibility: hidden !important; } /* 15.12.: eigener Pfeil aus, System-Mauszeiger; über den Bildern der Startseite weiter nur der Projektname */
+  html.htc .vg .vc, html.htc .vg .vc * { cursor: none !important; }
+  #bkc { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); }
+  #bkc.on { opacity: 1; }
+  #bkc .w { transform: skewX(-15deg); } #bkc .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
+  .akho.akh-r .akhp { grid-column: 1; text-align: right; }
+  @keyframes akhFade { from { opacity: 0; } to { opacity: 1; } }
+  .akho h1, .akho .aks, .akho .akl2, .akho .akb p, .akho .aq blockquote, .akho .aq cite, .akho .akbk { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0; }
+  .akho h1 { display: inline; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.08em no-repeat; padding-bottom: 0.12em; }
+  .akho .akl2 { margin-top: 1.35em; } .akho .akl2 span { display: block; }
+  .akho .akb { margin-top: 1.35em; } .akho .akb p { margin: 0 0 1em; text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; }
+  .akho.akh-r .akb p, .akho.akh-r .aq blockquote { text-align-last: right; }
+  .akho .aq { margin: 1.35em 0 0; } .akho .aq blockquote { text-align: justify; hyphens: auto; } .akho .aq cite { display: block; margin-top: 0.4em; font-style: normal; }
+  .akho a { color: inherit; }
+  .akho .akbk { display: inline-block; margin-top: 2.4em; color: #fff; text-decoration: none; background: none; padding-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .akho .akhp, .akho .akhp > *, .akho .fb { animation: none; } }
+}
+#ixq, #bkc { display: none; } @media (min-width: 1px) { #ixq, #bkc { display: block; } } /* 15.12.: am Handy gibt es diese Elemente nicht (lagen sonst unten im Seitenfluss) */
+/* 15.12. Test: Index am Computer (Startseite und offenes Projekt): rechte Hälfte wird unscharf, Projekte untereinander über die ganze Höhe verteilt,
+   ohne Linien, linksbündig Jahr + Titel; beim Hover kleines Bild rechts daneben */
+@media (min-width: 1px) {
+  html.home #ix.ix { top: 0 !important; left: 50vw !important; right: 0 !important; width: auto !important; bottom: 0; height: 100vh; display: block; mix-blend-mode: normal; color: #fff; z-index: 38;
+    padding: calc(var(--hb) - var(--by, 0px) + var(--mg)) var(--mg) var(--mg); box-sizing: border-box; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    opacity: 0; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+  html.home #ix.ix.open { opacity: 1; transition: opacity 0.3s ease; }
+  html.home #ix .ix-in { height: 100%; max-height: none; overflow: visible; }
+  html.home #ix ol { height: 100%; margin: 0; border: 0 !important; display: flex; flex-direction: column; justify-content: space-between; }
+  html.home #ix li { border: 0 !important; }
+  html.home #ix a { grid-template-columns: 4.5em auto !important; justify-content: start; text-align: left; padding: 0; font-size: 16px !important; line-height: 1.35; white-space: nowrap; }
+  html.home #ix a, html.home #ix a .w, html.home #ix a:hover .w { color: #fff !important; }
+  html.home body.ixopen::before { opacity: 0 !important; }
+  html.home body.ixopen .hsp .top:not(.dim) { z-index: 41 !important; }
+  html.home #ixp { display: none !important; }
+  #ixq { position: fixed; z-index: 39; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+  #ixq.on { opacity: 1; }
+  #ixq img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+}
+/* 15.12. Test: schwarzer Kasten oben (Startseite, Computer) */
+#hb { display: none; }
+@media (min-width: 1px) {
+  html.home #hb { display: grid; grid-template-columns: 50vw 50vw; position: fixed; top: 0; left: 0; right: 0; height: var(--hb); z-index: 39; background: #000; color: #fff; overflow: hidden;
+    transform: translateY(calc(-1 * var(--by, 0px))); transition: height 0.55s cubic-bezier(.3,.6,.2,1); }
+  html.home #hb.m-ab { height: 100vh; transform: none; }
+  html.hbab { overflow: hidden; }
+  html.home .vg { margin-top: var(--hbh, var(--hb)); transition: margin-top 0.55s cubic-bezier(.3,.6,.2,1); } /* 15.12.: wächst der Kasten (about), rutschen die Bilder nach unten statt überdeckt zu werden */
+  #hb .hbl { padding: calc(var(--mg) * 2 + 29px) var(--mg) var(--mg) var(--gut); display: flex; flex-direction: column; justify-content: flex-end; } /* 15.12.: Text unten im Kasten, darunter die E-Mail */
+  #hb .hbi + .hbi { margin-top: 0.8em; }
+  html.home #hb .hbl { position: absolute; left: 0; top: 0; width: 50vw; height: var(--hb); } /* 15.12.: Text bleibt oben verankert, wenn about aufklappt */
+  html.home #hb .hbr { grid-column: 2; }
+  #hb .hbm { margin: 1.2em 0 0; font-size: 16px; line-height: 1.35; } #hb .hbm a { color: #fff; }
+  html.home .hsp .top { font-size: 26px !important; } /* 15.12.: Menü so groß wie bei dorsa.cc */
+  html.home .hsp .top a[href="#contact"] { display: none !important; } /* contact steht jetzt als E-Mail unter dem Text */
+  #hb .hbi { margin: 0; font-size: 16px; line-height: 1.35; max-width: none; /* 15.12.: über die ganze linke Hälfte */ text-align: justify; hyphens: auto; -webkit-hyphens: auto; white-space: pre-line; }
+  #hb .hbr { position: relative; padding: calc(var(--mg) * 2 + 29px) var(--gut) var(--mg) 0; }
+  #hb .hbx { position: absolute; left: 0; right: var(--gut); top: calc(var(--mg) * 2 + 29px); bottom: var(--mg); opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+  #hb.m-ab .hb-ab, #hb.m-ct .hb-ct, #hb.hix .hb-ix { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+  #hb.hix .hb-ab, #hb.hix .hb-ct { opacity: 0; visibility: hidden; }
+  #hb.hab .hb-ab { opacity: 1; visibility: visible; transition: opacity 0.25s ease; } #hb.hab .hb-ix, #hb.hab .hb-ct { opacity: 0; visibility: hidden; }
+  #hb .hb-ab { bottom: auto !important; max-height: calc(100vh - 2 * var(--mg)); } /* 15.12.: about wie index: ab Oberkante des Textes, Kasten wächst nach unten mit */
+  #hb .hb-ix { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; bottom: auto !important; } /* 15.12.: Index beginnt auf der Oberkante des Textes */ /* 15.12.: Zeilenabstand wie der Text, unten bündig mit der E-Mail */ #hb .hb-ix li { margin: 0; }
+  #hb .hb-ix a { display: grid; grid-template-columns: 4.5em auto; justify-content: start; color: #fff; text-decoration: none; font-size: 16px; line-height: 1.35; white-space: nowrap; }
+  #hb .hb-ab { overflow-y: auto; scrollbar-width: none; font-size: 16px; line-height: 1.35; }
+  #hb .hb-ab section { margin-bottom: 1.6em; } #hb .hb-ab h2 { font: inherit; margin: 0 0 0.35em; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
+  #hb .hb-ab .item { display: grid; grid-template-columns: 7.5em 1fr; margin-bottom: 0.5em; }
+  #hb .hb-ab section { margin: 0 0 1.35em !important; } #hb .hb-ab h2 { margin: 0 !important; } #hb .hb-ab .item { margin: 0 !important; line-height: 1.35; } #hb .hb-ab .item > * { margin: 0; } /* 15.12.: Zeilenabstand wie index und Text, keine Extra-Abstände */
+  #hb .hb-ct a { display: inline-block; color: #fff; text-decoration: none; font-size: calc((50vw - var(--gut)) / 12.8); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; } /* so groß, dass die Adresse genau in die rechte Hälfte passt */
+  #ixq { z-index: 41; }
+  html.home #ix { display: none !important; }
+  html.home .hsp .top:not(.dim) { z-index: 41 !important; }
+}
+/* 15.12. Test: Schriftstärke überall zurück auf Inter Medium (500) */
+*, *::before, *::after { font-weight: 500 !important; }
+/* 15.12. 22:55: Schrift wie pablocastilloluna.com – dort Repro (Kaufschrift, nur für Cargo lizenziert), hier die freie, ähnliche Figtree (OFL-Lizenz), selbst gehostet.
+   Stärke 480 wie dort; am Computer Größe mitwachsend mit der Fensterbreite wie dort (1,1 rem bei 1,08 vw = 1,188 vw), Zeilenhöhe 1,2. Inter bleibt als Ersatz eingebunden. */
+@font-face { font-family: 'Inter Var'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter Var'; src: url('fonts/inter-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root { --sans: 'Inter Var', 'Inter', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif !important; }
+html body, html body * { font-family: var(--sans) !important; }
+*, *::before, *::after { font-weight: 500 !important; } /* 16.12. 00:06: überall Inter 500 */ /* 15.12. 22:57: wieder Inter (variabel, selbst gehostet, damit 450 geht), Stärke 450 */
+/* 15.12. 22:56: Schrift jetzt Instrument Sans (OFL), selbst gehostet; Größen wieder wie davor – Pablo-Größen abgeschaltet:
+@media (min-width: 1px) { html.home body *:not(.hb-ct):not(.hb-ct *) { font-size: 1.188vw !important; line-height: 1.2 !important; } } */
+/* 15.12. Test: Scrollen wie bei dorsa.cc – kein Nachfedern an den Enden, und wo doch etwas aufgeht, ist es schwarz statt weiß */
+@media (min-width: 1px) {
+  html.home, html.home body { background: #000 !important; overscroll-behavior: none; }
+  html.home .akho { overscroll-behavior: none; }
+  .akho .akhc { box-shadow: 0 40px 0 #000; }
+  /* 15.12. 22:21: Ränder im geöffneten Projekt weiß */
+  html body .akho .akhcv, html body .akho .akhcv.zf, .akho .akhg .mg, html.home .akho .akhcv .vc, html.home .akho .akhcv .vc .im, .akho .mg .fi, .akho .mg .fi img, .akho .mg .fi video { background-color: #fff !important; }
+  .akho .akhc { box-shadow: 0 40px 0 #fff !important; }
+  /* 15.12. 22:36: Textfläche im geöffneten Projekt weiß statt unscharf, Text schwarz */
+  .akho .akhp { animation: akhWhite 0.35s ease both !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; color: #000 !important; }
+  @keyframes akhWhite { from { opacity: 0; } to { opacity: 1; } }
+  .akho .akhp *, .akho .akhp a { color: #000 !important; -webkit-text-fill-color: #000 !important; text-decoration-color: #000 !important; }
+  #bkc { color: #000 !important; }
+  /* 15.12. 22:40: close immer ganz unten, Abstand zum unteren Rand = Seitenrand */
+  .akho .akhp { padding-bottom: var(--mg, 28px) !important; }
+  .akho .akbz { margin-bottom: 0 !important; }
+  .akho .akbp { margin: 0; flex: none; }
+  .akho .akbp .akbk { margin-top: 0; }
+  /* 15.12. 22:45: geöffnetes Projekt füllt den Bildschirm lückenlos – Ebene 1px über den Rand hinaus, darunter weiß statt durchsichtig (keine Streifen der Startseite oben/unten) */
+  .akho { top: -1px !important; bottom: -1px !important; animation: akhBg 0.35s ease both; }
+  @keyframes akhBg { from { background-color: rgba(255,255,255,0); } to { background-color: #fff; } }
+  .akho .akhp { height: calc(100vh + 2px) !important; }
+  /* 15.12. 22:47: Zitat in der Galerie (phytocatalyst) weiß mit schwarzer Schrift, wie die Textfläche */
+  .akho .mg .mq { background: #fff !important; color: #000 !important; } .akho .mg .mq *, .akho .mg .mq a { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+  html body .akho .mg .mq figure.aq { background-color: transparent !important; }
+  .akho .akhcv.zf { padding: var(--gg) !important; } .akho .akhcv.zf .vc { clip-path: none !important; } .akho .akhcv.zf .vc .im { transform: none; object-fit: cover; object-position: 50% 50%; } /* 15.12.: Cover in ganzer Größe mit normalem Rand (rtZoom) */ /* 15.12. renaissance theater: offenes Cover zeigt das ganze Bild; das Herauszoomen macht rtZoom() */
+}
+.mg .mr.mc { display: flex !important; justify-content: center; } .mg .mr.mc > .fi { width: calc(50% - var(--gg, 10px) / 2) !important; flex: none; } .mg .mr.mc.sm > .fi { width: 32% !important; } /* 15.12.: kleiner, mittig */
+@media (min-width: 1px) {
+  .akho .mg .fi.vh, .akho .mg .fi.vh img { display: block; width: 100%; height: calc(100vh - var(--gg)); object-fit: cover; object-position: 50% 50%; } /* 15.12. light study: Tag und Nacht bildschirmhoch und gleich beschnitten wie das Cover */ /* 15.12.: unter der Galerie kein heller Haarstrich (Rundung beim letzten Pixel) */
+}
+.mg .mr.r3 { display: flex !important; align-items: flex-start; } .mg .mr.r3 .fi { width: auto; min-width: 0; } /* Breiten nach Seitenverhältnis → alle drei gleich hoch */ .mg .mr.r3 .fi img { width: 100%; height: auto; display: block; } /* 15.12.: drei Bilder in einer Reihe */
+@media (min-width: 1px) {
+}
+/* 15.12. 22:47 abgeschaltet (wieder weiß): img[src$="ph-11-drawing.webp"] { filter: invert(1); } */ /* 15.12.: phytocatalyst, 3. Bild (Handzeichnung) invertiert angezeigt – Datei unverändert */
+@media (min-width: 1px) {
+  .akho .mg .mq { display: block; background: #000; color: #fff; padding: calc(var(--mg) * 2) var(--mg); } /* Zitat in der Galerie: weiße Schrift auf Schwarz, mit etwas Luft */
+  .akho .mg .mq .aq { margin: 0; } .akho .mg .mq blockquote { margin: 0; font-size: 16px; line-height: 1.35; text-align: left; hyphens: manual; } .akho .mg .mq cite { display: block; margin-top: 0.6em; font-style: normal; font-size: 16px; } .akho .mg .mq a { color: #fff; } .akho .mg .mq, .akho .mg .mq * { text-align: left !important; text-align-last: left !important; } /* 15.12.: Zitat linksbündig */
+  html.home:not(.akhp) #hb, html.home:not(.akhp) .hsp .top:not(.dim) { position: absolute !important; transform: none !important; } /* 15.12.: Kasten und Menü hängen am Dokument und scrollen nativ mit den Bildern (kein Nachziehen per Skript) */
+  #hb .hbclose { position: absolute; right: var(--gut); top: var(--mg); bottom: auto; z-index: 2; border: 0; background: none; padding: 0; color: #fff; font: inherit; font-size: 26px; line-height: 1.1; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+  #hb.hab .hbclose { opacity: 1; visibility: visible; transition: opacity 0.25s ease 0.2s; }
+  /* 15.12.: beim Öffnen schiebt sich das Cover mit schwarzem Rand schnell von der Außenseite herein (statt Rand-Überblendung) */
+  .akho { overflow-x: hidden; }
+  .akho .fb { display: none !important; }
+  .akho .akhcv { overflow: hidden; } /* 15.12.: Bild bleibt stehen, nur der schwarze Rahmen schiebt sich schnell von außen darüber */
+  /* 15.12. Rahmen: das Bild wird von allen vier Kanten gleichzeitig auf den Rahmen zugeschnitten, dahinter Schwarz */
+  .akho .akhcv { background: #000 !important; }
+  .akho .akhcv .vc { clip-path: inset(var(--gg)); } /* 15.12. Variante 1: harter Schnitt – Rahmen ist sofort da, nur die Textfläche blendet weich ein */
+  @keyframes akhBl { from { clip-path: inset(0); } to { clip-path: inset(var(--gg)); } }
+  @keyframes akhIn { from { transform: translateX(-100%); } to { transform: none; } }
+  @keyframes akhInR { from { transform: translateX(100%); } to { transform: none; } }
+  html.home .akho .akhcv .vc, .akho .akhcv .vc img { background: #000 !important; }
+  @media (prefers-reduced-motion: reduce) { .akho .akhcv .vc { animation: none; clip-path: inset(var(--gg)); } }
+  .vcopy span:last-child, footer.g2 span:last-child { display: none !important; } /* 15.12.: „all rights reserved“ ausgeblendet (Code bleibt), „©2026 ludwig arends“ bleibt */
+  html.home #hb .hbr { grid-column: 2; }
+  html.home .vg .vc, html.home .vg .vc img, html.home .vg .vc video, .akho .mg figure, .akho .mg .mi, .akho .mg img, .akho .mg video { background-color: #000 !important; } /* 15.12.: keine weißen Haarlinien an Bildkanten (Rundung bei halben Pixeln) */
+}
+/* 15.12. Test: alle Unterstreichungen wie in Word (normale Unterstreichung statt eigener Linie darunter) */
+.ulh { background: none !important; padding-bottom: 0 !important; }
+.ulh, .ulh .w, .ulh .l, .akho h1, .akho h1 .w, .akho h1 .l, .ak h1, .ak h1 .w, .ak h1 .l, .gs-q cite a, .gs-q cite a .w, .gs-q cite a .l, #hb .hbm a, #hb .hbm a .w, #hb .hbm a .l { text-decoration-line: underline !important; }
+.akho h1, .ak.akd h1, html.akmp .ak h1, .gs-q cite a { background: none !important; padding-bottom: 0 !important; }
 * { text-decoration-thickness: auto !important; text-underline-offset: auto !important; }
+/* 15.12. 23:16: lange Adressen dürfen umbrechen, statt aus dem Textfeld zu laufen; ohne Pfeil */
+html body a.ext, html body a.ext * { text-transform: none !important; }
+a.ext { overflow-wrap: anywhere; word-break: break-all; hyphens: none !important; -webkit-hyphens: none !important; }
+/* 15.12. 23:23: Handy – Kopfzeile mit https://ludwigarends.de, /#index, /#about, contact bleibt einzeilig, Wörter brechen nicht um */
+@media (max-width: 1px) {
+  .top.g2 { flex-wrap: nowrap !important; column-gap: 0.5em !important; }
+  .top.g2, .top.g2 * { font-size: min(15px, calc((100vw - 30px) / 23.8)) !important; } /* auf schmalen Handys etwas kleiner, damit alles in eine Zeile passt */
+  .top.g2 .nav { flex-wrap: nowrap !important; gap: 0 0.5em !important; }
+  .top.g2 .nav > a, .top.g2 .nav > button, .top.g2 > span:first-child { white-space: nowrap !important; flex-shrink: 0; }
+}
+/* 15.12. 23:36: Lebenslauf wieder in drei Spalten – Überschrift auf Höhe der obersten Jahreszahl | Jahreszahlen | Beschreibungen */
+@media (min-width: 1px) {
+  html.home #hb .hb-ab section { display: grid !important; grid-template-columns: 7.9em 1fr; align-items: start; } html.home #hb .hb-ab .item { grid-template-columns: 8.23em 1fr !important; column-gap: 0 !important; } /* 15.12. 23:39: Abstand zwischen den Spalten wie im Index (2,01 em = 32 px freier Raum nach dem längsten Eintrag: „publications“, „2023 – 2026“) */
+  html.home #hb .hb-ab section > h2 { grid-column: 1; grid-row: 1 / span 99; }
+  html.home #hb .hb-ab section > :not(h2) { grid-column: 2; }
+}
+/* 15.12. 23:37: Überschriften im Lebenslauf (education, experience …) ohne Unterstreichung */
+html body #hb .hb-ab h2, html body #hb .hb-ab h2 * { text-decoration: none !important; text-decoration-line: none !important; }
+/* 15.12. 23:50: PDF auf der Bildseite des geöffneten Projekts – Seiten untereinander, mit demselben weißen Rand wie die Bilder */
+.akho .akhg[data-pdf] > .akhcv, .akho .akhg[data-pdf] > .mg { display: none !important; }
+.akho .akpdf { display: none; }
+.akho .akhg[data-pdf] .akpdf { display: flex; flex-direction: column; gap: var(--gg); padding: var(--gg); background: #fff; min-height: 100vh; }
+.akho .akpdf img { display: block; width: 100%; height: auto; }
+/* 15.12. 23:53: „close pdf“ direkt über „close“, nur bei offenem PDF */
+.akho .akbpdf { display: none; margin: 0 0 0.25em; }
+.akho.pdfon .akbpdf { display: block; }
+/* 15.12. 23:56: alle Abstände am Computer so groß wie die Bildränder (--gg): Seitenränder, Text- und Menüabstände, Kasten, Textfläche im Projekt */
+@media (min-width: 1px) {
+  /* 16.12. 00:01 abgeschaltet (Textabstände wieder wie vorher): :root { --gg: calc((var(--d) * 2 - 3.8px) / 3) !important; --mg: var(--gg) !important; --gut: var(--gg) !important; } */
+}
+/* 15.12. 23:59: mehr Luft zwischen Beschreibungstext und Index/Lebenslauf – drei Bildränder (so viel wie früher) */
+/* 16.12. 00:01 abgeschaltet, nicht mehr nötig: @media (min-width: 1px) { html.home #hb .hbl { padding-right: calc(var(--gg) * 3) !important; } } */
+/* 16.12. 00:00: Projekttexte immer linksbündig, Fließtext im Blocksatz (letzte Zeile links) – auch wenn der Text rechts vom Bild steht */
+html body .akho .akhp, html body .akho .akhp * { text-align: left !important; }
+html body .akho .akb p, html body .akho .aq blockquote, html body .ak .akb p, html body .ak .aq blockquote { text-align: justify !important; text-align-last: left !important; }
+/* 16.12. 00:01: Bildränder (--gg) etwas schmaler: ein Viertel statt ein Drittel des Seitenrands; Textabstände und Ausrichtung bleiben */
+@media (min-width: 1px) { :root { --gg: calc(var(--mg) / 4) !important; } }
+/* 16.12. 00:02: „close“ (und „close pdf“) immer an der Kante zur Bildschirmmitte – steht der Text links, rechtsbündig */
+html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !important; }
+/* 16.12. 12:23: Schrift im schwarzen Kasten am Computer etwas kleiner (14 statt 16 px): Text, E-Mail, Index, Lebenslauf; Menü bleibt */
+@media (min-width: 1px) { html.home #hb .hbi, html.home #hb .hbm, html.home #hb .hb-ix a, html.home #hb .hb-ab, html.home #hb .hb-ab .item, html.home #hb .hb-ab .item * { font-size: 14px !important; }
+  html.home #hb .hb-ab section { grid-template-columns: 7.928em 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: 8.201em 1fr !important; } /* Spaltenabstände im Lebenslauf wieder wie im Index */ }
+/* 16.12. 12:29: Projektseiten am Computer – Schrift 14 px wie im schwarzen Kasten; Text mit Links unten über „close“ */
+@media (min-width: 1px) {
+  html body .akho .akhp, html body .akho .akhp * { font-size: 14px !important; }
+  .akho .akt2 { flex: none; margin-bottom: 1.35em; }
+  .akho .akt2 .akb { margin-top: 0 !important; }
+}
+/* 16.12. 12:57: Index-Bilder im Kasten statt fest am Bildschirm */
+@media (min-width: 1px) { html.home #hb > #ixq { position: absolute !important; z-index: 3 !important; } }
 </style>
+<style>
+/* ===== 16.12.2026: HANDY-FASSUNG =====
+   mobile.html ist die Computer-Fassung (index.html); die Breiten-Abfragen sind so umgestellt, dass am Handy dieselben Regeln gelten.
+   Ab hier steht nur, was am Handy anders ist: was am Computer nebeneinander steht, steht hier untereinander. */
+:root { --mg: 14px !important; --gut: 14px !important; --gg: 7px !important; --hb: var(--hbm, 515px) !important; --ts: 11.5px; --tl: 1.2; --ms: min(18px, calc((100vw - 28px) / 20.3)); --tile: 125vw; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+a, button { -webkit-tap-highlight-color: transparent; }
+/* Menü: größer als der Text (wie am Computer), eine Zeile, scrollt mit dem Kasten weg */
+html.home .hsp .top, html.home .hsp .top * { font-size: var(--ms) !important; line-height: 1.2 !important; white-space: nowrap; }
+html.home .hsp .top { display: flex !important; justify-content: space-between !important; align-items: baseline; padding: var(--mg) var(--gut) 0 !important; box-sizing: border-box; }
+html.home .hsp .top .nav { display: flex; width: auto !important; gap: 0.85em !important; flex-wrap: nowrap !important; }
+html.home .hsp .top .nav > * { position: relative; } html.home .hsp .top .nav > *::after { content: ""; position: absolute; inset: -14px -7px; } /* größere Tippfläche */
+html.home .hsp .top.blk, html.home .hsp .top.dim { display: none !important; }
+/* Startseite: Bilder untereinander, im selben Hochformat wie die Kacheln am Computer (4:5) */
+html.home .vg { grid-template-columns: 1fr !important; }
+html.home .vg .vc { height: var(--tile) !important; }
+html.home .vc .cap { font-size: 15px !important; }
+/* Schwarzer Kasten: Index (oben), Text und E-Mail (unten), Lebenslauf (darunter) */
+html.home #hb { display: block !important; }
+html.home #hb .hbl { width: 100% !important; box-sizing: border-box; padding: 0 var(--gut) var(--mg) !important; }
+html.home #hb .hbr { position: static !important; padding: 0 !important; }
+html.home #hb .hbi, html.home #hb .hbm, html.home #hb .hb-ix a, html.home #hb .hb-ab, html.home #hb .hb-ab .item, html.home #hb .hb-ab .item * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
+html.home #hb .hbi { text-align-last: left; } html.home #hb .hbi + .hbi, html.home #hb .hbm { margin-top: 1.2em; }
+html.home #hb .hb-ix { top: var(--ixt, 58px) !important; left: 0 !important; right: auto !important; padding-left: var(--gut) !important; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+html.home #hb .hb-ix a { grid-template-columns: 4.5em auto; padding: 2.5px 0; -webkit-touch-callout: none; }
+html.home #hb .hb-ab { top: var(--hb) !important; left: var(--gut) !important; right: var(--gut) !important; max-height: none !important; overflow: visible !important; padding-top: var(--mg); }
+html.home #hb .hb-ab section { grid-template-columns: 7em 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: 7em 1fr !important; }
+html.home #hb .hbclose { top: auto !important; bottom: var(--mg) !important; right: var(--gut) !important; font-size: var(--ms) !important; line-height: 1.2 !important; } html.home #hb .hbclose::after { content: ""; position: absolute; inset: -14px; }
+/* Projekt: liegt wie am Computer als Ebene über der Startseite. Reihenfolge: Titelbild, Textfläche, Bilder, close */
+.akho { display: flex !important; flex-direction: column; align-items: stretch !important; -webkit-overflow-scrolling: touch; }
+.akho > *, .akho .akhg > * { flex: none; }
+.akho .akhc, .akho .akhg { display: contents; }
+.akho .akhs { order: 0; } .akho .akhcv { order: 1; height: var(--tile); } .akho .akhp { order: 2; } .akho .akpdf { order: 3; } .akho .mg { order: 4; } .akho .akend { order: 5; }
+.akho .mg { width: 100%; box-sizing: border-box; }
+html body .akho .akhp { position: relative; top: auto; height: auto !important; min-height: 0; overflow: visible; box-sizing: border-box; padding: 9px var(--mg) var(--mg) !important; animation: none; background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 2; } 
+.akho .akbz { flex: none !important; height: calc(3 * var(--tl) * var(--ts)) !important; pointer-events: none; } /* 16.12.: unter dem Ort bei allen Projekten genau drei Leerzeilen bis zum Text (Ludwig) */
+html body .akho .akhp, html body .akho .akhp *, html body .akho .akend, html body .akho .akend *, html body .akho .mg .mq * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
+.akho .akl2, .akho .akt2 .akb + .aq { margin-top: 1.2em !important; } .akho .akb p { margin-bottom: 1.2em !important; } .akho .akt2 { margin-bottom: 1.2em !important; } .akho .akt2 .akb p:last-child { margin-bottom: 0 !important; }
+html body .akho.akh-l .akbp, html body .akho.akh-r .akbp, html body .akho.akh-l .akbp *, html body .akho.akh-r .akbp * { text-align: left !important; }
+.akho .akbp .akbk, .akho .akend .akbk { position: relative; color: #000 !important; } .akho .akbp .akbk::after, .akho .akend .akbk::after { content: ""; position: absolute; inset: -11px -24px -11px -14px; } .akho.pdfon .akbp .akbk::after, .akho.pdfon .akend .akbk::after { inset: -3px -24px -3px -14px; }
+.akho .akend { background: #fff; color: #000; padding: 9px var(--mg) calc(var(--mg) * 2 + env(safe-area-inset-bottom, 0px)); position: relative; z-index: 2; } .akho .akend p { margin: 0; }
+.akho .mg .fi.vh, .akho .mg .fi.vh img { height: calc(var(--tile) - 2 * var(--gg)) !important; }
+.akho .mg .mq { padding: 21px 7px !important; }
+.akho.pdfon .akhcv, .akho.pdfon .mg { display: none !important; } .akho.pdfon .akpdf { min-height: 0 !important; scroll-margin-top: 0; }
+.akho.pdfon .akhp { min-height: 0; }
+#bkc, #ht, #cur, #ix, #ixp, #ixh { display: none !important; }
+footer.g2, .vcopy { display: none !important; }
+html.home .hsp .top a, html.home .hsp .top button, html.home .hsp .top .w, html.home .hsp .top .l { color: #fff !important; -webkit-text-fill-color: #fff !important; } /* angetipptes Menüwort bleibt weiß */
+html.home .hsp .top .hvo .w { opacity: 1 !important; }
+.wrap:not(:has(#hb.hix)) .top .ixb .w, .wrap:not(:has(#hb.hix)) .top .ixb .l, .wrap:not(:has(#hb.hab)) .top a[href="#about"] .w, .wrap:not(:has(#hb.hab)) .top a[href="#about"] .l { animation: none !important; transform: none !important; } /* wackelt nur, solange Index bzw. Lebenslauf offen ist */
+.akho .akend .akbk { margin: 0 !important; }
+#hb .nb { white-space: nowrap; }
+html.home #hb, html.home .hsp .top:not(.dim):not(.blk) { top: env(safe-area-inset-top, 0px) !important; } .akho { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; } /* falls oben eine Leiste über der Seite liegt (Claude-App) */
+.akho .akbz:has(+ .akt2 > .akb:empty) { height: 0 !important; } /* Projekt ohne Text (light study): close wie sonst eine Zeile unter der letzten Angabe */
+</style>
+<script>
+function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
+window.addEventListener('resize', function () { hbAlign(); });
+document.addEventListener('transitionend', function (e) { if (e.target && e.target.id === 'hb' && e.propertyName === 'height') hbAlign(); });
+window.addEventListener('load', function () { hbAlign(); });
+</script>
 <script>
 (function () {
   var LS = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var lang = 'en'; /* english only for now; the german texts stay in the data */
+  var lang = 'en'; /* english only for now; the german texts stay in the data */ /* 15.12. Test: nur Englisch */
   var PORTRAIT = 'data:image/webp;base64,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';
 
   var UI = {
@@ -814,7 +1077,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     fnew: { en: 'new', de: 'neu' },
     ph: { en: 'placeholder', de: 'platzhalter' }
   };
-  var WB = {"img/pt-05-plants-v2.webp": 1, "img/ph-11-drawing.webp": 1, "img/cw-03-elevation-v3.webp": 1, "img/cw-04-plan-v3.webp": 1, "img/cw-07-axo-v2.webp": 1, "img/mu-01-thesis.webp": 1, "img/mu-03-tension.webp": 1, "img/mu-04-axo.webp": 1, "img/mu-05-plan.webp": 1, "img/mu-06-plan-basement.webp": 1, "img/mu-07-paths.webp": 1, "img/mu-09-detail-stone.webp": 1, "img/mu-10-detail-glass.webp": 1, "img/pb-02-plan-cut3.webp": 1, "img/pb-04-section.webp": 1, "img/pb-06-structure.webp": 1, "img/pb-07-detail.webp": 1, "img/ph-03-axo-1.webp": 1, "img/ph-04-axo-2.webp": 1, "img/ph-05-axo-3.webp": 1, "img/ph-06-plants-v2.webp": 1, "img/ph-07-plan-v2.webp": 1, "img/ph-08-detail.webp": 1, "img/ph-09-section-v2.webp": 1, "img/pt-01-households.webp": 1, "img/pt-02-tower-axo.webp": 1, "img/rt-01-axo.webp": 1, "img/rt-01-axo-v2.webp": 1, "img/rt-01-axo-v3.webp": 1, "img/rt-07-plan.webp": 1, "img/sh-02-axo-anim.webp": 1, "img/sh-03-plan.webp": 1, "img/sh-05-section.webp": 1, "img/sh-06-axo-color.webp": 1, "img/tf-01-plan.webp": 1};
+  var WB = {"img/pt-05-plants-v2.webp": 1, "img/ph-11-drawing.webp": 1, "img/cw-03-elevation-v3.webp": 1, "img/cw-04-plan-v3.webp": 1, "img/cw-07-axo-v2.webp": 1, "img/mu-01-thesis.webp": 1, "img/mu-03-tension.webp": 1, "img/mu-04-axo.webp": 1, "img/mu-05-plan.webp": 1, "img/mu-06-plan-basement.webp": 1, "img/mu-07-paths.webp": 1, "img/mu-09-detail-stone.webp": 1, "img/mu-10-detail-glass.webp": 1, "img/pb-02-plan-cut3.webp": 1, "img/pb-04-section.webp": 1, "img/pb-06-structure.webp": 1, "img/pb-07-detail.webp": 1, "img/ph-03-axo-1.webp": 1, "img/ph-04-axo-2.webp": 1, "img/ph-05-axo-3.webp": 1, "img/ph-06-plants-v2.webp": 1, "img/ph-07-plan-v2.webp": 1, "img/ph-08-detail.webp": 1, "img/ph-09-section-v2.webp": 1, "img/pt-01-households.webp": 1, "img/pt-02-tower-axo.webp": 1, "img/rt-01-axo.webp": 1, "img/rt-01-axo-v2.webp": 1, "img/rt-01-axo-v3.webp": 1, "img/rt-07-plan.webp": 1, "img/sh-02-axo-anim.webp": 1, "img/sh-02-axo-anim-v2.webp": 1, "img/sh-03-plan.webp": 1, "img/sh-05-section.webp": 1, "img/sh-06-axo-color.webp": 1, "img/tf-01-plan.webp": 1};
   function tr(o) { return typeof o === 'string' ? o : o[lang]; }
   function ui(k) { return UI[k][lang]; }
   function words(s) {
@@ -887,7 +1150,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     { id: 'student-housing', t: 'student housing', y: 2022, kind: 'render', ar: '1 / 1', cover: 'img/sh-01-render.webp', cw: 2112, ch: 2112, cn: 6, cm: 6, cmt: 2,
       sub: 'transformation of a former coal mine into a university campus', who: 'fabienne gro\u00df and max sordon', place: 'g\u00f6ttelborn, germany',
       text: {"en": ["The Schwarz-Wei\u00df-Gang (Black-and-White Corridor) at the present-day G\u00f6ttelborn Campus is a relic of the former G\u00f6ttelborn coal mine. The corridor once led miners from the changing rooms to the shaft in the morning and back again in the evening. Its name derives from the miners\u2019 clothing, which was white in the morning and black by the end of the working day.", "The approximately 100-metre-long corridor, located directly adjacent to the htw saar Faculty of Architecture, is to be converted into student housing. A second storey, constructed entirely in timber, is added to the existing structure, projecting beyond it on one side to accommodate an access corridor suspended alongside the original building. The wooden structure is articulated by landscaped communal terraces, which are connected to the shared spaces."], "de": ["Der Schwarz-Wei\u00df-Gang auf dem heutigen Campus G\u00f6ttelborn ist ein Relikt der ehemaligen Grube G\u00f6ttelborn. Der Gang f\u00fchrte die Bergleute fr\u00fcher morgens von der Waschkaue zum Schacht und abends wieder zur\u00fcck. Sein Name geht auf die Kleidung der Bergleute zur\u00fcck, die morgens wei\u00df und am Ende der Schicht schwarz war.", "Der etwa 100 Meter lange Gang, direkt neben der Fakult\u00e4t f\u00fcr Architektur der htw saar gelegen, soll zu Studierendenwohnungen umgebaut werden. Auf den Bestand wird ein zweites Geschoss aufgesetzt, das vollst\u00e4ndig in Holz errichtet ist und auf einer Seite \u00fcber ihn hinauskragt, um einen Erschlie\u00dfungsgang aufzunehmen, der neben dem urspr\u00fcnglichen Geb\u00e4ude abgeh\u00e4ngt ist. Die Holzstruktur wird durch begr\u00fcnte Gemeinschaftsterrassen gegliedert, die mit den Gemeinschaftsr\u00e4umen verbunden sind."]},
-      gal: [{"src": "img/sh-01-render.webp", "w": 2112, "h": 2112, "cap": "render", "s": 1, "sc": 1.105, "ctr": 1}, {"src": "img/sh-02-axo-anim.webp", "w": 2000, "h": 1578, "cap": "axonometry", "s": 1, "sc": 1.1, "ctr": 1, "off": 0.03}, {"src": "img/sh-03-plan.webp", "w": 2400, "h": 671, "cap": "floor plans", "s": 1, "sc": 0.625, "ctr": 1, "mid": 1}, {"src": "img/sh-05-section.webp", "w": 1582, "h": 2400, "cap": "section", "s": 1, "sc": 1.354, "ctr": 1}, {"src": "img/sh-06-axo-color.webp", "w": 2400, "h": 1993, "cap": "construction site axonometry", "s": 1, "sc": 1.084, "ctr": 1}] /* 16.12. 00:29: Tausch wieder zurückgenommen */ },
+      gal: [{"src": "img/sh-01-render.webp", "w": 2112, "h": 2112, "cap": "render", "s": 1, "sc": 1.105, "ctr": 1}, {"src": "img/sh-02-axo-anim-v2.webp", "w": 2000, "h": 1578, "cap": "axonometry", "s": 1, "sc": 1.1, "ctr": 1, "off": 0.03} /* 16.12. 13:28: GIF mit breiterem weißen Rand, Zeichnung auf 80 % verkleinert (v2, Original bleibt) */, {"src": "img/sh-03-plan.webp", "w": 2400, "h": 671, "cap": "floor plans", "s": 1, "sc": 0.625, "ctr": 1, "mid": 1}, {"src": "img/sh-05-section.webp", "w": 1582, "h": 2400, "cap": "section", "s": 1, "sc": 1.354, "ctr": 1}, {"src": "img/sh-06-axo-color.webp", "w": 2400, "h": 1993, "cap": "construction site axonometry", "s": 1, "sc": 1.084, "ctr": 1}] /* 16.12. 00:29: Tausch wieder zurückgenommen */ },
     { id: 'museum-for-abstract-art', t: 'museum for abstract art', y: 2024, kind: 'render', ar: '4 / 5', cover: 'img/mu-08-interior.webp', cw: 2400, ch: 2395,
       sub: 'sammlung scheidt',
       note: 'wettbewerbe aktuell f\u00f6rderpreis', place: '\u00fcberrherrn, germany',
@@ -1025,7 +1288,6 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     ixmOn = null; setTimeout(ixCentre, 30); setTimeout(ixCentre, 520);
   }
   function ixSet(open) {
-    return; /* 16.12.: der Index sitzt jetzt im schwarzen Kasten (hbSet), das alte Feld wird am Handy nicht mehr benutzt */
     indexOpen = open;
     var ix = document.getElementById('ix'), b = document.querySelector('[data-index]');
     ixPlace();
@@ -1040,11 +1302,13 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
 
   function top(route) {
     var cur = function (name) { return route === name ? ' aria-current="page"' : ''; };
+    /* 15.12. 23:26: Menü als #index und #about (ohne /) */
+    /* 15.12. 23:19: Seitenname oben links als Adresse https://ludwigarends.de statt „ludwig arends“ */
     return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de/') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
       '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('#' + ui('index')) + '</button> ' +
       '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('#' + ui('about')) + '</a> ' +
-      /* 16.12.: contact steht nicht mehr im Menü, die E-Mail steht im schwarzen Kasten der Startseite (Zeichenfläche am 16.12. gelöscht, #contact führt zur Startseite): '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' + */
-      (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 16.12.: Kopfzeile wie am Computer: Adresse, #index, #about, ohne en/de (Knöpfe nur abgeschaltet, deutsche Texte bleiben) */
+      '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
+      (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 15.12. Test: deutsche Version und en/de-Knöpfe weg (deutsche Texte bleiben in den Daten) */
       '</span></h1>';
   }
 
@@ -1070,39 +1334,6 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     return HO;
   }
 
-  /* 16.12.: schwarzer Kasten oben auf der Startseite wie am Computer: derselbe Text (Absätze getauscht, ohne „Hi,“ und ohne „This site is meant as …“), darunter die E-Mail */
-  function ixList() {
-    var list = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.y - a.p.y) || (a.i - b.i); });
-    return '<ol class="hb-ix">' + list.map(function (o) { return '<li><a href="#' + o.p.id + '"><span class="iy">' + o.p.y + '</span><span class="it">' + words(o.p.t) + '</span></a></li>'; }).join('') + '</ol>';
-  }
-  /* 16.12.: #index ersetzt den Text im Kasten durch die Projektliste, #about lässt den Text stehen und klappt darunter den Lebenslauf auf (nochmal tippen schließt).
-     Auf den Projektseiten klappt die Liste unter der schwarzen Menüleiste auf, #about führt dort zur Startseite mit offenem Lebenslauf. */
-  var hbMode = '', homeY = 0;
-  function isHome() { return document.documentElement.classList.contains('home'); }
-  function hbSet(m) {
-    hbMode = m; var c = document.documentElement.classList; c.toggle('hbix', m === 'ix'); c.toggle('hbab', m === 'ab');
-    [].forEach.call(document.querySelectorAll('.top:not(.dim):not(.blk) [data-index]'), function (b) { b.setAttribute('aria-expanded', m === 'ix'); });
-    if (isHome() && history.replaceState) { var a = location.hash === '#about'; if ((m === 'ab') !== a) history.replaceState(null, '', location.pathname + location.search + (m === 'ab' ? '#about' : '')); }
-  }
-  function hbTap(m) {
-    var b = document.getElementById('hb'), t = b && b.querySelector('.hbt'), away = t && t.getBoundingClientRect().bottom < window.innerHeight * 0.3;
-    if (b && (away || hbMode !== m)) { if (away || window.scrollY > 200) window.scrollTo({ top: 0, behavior: 'smooth' }); hbSet(m); } else hbSet(hbMode === m ? '' : m);
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target; if (!t.closest) return;
-    if (t.closest('.top [data-index]')) { e.preventDefault(); e.stopPropagation(); hbTap('ix'); return; }
-    if (t.closest('.top a[href="#about"]') && isHome()) { e.preventDefault(); e.stopPropagation(); hbTap('ab'); return; }
-    if (t.closest('.hbclose')) { e.preventDefault(); hbSet(''); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    if (t.closest('.top a[data-fk="brand"]')) { homeY = 0; if (isHome()) { e.preventDefault(); hbSet(''); window.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
-    if (isHome() && t.closest('.vg .vc, .hb-ix a')) { homeY = t.closest('.vc') ? window.scrollY : 0; return; }
-    if (!isHome() && hbMode === 'ix') { var l = t.closest('.hbd a'); if (l && l.getAttribute('href') !== location.hash) return; if (!t.closest('.hbd') || l) { if (!t.closest('.top')) e.preventDefault(); hbSet(''); } }
-  }, true);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbMode && !document.querySelector('.lb')) hbSet(''); });
-  function hbox() {
-    var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*(.)/, function (m, c) { return c.toUpperCase(); }).replace(/\)\. I'm currently based in/, '), currently based in');
-    return '<div id="hb"><div class="hbt"><div class="hbw"><div class="hbx"><p class="hbi">' + ip[1] + '</p><p class="hbi">' + ip[0] + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div>' + ixList() + '</div></div>' +
-      '<div class="hb-ab"><div>' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)).replace(/isbn [\d-]+/, '<span style="white-space:nowrap">$&</span>') + '<p class="hbcl"><button type="button" class="hbclose">' + words('close') + '</button></p></div></div></div>';
-  }
   function home() {
     var W = [0.8, 0.62, 0.9, 0.7, 0.58, 0.86, 0.66, 0.76], L = [0, 7, 2, 12, 4, 9, 1, 14], T = [3, 0, 2, 1, 3, 0, 2, 1], G = [4, 4, 5, 4, 4, 5, 4, 4], F = [0, 0, 1, 0.85, 0.3, 0.2, 0, 1, 0.6, 0.45];
     var rows = ['', ''];
@@ -1158,8 +1389,8 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     if (p.sub || p.text) {
       left += (p.sub ? '<p class="sub">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + '<p class="lines">' + [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>';
       right = '<div class="body">' + p.text[lang].map(function (t) { return '<p>' + t + '</p>'; }).join('') +
-        (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(p.link.l) + ' ↗</a></p>' : '') +
-        (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '">' + words(p.pdf.l) + ' ↗</a></p>' : '') + '</div>';
+        (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(urlText(p.link.u)) + '</a></p>' : '') +
+        (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '" data-pdf="' + p.pdf.u.slice(1) + '">' + words(PDFN[p.pdf.u] || urlText(p.pdf.u)) + '</a></p>' : '') + '</div>';
     } else {
       right = p.notext ? '' : '<p class="tbd">' + ui('tbd') + '</p>';
     }
@@ -1182,9 +1413,16 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
   }
   function pressPage(id) {
     var h = '';
-    if (id === 'dab-blatt') return '<main class="pr"><p class="prb"><a href="#bda-galerie-berlin">' + words('close pdf') + '</a></p><div class="prp"><img src="pdf/dab-01.webp" width="1654" height="2205" alt="deutsches architekt:innenblatt 10-2024"></div></main>';
+    if (id === 'dab-blatt') return '<main class="pr"><p class="prb"><a href="#bda-galerie-berlin">' + arr('l') + ' ' + words('bda galerie berlin') + '</a></p><div class="prp"><img src="pdf/dab-01.webp" width="1654" height="2205" alt="deutsches architekt:innenblatt 10-2024"></div></main>';
     for (var n = 1; n <= 17; n++) h += '<img src="pdf/pr-' + (n < 10 ? '0' : '') + n + '.webp" width="1241" height="1755" alt="press release, page ' + n + '"' + (n > 2 ? ' loading="lazy"' : '') + '>';
-    return '<main class="pr"><p class="prb"><a href="#cascading-water">' + words('close pdf') + '</a></p><div class="prp">' + h + '</div></main>';
+    return '<main class="pr"><p class="prb"><a href="#cascading-water">' + arr('l') + ' ' + words('cascading water') + '</a></p><div class="prp">' + h + '</div></main>';
+  }
+  function contact() {
+    var cols = [['cyan', '#00ffff'], ['magenta', '#ff00ff'], ['yellow', '#ffff00'], ['black', '#0c0e0c']];
+    var sw = cols.map(function (c) { return c.length === 1 ? '<i class="gp"></i>' : '<button type="button" class="cs" data-pen="' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '"></button>'; }).join('');
+    var bs = '';
+    function ln(id, k) { return '<label class="ln" for="' + id + '"><input id="' + id + '" type="' + (id === 'f-name' ? 'email' : 'text') + '" autocomplete="off" placeholder="' + ui(k) + '"></label>'; }
+    return '<main><div class="card"><div class="board"><canvas id="bd" aria-label="drawing board"></canvas><div class="pal" role="group" aria-label="colour and brush">' + sw + '<span class="pg"></span>' + bs + '<button type="button" class="cc">' + ui('fnew') + '</button></div></div><form class="addr" id="cf" novalidate><div class="al"><a class="am2" href="mailto:' + ABOUT.mail + '"><span class="w">' + ABOUT.mail + ' ' + arr('r', true) + '</span></a><span class="fs"><button type="submit" class="fb">' + '<span class="w">' + ui('fshare') + ' ' + arr('r', true) + '</span></button><span class="fn" aria-live="polite"></span></span></div></form></div></main>';
   }
 
   var lastRoute = null, app = document.getElementById('app');
@@ -1319,6 +1557,94 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
   }, { passive: false });
 
 
+  var SIG = [], strokes = [], penColor = 'black', penW = 3;
+  function initBoard() {
+    var c = document.getElementById('bd');
+    if (!c) return;
+    var ctx = c.getContext('2d'), cur = null;
+    (function () {
+      try {
+        var q = document.createElement('canvas'); q.width = q.height = 32;
+        var x = q.getContext('2d'); x.font = '26px sans-serif'; x.textBaseline = 'alphabetic'; x.fillText('\u270F\uFE0F', 2, 27);
+        var d = x.getImageData(0, 0, 32, 32).data, ty = -1, tx = 0, n = 0, i, j;
+        for (j = 31; j >= 0 && ty < 0; j--) for (i = 0; i < 32; i++) if (d[(j * 32 + i) * 4 + 3] > 60) { ty = j; }
+        if (ty < 0) return;
+        for (i = 0; i < 32; i++) for (j = Math.max(0, ty - 2); j <= ty; j++) if (d[(j * 32 + i) * 4 + 3] > 60) { tx += i; n++; }
+        tx = n ? tx / n : 3;
+        var out = q;
+        if (tx > 16) { out = document.createElement('canvas'); out.width = out.height = 32; var o = out.getContext('2d'); o.translate(32, 0); o.scale(-1, 1); o.drawImage(q, 0, 0); tx = 31 - tx; }
+        c.style.cursor = 'url(' + out.toDataURL('image/png') + ') ' + Math.round(tx) + ' ' + ty + ', crosshair';
+      } catch (e) {}
+    })();
+    var COL = { black: '#0c0e0c', green: '#4aff6e', blue: '#1a3cff', red: '#ff0000', cyan: '#00ffff', magenta: '#ff00ff', yellow: '#ffff00', purple: '#b026ff' };
+    function pcol(k) { return k === 'black' && document.documentElement.classList.contains('dk') ? '#ffffff' : COL[k]; }
+    function fit() {
+      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d));
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      var k = r.width / 1000;
+      SIG.forEach(function (g) { var q = []; for (var m = 0; m < g[1].length; m += 2) q.push([g[1][m] * k, g[1][m + 1] * k]); draw({ c: g[0], p: q }); });
+      strokes.forEach(function (st) { draw(st); });
+    }
+    function draw(st) {
+      var p = st.p; ctx.lineWidth = st.w || (st.c === 'green' ? 5 : 3); ctx.strokeStyle = pcol(st.c);
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
+      if (p.length === 1) ctx.lineTo(p[0][0] + 0.01, p[0][1]);
+      for (var i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
+      ctx.stroke();
+    }
+    function pt(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    c.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) {}
+      cur = { c: penColor, w: penW, p: [pt(e)] }; strokes.push(cur); draw(cur);
+    });
+    c.addEventListener('pointermove', function (e) {
+      if (!cur) return;
+      var q = pt(e), l = cur.p[cur.p.length - 1];
+      cur.p.push(q); ctx.lineWidth = cur.w || (cur.c === 'green' ? 5 : 3); ctx.strokeStyle = pcol(cur.c);
+      ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    });
+    function end() { cur = null; }
+    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+    var pens = document.querySelectorAll('.pen, .cs'), brushes = document.querySelectorAll('.bs'), clr = document.querySelector('.cc');
+    function mark() {
+      pens.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pen') === penColor ? 'true' : 'false'); });
+      brushes.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-w') === penW ? 'true' : 'false'); });
+    }
+    pens.forEach(function (b) { b.addEventListener('click', function () { penColor = b.getAttribute('data-pen'); mark(); }); });
+    brushes.forEach(function (b) { b.addEventListener('click', function () { penW = +b.getAttribute('data-w'); mark(); }); });
+    if (clr) clr.addEventListener('click', function () { strokes.length = 0; fit(); });
+    var cf = document.getElementById('cf');
+    var ta = document.getElementById('f-topic');
+    if (ta) ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+    if (cf) cf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = function (id) { return document.getElementById(id).value; };
+      var note = cf.querySelector('.fn');
+      /* 18.11.: share: the drawing as JPG via the share sheet (mail, messages …); without a share sheet the JPG is downloaded and the mail program opens */
+      var out = document.createElement('canvas'), sc = Math.min(1, 1200 / c.width);
+      out.width = Math.round(c.width * sc); out.height = Math.round(c.height * sc);
+      var ox = out.getContext('2d'); ox.fillStyle = document.documentElement.classList.contains('dk') ? '#070708' : '#fff'; ox.fillRect(0, 0, out.width, out.height);
+      ox.drawImage(c, 0, 0, out.width, out.height);
+      var url = out.toDataURL('image/jpeg', 0.88), bin = atob(url.split(',')[1]), arrb = new Uint8Array(bin.length);
+      for (var q = 0; q < bin.length; q++) arrb[q] = bin.charCodeAt(q);
+      var file = new File([arrb], 'postcard.jpg', { type: 'image/jpeg' });
+      var mail = 'mailto:' + ABOUT.mail;
+      var fallback = function () {
+        var dl = document.createElement('a'); dl.href = url; dl.download = 'postcard.jpg'; document.body.appendChild(dl); dl.click(); dl.remove();
+        setTimeout(function () { window.location.href = mail; }, 400);
+      };
+      if (navigator.canShare && navigator.share) {
+        var data = { files: [file] }; /* 19.11.: no title/text, only the picture */
+        var ok = false; try { ok = navigator.canShare(data); } catch (x) {}
+        if (ok) { navigator.share(data).catch(function (err) { if (!err || err.name !== 'AbortError') fallback(); }); return; }
+      }
+      fallback();
+    });
+    mark();
+    window.addEventListener('resize', fit);
+    fit();
+  }
   /* 20.11.: dunkle Kopie der Startseiten-Menüleiste (30 % Schwarz über dem invertierten Effekt) */
 
   /* 03.12.: Wörter in einzelne Buchstaben zerlegen, damit sie beim Hover einzeln fallen können */
@@ -1410,7 +1736,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     for (var i = 0; i < 5; i++) { var v = lumAt(rc.left + rc.width * (i + 0.5) / 5, rc.top + rc.height / 2, rad); if (v != null) { s += v; n++; } }
     return n ? s / n : null;
   }
-  function wantWhite(rc) { var hb = document.getElementById('hb'); if (hb && hb.getBoundingClientRect().bottom > (rc.top + rc.bottom) / 2) return true; /* 16.12.: über dem schwarzen Kasten immer weiß */ var L = lumRect(rc); return L != null && L < 0.179; } /* gleicher Kontrast zu Schwarz und Weiß bei L = 0,179 */
+  function wantWhite(rc) { var L = lumRect(rc); return L != null && L < 0.179; } /* gleicher Kontrast zu Schwarz und Weiß bei L = 0,179 */
   function hwMenu() {
     if (!document.documentElement.classList.contains('home')) return;
     var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), b = t && t.parentNode.querySelector('.top.blk'); if (!b) return;
@@ -1430,31 +1756,46 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
   document.addEventListener('focusin', function (e) { dimHover(e, true); });
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
-    var id = (location.hash || '').slice(1) || 'portfolio';
-    if ((location.hash === '#portfolio' || location.hash === '#contact') && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
+    var id = (location.hash || '').slice(1) || 'portfolio', wantAb = id === 'about', wantPdf = ''; if (id === 'about' || id === 'contact') id = 'portfolio'; if (id === 'press-release' || id === 'dab-blatt') { wantPdf = id; id = id === 'dab-blatt' ? 'bda-galerie-berlin' : 'cascading-water'; } /* Handy: Lebenslauf im Kasten, PDF im Projekt */
+    if (wantAb) setTimeout(function () { var b = document.getElementById('hb'); if (b && !document.querySelector('.akho')) hbOpen(b, 'ab'); }, 60); if (wantPdf) setTimeout(function () { var l = document.querySelector('.akho a[data-pdf="' + wantPdf + '"]'); if (l) l.click(); }, 60);
+    if (location.hash === '#portfolio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
     var idx = -1;
     P.forEach(function (p, i) { if (p.id === id) idx = i; });
-    var route = idx > -1 ? 'project' : ((id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
-    hbMode = id === 'about' ? 'ab' : ''; document.documentElement.classList.remove('hbix'); document.documentElement.classList.toggle('hbab', id === 'about'); /* 16.12.: #about = Startseite mit offenem Lebenslauf */
-    var wasProj = !!document.querySelector('.akm');
+    var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : id === 'contact' ? 'contact' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
     var active = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
     document.documentElement.lang = lang;
-    document.documentElement.classList.add('noanim'); document.documentElement.classList.toggle('home', route === 'portfolio'); setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
-    document.documentElement.classList.toggle('dk', route !== 'portfolio' && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
+    document.documentElement.classList.add('noanim'); var akh = route === 'project' && splitWide(); document.documentElement.classList.toggle('home', route === 'portfolio' || akh); /* 15.12. Test 3: Projekt liegt über der Startseite */ setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
+    document.documentElement.classList.toggle('dk', route !== 'portfolio' && !(route === 'project' && splitWide()) && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
+    if (splitWide()) { /* 15.12.: Startseite bleibt beim Öffnen/Schließen eines Projekts stehen (nicht neu aufbauen) – kein Aufploppen */
+      var ov0 = document.querySelector('.akho'), vg0 = document.querySelector('.wrap.hsp .vg');
+      if (akh && vg0 && !ov0) {
+        document.documentElement.classList.remove('splp'); document.documentElement.classList.add('akhp');
+        vg0.parentNode.insertAdjacentHTML('beforeend', homeSplit(idx));
+        document.title = P[idx].t + ' – ludwig arends'; akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
+      }
+      if (route === 'portfolio' && ov0 && vg0) {
+        ov0.classList.add('out'); setTimeout(function () { if (ov0.parentNode) ov0.parentNode.removeChild(ov0); }, 320);
+        document.documentElement.classList.remove('akhp'); document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; barY(); return;
+      }
+    }
     var oldTop = document.querySelector('.top:not(.dim):not(.blk)'), oldFs = oldTop ? getComputedStyle(oldTop).fontSize : null;
-    var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akmp', route === 'project' || route === 'press'); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
-    var main = route === 'project' ? splitPage(idx) /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'press' ? pressPage(id) : home();
-    app.innerHTML = '<div class="wrap' + (route === 'portfolio' ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(route) + main + (route === 'portfolio' || split ? '' : footer()) + '</div>' + (route === 'portfolio' ? '' : '<div class="hbd">' + ixList() + '</div>');
-    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); }
+    var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akhp', route === 'project' && splitWide()); /* 15.12. Test: Computer-Projektseite */ document.documentElement.classList.toggle('akmp', !splitWide() && (route === 'project' || route === 'about' || route === 'contact')); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
+    var main = route === 'project' ? (splitWide() ? home() + homeSplit(idx) : splitPage(idx, true)) /* 15.12. Test 2: am Computer Ansicht aus der Startseite heraus (homeSplit); splitPage(idx, true, true) bleibt im Code */ /* 15.12. Test: am Computer links Text rechtsbündig, rechts Bilder im Raster wie am Handy (project() bleibt im Code) */ /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
+    app.innerHTML = '<div class="wrap' + (route === 'portfolio' || akh ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(akh ? 'portfolio' : route) + main + (route === 'portfolio' || split || (route === 'project' && splitWide()) ? '' : footer()) + '</div>' + ixPanel();
+    setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); } setTimeout(menuGap, 0); setTimeout(menuGap, 300);
     document.title = route === 'project' ? P[idx].t + ' – ludwig arends' : route === 'press' ? 'press release – ludwig arends' : 'ludwig arends';
-    if (lastRoute !== null && lastRoute !== id) window.scrollTo(0, route === 'portfolio' && id !== 'about' && wasProj ? homeY : 0); /* 16.12.: „close“ führt an dieselbe Stelle der Startseite zurück, wie am Computer */
+    var fromHome = lastRoute === '' || lastRoute === 'portfolio' || (lastRoute !== null && !document.querySelector('.akho') && false);
+    if (lastRoute !== null && lastRoute !== id && !akh && !(route === 'portfolio' && wasAkh)) window.scrollTo(0, 0); /* 15.12.: zwischen Startseite und Projekt-Ebene bleibt die Startseite, wo sie war */
+    hbSize(); if (akh) akhPlace(); barY();
+    wasAkh = akh;
     lastRoute = id;
+    if (route !== 'contact') strokes = [];
     if (route !== 'portfolio') document.body.style.backgroundPosition = '';
-    setRc(); hsLayout(); ixPlace(); topDim();
+    setRc(); hsLayout(); ixPlace(); initBoard(); topDim();
     if (typeof atTop === 'function') { atTop(); setTimeout(atTop, 0); }
     /* 23.11.: new menu bar starts at the size of the old one and grows / shrinks to its own size (e.g. project page -> start page) */
     var tops = app.querySelectorAll('.top'), newFs = tops[0] ? getComputedStyle(tops[0]).fontSize : null;
-    if (oldFs && newFs && oldFs !== newFs && window.innerWidth > 700) {
+    if (oldFs && newFs && oldFs !== newFs && false) {
       [].forEach.call(tops, function (t) { t.style.transition = 'none'; t.style.fontSize = oldFs; });
       void app.offsetWidth;
       [].forEach.call(tops, function (t) { t.style.transition = ''; t.style.fontSize = ''; });
@@ -1684,7 +2025,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
       touch = false;
       var t = e.target, native = !!(t && t.closest && t.closest('canvas, input, textarea'));
       place(e.clientX, e.clientY);
-      if (native !== nat || !cur.classList.contains('on') && !native) { nat = native; cur.classList.toggle('on', !native); root.classList.toggle('curon', !native); }
+      if (native !== nat || !cur.classList.contains('on') && !native) { nat = native; cur.classList.toggle('on', !native); root.classList.toggle('curon', false); } /* 15.12. Test: normaler System-Mauszeiger statt eigenem Pfeil */
       label(t);
     }
     function relabel() { if (lx > -100) label(document.elementFromPoint(lx, ly)); }
@@ -1696,7 +2037,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     var touch = false;
     document.addEventListener('pointerdown', function (e) { touch = e.pointerType !== 'mouse'; if (touch) { cur.classList.remove('on'); root.classList.remove('curon'); } }, true);
     document.addEventListener('touchstart', function () { touch = true; cur.classList.remove('on'); root.classList.remove('curon'); }, { capture: true, passive: true });
-    document.addEventListener('mouseover', function (e) { if (!nat && !touch && lx > -100) { root.classList.add('curon'); cur.classList.add('on'); } }, true);
+    document.addEventListener('mouseover', function (e) { if (!nat && !touch && lx > -100) { cur.classList.add('on'); } }, true);
     root.addEventListener('mouseleave', function () { cur.classList.remove('on'); ht.classList.remove('on'); });
     window.addEventListener('blur', function () { cur.classList.remove('on'); ht.classList.remove('on'); });
     document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') ht.classList.remove('on'); }, true);
@@ -1737,7 +2078,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
      in einer freien, leicht überlappenden Anordnung. Lage, Breite und Abstände der Bilder folgen der Anordnung auf archundkrach.de
      (Projekt „repairing the forrest“): x, y und Breite in % der Bildspalte; der Abstand nach unten wird auf das Seitenverhältnis
      von Ludwigs Bildern umgerechnet, damit die Überlappungen gleich bleiben. Nichts wird abgeschnitten. */
-  function splitWide() { return false; } /* 16.12.: mobile.html ist immer die Handy-Fassung */
+  function splitWide() { return true; } /* 16.12.: Handy: immer der Aufbau der Computer-Fassung, nur untereinander (siehe HANDY-FASSUNG im Stil) */
   var AK = [[0.0,0.0,51.7,22,91.77],[63.4,28.95,39.9,23,43.52],[54.54,89.13,70.6,25,80.55],[21.74,139.85,51.6,24,52.0],[-4.46,196.77,55.6,27,74.06],[42.78,238.42,65.43,26,91.65],[0.0,328.09,100.0,1,89.65],[53.2,425.21,65.6,2,98.25],[9.85,453.4,36.8,32,53.74],[0.0,536.32,53.7,3,71.57],[36.57,578.83,75.4,4,109.73],[0.0,644.27,38.6,5,41.9],[0.0,705.72,71.7,6,107.36],[62.14,759.15,53.3,7,84.16],[-3.83,805.34,41.5,28,58.6],[42.99,816.07,32.5,29,43.27],[4.63,871.0,100.0,30,41.77],[44.36,917.93,39.8,31,52.99],[1.54,953.38,86.2,20,59.6],[62.1,974.01,41.9,21,62.72],[11.89,1040.72,100.0,8,59.73],[-8.78,1083.44,53.4,9,69.45],[2.84,1150.25,100.0,10,32.79],[24.16,1203.81,100.0,11,69.08],[-12.88,1228.64,47.6,12,57.61],[18.58,1310.5,59.9,13,85.54],[60.56,1414.56,35.0,15,46.63],[-13.09,1417.51,60.3,14,41.52],[23.74,1476.01,50.7,16,68.2],[71.82,1522.42,25.86,33,39.65],[0.0,1562.08,99.8,17,35.79],[-0.83,1626.37,63.6,18,95.26],[56.14,1633.74,39.0,19,58.98]]; /* [x %, y %, Breite %, Ebene, Höhe % im Vorbild] */
   function splitGallery(items) {
     var out = [], y = 0, prevH = 0, bottom = 0;
@@ -1761,7 +2102,7 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     'img/ph-01-existing.webp': 1, 'img/ph-11-drawing.webp': 1, 'img/ph-02-interior.webp': 1, 'img/ph-06-plants-v2.webp': 1, 'img/ph-16-axo-schnitt-v2.webp': 1 /* 15.12.: Ludwigs neue Zeichnung 3d_Schnitt_v2027 */, 'img/ph-07-plan-v2.webp': 1, 'img/ph-08-detail.webp': 1, 'img/ph-09-section-v2.webp': 1, 'img/ph-10-view.webp': 1, 'img/ph-cover.webp': 1 /* 15.12. phytocatalyst: alles ganz groß */,
     'img/ls-03-day-v2.webp': 1, 'img/ls-02-night-v2.webp': 1 /* 15.12.: wie das Cover beschnitten (Zeilen 230–1944) */ /* 15.12. light study: ganz groß */,
     'img/tf-01-plan.webp': 1, 'img/tf-03-demolition-1.webp': 1, 'img/tf-09-kitchen.webp': 1, 'img/tf-10-workspace.webp': 1 /* 15.12. take five studio */,
-    'img/sh-01-render.webp': 1, 'img/sh-02-axo-anim.webp': 1, 'img/sh-03-plan.webp': 1, 'img/sh-05-section.webp': 1, 'img/sh-06-axo-color.webp': 1 /* 15.12. student housing: alles groß */,
+    'img/sh-01-render.webp': 1, 'img/sh-02-axo-anim.webp': 1, 'img/sh-02-axo-anim-v2.webp': 1, 'img/sh-03-plan.webp': 1, 'img/sh-05-section.webp': 1, 'img/sh-06-axo-color.webp': 1 /* 15.12. student housing: alles groß */,
     'img/pb-04-section.webp': 1, 'img/pb-01-aerial.webp': 1, 'img/pb-07-detail.webp': 1, 'img/pb-08-structure-row.webp': 1 /* 15.12. pedestrian bridge: Schnitt groß (Luftbild: am Handy groß) */,
     'img/rt-01-axo.webp': 1, 'img/rt-01-axo-v2.webp': 1, 'img/rt-01-axo-v3.webp': 1, 'img/rt-04-model-long.webp': 1, 'img/rt-05-model-top.webp': 1 /* 15.12. renaissance theater: 4., 5., 8. Bild groß */,
     'img/mu-01-thesis.webp': 1, 'img/mu-02-exterior.webp': 1, 'img/mu-03-tension.webp': 1, 'img/mu-04-axo.webp': 1, 'img/mu-09-detail-stone.webp': 1, 'img/mu-10-detail-glass.webp': 1 /* 15.12. museum */,
@@ -1791,27 +2132,271 @@ html.akmp .mg .mr.mq { padding: 21px 7px; } html.akmp .mg .mq .aq { margin: 0; }
     if (pend) rows.push('<div class="mr">' + pend + '</div>');
     return '<div class="mg">' + rows.join('') + '</div>';
   }
+  /* 15.12. Test 2: Projekt am Computer aus der Startseite heraus – das angeklickte Startbild bleibt an seinem Platz,
+     auf der anderen Hälfte schiebt sich eine schwarze Fläche mit dem Text darüber; beim Scrollen wandert das Startbild nach oben
+     und darunter folgen die Bilder im Raster (kleinere Abstände). Hintergrund schwarz. */
+  var lastTile = null, wasAkh = false;
+  document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
+    var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
+    e.preventDefault(); e.stopPropagation();
+    var y = window.scrollY + a.getBoundingClientRect().top, h = a.getAttribute('href'), done = false;
+    var kr = a.getBoundingClientRect(), hs = document.documentElement.style; hs.setProperty('--kx', ((e.clientX - kr.left) / kr.width * 100).toFixed(2) + '%'); hs.setProperty('--ky', ((e.clientY - kr.top) / kr.height * 100).toFixed(2) + '%'); /* Klickpunkt für den Rahmen */
+    function go() { if (done) return; done = true; window.scrollTo(0, y); location.hash = h; }
+    if (Math.abs(window.scrollY - y) < 2) { go(); return; }
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (x) { window.scrollTo(0, y); }
+    var t0 = Date.now(); (function wait() { if (Math.abs(window.scrollY - y) < 2 || Date.now() - t0 > 900) go(); else requestAnimationFrame(wait); })();
+  }, true);
+  /* 15.12. Test: schwarzer Kasten oben auf der Startseite (halbe Bildschirmhöhe): links unter „ludwig arends“ der Hi-Text,
+     rechts unter index/about/contact: Index beim Hover, Lebenslauf bei about (Kasten wird bildschirmhoch), E-Mail groß bei contact */
+  var hbMode = '';
+  function hbox() {
+    var list = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.y - a.p.y) || (a.i - b.i); });
+    var ix = '<ol class="hbx hb-ix">' + list.map(function (o) { return '<li><a href="#' + o.p.id + '" data-hbix><span class="iy">' + o.p.y + '</span><span class="it">' + words(o.p.t) + '</span></a></li>'; }).join('') + '</ol>';
+    var cv = '<div class="hbx hb-ab">' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)).replace(/isbn [\d-]+/, '<span class="nb">$&</span>') + '</div>';
+    var ct = '<div class="hbx hb-ct"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></div>';
+    var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*/, ''); ip[0] = ip[0].replace(/\)\. I'm currently based in/, '), currently based in'); var intro = [ip[1], ip[0]].join('</p><p class="hbi">'); /* 15.12.: Absätze getauscht, ohne „Hi,“ */ /* 15.12.: ohne den letzten Satz „This site is meant as …“ */
+    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
+  }
+  function hbSet(m) {
+    hbMode = m; var b = document.getElementById('hb'); if (!b) return;
+    b.classList.remove('m-ab', 'm-ct'); if (m) b.classList.add('m-' + m);
+    document.documentElement.classList.toggle('hbab', m === 'ab');
+  }
+  document.addEventListener('click', function (e) {
+    if (!splitWide() || !document.documentElement.classList.contains('home')) return;
+    var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a[href="#about"], .hsp .top:not(.dim):not(.blk) a[href="#contact"]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    var m = a.getAttribute('href') === '#about' ? 'ab' : 'ct';
+    if (m === 'ab') return; /* 15.12.: about klappt jetzt beim Hovern auf wie index */
+    if (document.querySelector('.akho')) location.hash = '#portfolio';
+    if (m === 'ab' || hbMode === 'ab') window.scrollTo({ top: 0, behavior: 'smooth' });
+    hbSet(hbMode === m ? '' : m);
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbMode) hbSet(''); });
+  /* 15.12.: index und about klappen beide beim Hovern auf (Klasse hix bzw. hab), Strecke zwischen Menüwort und Liste hält offen */
+  function hbMenu(k) { return document.querySelector('.hsp .top:not(.dim):not(.blk) ' + (k === 'ix' ? '[data-index]' : 'a[href="#about"]')); }
+  function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab')) return 'ab'; return ''; }
+  function hbCur(b) { return b.classList.contains('hix') ? 'ix' : b.classList.contains('hab') ? 'ab' : ''; }
+  function hbZone(b, x, y, k) { if (k === 'ab') { var m = hbMenu('ab'), ix = hbMenu('ix'); return !!m && x >= Math.min(ix ? ix.getBoundingClientRect().left : 1e9, b.querySelector('.hb-ab').getBoundingClientRect().left) - 10 && y >= 0 && y <= b.getBoundingClientRect().bottom; } /* about offen: ganze rechte Hälfte bis zum close-Knopf hält offen */ var l = b.querySelector(k === 'ix' ? '.hb-ix' : '.hb-ab'), i = hbMenu(k); if (!l || !i) return false; var r = l.getBoundingClientRect(), q = i.getBoundingClientRect(); return x >= Math.min(r.left, q.left) - 10 && y <= r.bottom + 10 && y >= 0; }
+  function hbFit(b) { /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
+    var l = b.querySelector('.hb-ab'), r = document.documentElement.style; if (!b.classList.contains('hab') || !l) { b.style.height = ''; r.removeProperty('--hbh'); return; }
+    var h = Math.ceil(Math.max(window.innerHeight, barH() + l.offsetHeight + b.querySelector('.hbclose').offsetHeight + 28)); b.style.height = h + 'px'; r.setProperty('--hbh', h + 'px');
+  }
+  function hbOpen(b, k) { clearTimeout(b._t); if (hbCur(b) === k) return; b.classList.remove('hix', 'hab'); if (k) { hbAlign(); b.classList.add('h' + k); } hbFit(b); }
+  function hbLater(b) { clearTimeout(b._t); b._t = setTimeout(function () { hbOpen(b, ''); }, 150); }
+  function hbCheck(e) {
+    var b = document.getElementById('hb'); if (!b || !splitWide()) return;
+    var k = hbKind(e.target), c = hbCur(b);
+    if (e.target.closest && e.target.closest('#hb .hbclose')) k = c ? 'ab' : '';
+    if (b._lock && k === 'ab' && !(e.target.closest && e.target.closest('.hsp .top a[href="#about"]'))) k = ''; if (b._lock && !k) b._lock = 0;
+    if (c === 'ab' && k !== 'ix') return clearTimeout(b._t); /* 15.12.: about bleibt offen (auch über dem Text links und beim Scrollen) – zu nur über close oder index */
+    if (k) return hbOpen(b, k);
+    if (c && !(e.target.closest && e.target.closest('.hsp .top a, .hsp .top button')) && hbZone(b, e.clientX, e.clientY, c)) return clearTimeout(b._t);
+    if (c) hbLater(b);
+  }
+  document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('#hb .hbclose'); if (!c) return; e.preventDefault(); var b = document.getElementById('hb'); b._lock = 1; hbOpen(b, ''); });
+  /* Handy: Tippen statt Hover, siehe unten */
+  
+  function hbSize() { /* Kasten 515 px hoch; auf schmalen Handys so viel höher, dass Menü, Index und Text untereinander Platz haben */
+    var b = document.getElementById('hb'), t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), x = b && b.querySelector('.hb-ix'), m = b && b.querySelector('.hbi'), e = b && b.querySelector('.hbm'); if (!t || !x || !m || !e) return;
+    var ixt = Math.round(t.offsetHeight + 22), th = e.getBoundingClientRect().bottom - m.getBoundingClientRect().top, r = document.documentElement.style, h = Math.ceil(Math.max(515, ixt + x.offsetHeight + 20 + th + 14));
+    r.setProperty('--ixt', ixt + 'px'); if (r.getPropertyValue('--hbm') !== h + 'px') { r.setProperty('--hbm', h + 'px'); barH.v = 0; } hbFit(b);
+  }
+  window.addEventListener('resize', hbSize); window.addEventListener('load', hbSize); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbSize);
+  function hbTap(k) { var b = document.getElementById('hb'); if (!b) return; hbOpen(b, hbCur(b) === k ? '' : k); }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t.closest) return;
+    if (t.closest('.top [data-index]')) { e.preventDefault(); e.stopPropagation(); hbTap('ix'); return; }
+    if (t.closest('.top a[href="#about"]')) { e.preventDefault(); e.stopPropagation(); hbTap('ab'); return; }
+    if (t.closest('.top a[data-fk="brand"]')) { e.preventDefault(); e.stopPropagation(); hbOpen(document.getElementById('hb'), ''); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  }, true);
+  /* Finger auf der Index-Liste: wie beim Hovern am Computer erscheint das Bild rechts daneben; loslassen auf demselben Projekt öffnet es */
+  ['touchstart', 'touchmove'].forEach(function (n) { document.addEventListener(n, function (e) {
+    if (!(e.target.closest && e.target.closest('#hb .hb-ix'))) return; var p = e.touches[0], el = document.elementFromPoint(p.clientX, p.clientY), a = el && el.closest && el.closest('#hb a[data-hbix]');
+    if (a) a.dispatchEvent(new MouseEvent('mouseover', { bubbles: true, clientX: p.clientX, clientY: p.clientY }));
+  }, { passive: true }); });
+  /* 15.12. 23:14: Links zeigen ihre Adresse mit https:// (Name der Seite statt Bezeichnung); seiteninterne PDFs mit der Adresse auf ludwigarends.de */
   function urlText(u) { u = String(u || ''); return /^https?:\/\//.test(u) ? u : 'https://ludwigarends.de/' + u.replace(/^\/+/, ''); } /* 15.12. 23:16: vollständige, echte Adresse */
+  /* 15.12. 23:50: PDFs heißen, was sie sind, und öffnen sich am Computer auf der Bildseite des Projekts (statt auf einer eigenen Seite) */
   var PDFN = { '#press-release': 'press-release.pdf', '#dab-blatt': 'deutsches-architektinnenblatt.pdf' };
-  function akAx() { /* 07.12.: Bilder beginnen genau dort, wo „ludwig arends“ in der Menüleiste beginnt; links davon stehen die Infos */
+  function pdfPages(id) {
+    if (id === 'dab-blatt') return '<img src="pdf/dab-01.webp" width="1654" height="2205" alt="deutsches architekt:innenblatt 10-2024">';
+    var h = ''; for (var n = 1; n <= 17; n++) h += '<img src="pdf/pr-' + (n < 10 ? '0' : '') + n + '.webp" width="1241" height="1755" alt="press release, page ' + n + '"' + (n > 2 ? ' loading="lazy"' : '') + '>'; return h;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.akho a[data-pdf]'); if (!a || !splitWide()) return;
+    e.preventDefault(); e.stopPropagation();
+    var o = a.closest('.akho'), g = o && o.querySelector('.akhg'); if (!g) return;
+    var cur = g.getAttribute('data-pdf'), id = a.getAttribute('data-pdf');
+    var v = g.querySelector('.akpdf'); if (!v) { v = document.createElement('div'); v.className = 'akpdf'; g.appendChild(v); }
+    if (cur === id) { g.removeAttribute('data-pdf'); v.innerHTML = ''; o.classList.remove('pdfon'); } /* nochmal klicken: zurück zu den Bildern */
+    else { o._y = o.scrollTop; v.innerHTML = pdfPages(id); g.setAttribute('data-pdf', id); o.classList.add('pdfon'); o.scrollTop = Math.max(0, v.offsetTop); return; }
+    o.scrollTop = o._y || 0;
+  }, true);
+  document.addEventListener('click', function (e) { /* 15.12. 23:53: „close pdf“ über „close“ – nur sichtbar, solange ein PDF offen ist; schließt nur das PDF */
+    var a = e.target.closest && e.target.closest('.akho .akcp'); if (!a) return; e.preventDefault(); e.stopPropagation();
+    var o = a.closest('.akho'), g = o.querySelector('.akhg'), v = g && g.querySelector('.akpdf'); if (g) g.removeAttribute('data-pdf'); if (v) v.innerHTML = ''; o.classList.remove('pdfon'); o.scrollTop = o._y || 0;
+  }, true);
+  function homeSplit(i) {
+    var p = P[i], HO = homeOrder(), side = HO.indexOf(p) % 2 === 0 ? 'l' : 'r';
+    var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote && (g.src !== p.cover || g.keep); }), quotes = all.filter(function (g) { return g.quote; });
+    var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who.replace(/<br\s*\/?>/g, ' ') : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
+    var body = p.text ? p.text[lang].map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+      (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(urlText(p.link.u)) + '</a></p>' : '') +
+      (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '" data-pdf="' + p.pdf.u.slice(1) + '">' + words(PDFN[p.pdf.u] || urlText(p.pdf.u)) + '</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
+    var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + gb + '</a>' : gb) + '</cite></figure>'; }).join('');
+    var vcl = 'vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : ''));
+    var back = '<p><a class="akbk" href="#portfolio">' + words('close') + '</a></p>'; /* 15.12.: ohne Pfeil und Unterstreichung, mit Wackel-Hover */
+    return '<div class="akho akh-' + side + '" data-id="' + p.id + '"><div class="akhc"><div class="akhs"></div><div class="akhg"><div class="akhcv"><div class="' + vcl + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t).replace('loading="lazy"', 'decoding="sync"') : '') + '</div><i class="fb t"></i><i class="fb r"></i><i class="fb b"></i><i class="fb l"></i></div>' + (p.qgal && qs ? withEnd3(mobGrid(pics), p).replace('<div class="mg">', '<div class="mg"><div class="mr full mq">' + qs + '</div>') : withEnd3(mobGrid(pics), p)) + '</div></div>' + /* 15.12.: bei qgal steht das Zitat in der Galerie unter dem Foto */
+      '<aside class="akhp"><div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
+      '</div><div class="akbz" aria-label="close" role="link"></div><div class="akt akt2"><div class="akb">' + body + '</div>' + (p.qgal ? '' : qs) + '</div>' + (p.pdf ? '<p class="akbp akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back.replace('<p>', '<p class="akbp">') + '</aside><div class="akend">' + (p.pdf ? '<p class="akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back + '</div></div>'; /* 15.12. 22:40: close steht immer ganz unten im Textfeld */ /* 16.12. 12:29: Titel bis Ort bleiben oben, Text mit Links rutscht nach unten direkt über close */ /* 15.12.: freie Fläche unter dem Text = „back“, der Mauszeiger wird dort zum Wort back */
+  }
+  function rtZoom() { /* 15.12.: renaissance theater (vz) und pedestrian bridge (vl): das Cover beginnt genau wie die Kachel und geht weich in das ganze Bild über,
+       mit den normalen schwarzen Rändern (--gg) drumherum; der Cover-Block wird dabei so hoch wie das Bild, die Galerie rückt nach */
+    var vc = document.querySelector('.akho .vc.vz, .akho .vc.vl'); if (!vc || !vc.animate) return;
+    var im = vc.querySelector('.im'), box = vc.closest('.akhcv'); if (!im || !box) return;
+    var vz = vc.classList.contains('vz'), W = box.clientWidth, H0 = box.clientHeight;
+    var r = (+im.getAttribute('width')) / (+im.getAttribute('height')); if (!W || !H0 || !r) return;
+    var gg = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gg')) || 0;
+    var H1 = Math.round((W - 2 * gg) / r + 2 * gg);
+    box.classList.add('zf'); box.style.height = H1 + 'px';
+    /* 15.12. 23:50: neu gebaut, damit es flüssig läuft – nur noch Verschiebungen/Skalierungen (laufen auf der Grafikkarte):
+       der Block hat sofort seine Endhöhe; das Bild startet so vergrößert/verschoben, dass es exakt wie die Kachel aussieht, und schrumpft auf das ganze Bild;
+       die Galerie darunter startet weiter unten und rückt im selben Takt nach. Der weiße Rand (--gg) steht die ganze Zeit fest. */
+    var iw = +im.getAttribute('width'), ih = +im.getAttribute('height');
+    var c = Math.max(W / iw, H0 / ih), tw = iw * c, th = ih * c, tx = (W - tw) * (vz ? 0.5 : 0), ty = (H0 - th) * 0.5;
+    if (vz) { var ox = W * 0.421, oy = H0 * 0.52; tx = ox + (tx - ox) * 1.84; ty = oy + (ty - oy) * 1.84; tw *= 1.84; th *= 1.84; }
+    var fw = W - 2 * gg, fh = H1 - 2 * gg, k = tw / fw;
+    var mg = box.parentNode.querySelector('.mg'), asd = document.querySelector('.akho .akhp');
+    vc.style.overflow = 'visible'; box.style.clipPath = 'inset(' + gg + 'px ' + gg + 'px -300vh ' + gg + 'px)'; box.style.position = 'relative'; box.style.zIndex = '1'; box.style.setProperty('overflow', 'visible', 'important');
+    if (mg) { mg.style.position = 'relative'; mg.style.zIndex = '2'; mg.style.willChange = 'transform'; } im.style.willChange = 'transform';
+    var o = { duration: 900, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' };
+    var a2 = im.animate([{ transformOrigin: '0 0', transform: 'translate(' + (tx - gg).toFixed(2) + 'px,' + (ty - gg).toFixed(2) + 'px) scale(' + k.toFixed(5) + ')' }, { transformOrigin: '0 0', transform: 'none' }], o);
+    var a1 = mg ? mg.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o) : null, a3 = asd.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o);
+    a2.pause(); a3.pause(); if (a1) a1.pause();
+    var done = function () { a3.cancel(); if (a1) a1.cancel(); a2.cancel(); vc.style.overflow = ''; box.style.clipPath = ''; box.style.zIndex = ''; box.style.removeProperty('overflow'); im.style.willChange = ''; if (mg) { mg.style.zIndex = ''; mg.style.willChange = ''; } };
+    var go = function () { if (go.d) return; go.d = 1; var t0 = performance.now(), last = t0, calm = 0; /* erst starten, wenn der Browser nach dem Öffnen wieder ruhig läuft (zwei flüssige Bilder hintereinander), höchstens 0,7 s warten */
+      (function tick(t) { calm = (t - last < 30) ? calm + 1 : 0; last = t; if (calm >= 2 || t - t0 > 450) { a2.play(); a3.play(); if (a1) a1.play(); a2.finished.then(done).catch(function () {}); } else requestAnimationFrame(tick); })(t0); };
+    var pics = [].slice.call(document.querySelectorAll('.akho img')).filter(function (x) { var r = x.getBoundingClientRect(); return r.top < window.innerHeight * 1.05; });
+    pics.forEach(function (x) { x.loading = 'eager'; });
+    Promise.all(pics.map(function (x) { return x.decode ? x.decode().catch(function () {}) : 0; })).then(go); setTimeout(go, 120);
+  }
+  function akhPlace() { /* Startbild genau über seiner Kachel auf der Startseite (die darunter liegen bleibt) */
+    var o = document.querySelector('.akho'); if (!o) return;
+    var tile = document.querySelector('.vg .vc[href="#' + o.getAttribute('data-id') + '"]'), sp = o.querySelector('.akhs');
+    var hb = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 0)); if (!tile) return;
+    hb = document.querySelector('.vg').getBoundingClientRect().top > 0 ? 0 : 0; /* Ebene beginnt ganz oben */
+    var t = tile.getBoundingClientRect().top;
+    if (t > window.innerHeight - 40 || t + tile.offsetHeight < hb + 40) { window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
+    var d = t - hb;
+    if (d >= 0) { sp.style.height = d + 'px'; o.scrollTop = 0; } else { sp.style.height = '0px'; o.scrollTop = -d; }
+    o.addEventListener('scroll', barY, { passive: true }); barY(); rtZoom();
+  }
+  function barY() { /* schwarze Menüzeile wandert beim Scrollen mit nach oben weg */
+    var o = document.querySelector('.akho'), hb = document.documentElement; var h = parseFloat(getComputedStyle(hb).getPropertyValue('--hbpx')) || 0;
+    var y = window.scrollY + (o ? o.scrollTop - (parseFloat(o.querySelector('.akhs').style.height) || 0) * 0 : 0);
+    var bx = document.getElementById('hb'), lim = bx && bx.classList.contains('hab') ? bx.offsetHeight : barH(); /* 15.12.: about bildschirmhoch: Kasten scrollt ganz normal mit weg */
+    hb.style.setProperty('--by', Math.max(0, Math.min(lim, y)) + 'px');
+  }
+  window.addEventListener('resize', function () { barH.v = 0; barY(); });
+  function barH() { if (barH.v) return barH.v; var t = document.createElement('div'); t.style.cssText = 'position:absolute;visibility:hidden;height:var(--hb)'; document.body.appendChild(t); var h = t.offsetHeight; t.remove(); barH.v = h; return h; }
+  window.addEventListener('scroll', barY, { passive: true });
+  (function () { /* 15.12.: Index-Vorschau: Bilder liegen mittig im freien Feld rechts neben der Liste und stapeln sich – das zuletzt gehoverte Projekt liegt oben */
+    var q = document.createElement('div'); q.id = 'ixq'; q.setAttribute('aria-hidden', 'true'); document.body.appendChild(q);
+    var last = '', z = 0;
+    function clear() { q.classList.remove('on'); q.innerHTML = ''; last = ''; z = 0; }
+    function field() {
+      var b = document.getElementById('hb'), l = b && b.querySelector('.hb-ix'); if (!l) return null;
+      var mg = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg')) || 28, gut = parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingRight) || mg;
+      var mx = 0; [].forEach.call(l.querySelectorAll('.it'), function (x) { mx = Math.max(mx, x.getBoundingClientRect().right); });
+      var br = b.getBoundingClientRect(), ia = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]'), ab = document.querySelector('.hsp .top:not(.dim):not(.blk) a[href="#about"]');
+      var ar = ab ? ab.getBoundingClientRect() : null, gap = (ar && ia) ? ar.left - ia.getBoundingClientRect().right : mg;
+      /* 15.12.: freies Rechteck rechts: ab „about“ + Menüabstand (mindestens rechts der Liste) bis zum Rand, von der Menüzeile bis unten im Kasten */
+      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = br.bottom - mg;
+      var lr = l.getBoundingClientRect(); left = mx + 14; return { left: left, top: lr.top, w: Math.max(40, right - left), h: Math.max(40, lr.height) };
+    }
+    document.addEventListener('mouseover', function (e) {
+      var b = document.getElementById('hb');
+      if (!splitWide() || !document.documentElement.classList.contains('home') || !b || !b.classList.contains('hix')) { if (!(e.target.closest && e.target.closest('.hsp .top [data-index], #hb'))) clear(); return; }
+      var a = e.target.closest && e.target.closest('#hb a[data-hbix]'); if (!a) return;
+      var p = null; P.forEach(function (x) { if ('#' + x.id === a.getAttribute('href')) p = x; }); if (!p || !p.cover || last === p.id) return;
+      var f = field(); if (!f) return; last = p.id;
+      var hbr = b.getBoundingClientRect(); if (q.parentNode !== b) b.appendChild(q); /* 16.12. 12:57: Bilder sitzen im Kasten und scrollen mit ihm, statt am Bildschirm stehen zu bleiben */
+      q.style.cssText = 'left:' + (f.left - hbr.left) + 'px;top:' + (f.top - hbr.top) + 'px;width:' + f.w + 'px;height:' + f.h + 'px';
+      var h = f.h * 0.86, w = h * p.cw / p.ch; if (w > f.w * 0.86) { w = f.w * 0.86; h = w * p.ch / p.cw; }
+      var dx = (Math.random() - 0.5) * (f.w - w) * 0.5, dy = (Math.random() - 0.5) * (f.h - h) * 0.5; /* 15.12.: etwas größer, nur das aktuelle Bild, springt jedes Mal ein wenig um die Mitte */ /* ungefähr mittig, leicht versetzt */
+      var im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.src = p.cover;
+      im.style.cssText = 'position:absolute;left:' + ((f.w - w) / 2 + dx) + 'px;top:' + ((f.h - h) / 2 + dy) + 'px;width:' + w + 'px;height:' + h + 'px;z-index:' + (++z) + ';max-width:none;object-fit:contain';
+      /* q.innerHTML = ''; – 15.12. 23:41: Bilder überlagern sich wieder, das zuletzt gehoverte liegt oben */ q.appendChild(im); while (q.children.length > 12) q.removeChild(q.firstChild);
+      q.classList.add('on');
+    });
+    setInterval(function () { var b = document.getElementById('hb'); if (q.classList.contains('on') && !(b && b.classList.contains('hix'))) clear(); }, 120);
+    window.addEventListener('hashchange', clear);
+  })();
+  (function () { /* 15.12.: unten auf einer Projektseite angekommen → Ton des sichtbaren Videos an; wieder hochscrollen → stumm */
+    function vids() { var o = document.querySelector('.akho'); return [].slice.call((o || document).querySelectorAll(o ? '.akho video' : '.mg video')); }
+    function check() {
+      var o = document.querySelector('.akho'), atEnd;
+      if (o) atEnd = o.scrollTop + o.clientHeight >= o.scrollHeight - 40;
+      else if (document.querySelector('.mg video')) atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+      else return;
+      vids().forEach(function (v) {
+        var r = v.getBoundingClientRect(), vis = r.bottom > 0 && r.top < window.innerHeight;
+        if (atEnd && vis) { if (v.muted) { v.muted = false; var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.muted = true; v.play().catch(function () {}); }); } }
+        else if (!v.muted) v.muted = true;
+      });
+    }
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+    window.addEventListener('hashchange', function () { setTimeout(check, 50); });
+  })();
+  (function () { /* 15.12.: Mauszeiger wird unter dem Text zum Wort „back“ */
+    var c = null;
+    document.addEventListener('mousemove', function (e) {
+      var z = e.target.closest && e.target.closest('.akho .akbz');
+      if (!c) { c = document.createElement('div'); c.id = 'bkc'; document.body.appendChild(c); }
+      if (z) { var t = 'close'; /* 15.12.: close statt back */ if (c.getAttribute('data-t') !== t) { c.innerHTML = words(t); c.setAttribute('data-t', t); } c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; c.classList.add('on'); }
+      else c.classList.remove('on');
+    }, { passive: true });
+    window.addEventListener('hashchange', function () { if (c) c.classList.remove('on'); });
+  })();
+  document.addEventListener('click', function (e) { /* 15.12.: Klick irgendwo auf die Textseite schließt das Projekt (Links im Text funktionieren weiter) */
+    var pnl = e.target.closest && e.target.closest('.akho .akbz'); if (!pnl) return; /* 15.12.: nur die freie Fläche unter dem Text führt zurück, Klick auf den Text tut nichts */
+    if (window.getSelection && String(window.getSelection()).length) return;
+    e.preventDefault(); location.hash = '#portfolio';
+  });
+  function menuGap() { /* 15.12.: Abstand zwischen dem Ende von „arends“ und dem Anfang von „index“ messen (am Computer) */
+    return; /* 15.12.: jetzt fest in CSS: --mg = 2 × --d − 3,8 px (gleich dem gemessenen Wert) */
+    try {
+      var t = document.querySelector('.wrap > .top'); if (!t || !splitWide()) return;
+      var a = t.querySelector('span:first-child a'), ix = t.querySelector('[data-index]'); if (!a || !ix) return;
+      var ab = t.querySelector('.nav a'), last = ix.querySelector('.w') || ix, first = ab ? (ab.querySelector('.w') || ab) : null; if (!first) return; /* 15.12.: gemessen zwischen „index“ und „about“ (gleich groß wie früher „arends“–„index“), weil „index“ auf der Startseite jetzt in der Mitte steht */
+      var g = first.getBoundingClientRect().left - last.getBoundingClientRect().right;
+      if (g > 4 && g < 200) { var old = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mg')) || 0; if (Math.abs(old - g) > 0.3) { document.documentElement.style.setProperty('--mg', g.toFixed(2) + 'px'); requestAnimationFrame(menuGap); } }
+    } catch (e) {}
+  }
+  window.addEventListener('resize', menuGap); if (document.fonts && document.fonts.ready) document.fonts.ready.then(menuGap);
+  function akAx() {
+    menuGap(); /* 07.12.: Bilder beginnen genau dort, wo „ludwig arends“ in der Menüleiste beginnt; links davon stehen die Infos */
+    var dk2 = document.querySelector('.ak.akd'), tb = document.querySelector('.wrap > .top'); if (dk2 && tb) dk2.style.setProperty('--tb', tb.offsetHeight + 'px'); /* 15.12.: Höhe der festen Menüleiste */
     var m = document.querySelector('.akm .akr'); if (m) { document.querySelector('.akm').style.setProperty('--gw', m.clientWidth + 'px'); return; } /* 13.12.: am Handy volle Breite */
     var a = document.querySelector('.top:not(.dim):not(.blk) > span:first-child a'), ak = document.querySelector('.ak');
     if (a && ak) ak.style.setProperty('--ax', Math.round(a.getBoundingClientRect().left) + 'px');
   }
   window.addEventListener('resize', function () { if (document.querySelector('.ak')) akAx(); });
-  /* 16.12.: Projektseite am Handy im Stil der Computer-Fassung: erst der Text, darunter Titelbild und Galerie (Reihenfolge, Größen, Links wie dort), ganz unten „close“ */
-  function splitPage(i) {
-    var p = P[i];
-    var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote && (g.src !== p.cover || g.keep); }), quotes = all.filter(function (g) { return g.quote; });
-    var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who.replace(/<br\s*\/?>/g, ' ') : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
+  function splitPage(i, mob, desk) {
+    var p = P[i], HN = homeOrder(), next = HN[(HN.indexOf(p) + 1) % HN.length];
+    var all = (p.gal || []).concat(p.gal2 || []), pics = all.filter(function (g) { return !g.quote; }), quotes = all.filter(function (g) { return g.quote; });
+    var lines = [p.note ? tr(p.note) : '', p.who ? ui('collab') + ' ' + p.who : '', p.place || ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
     var body = p.text ? p.text[lang].map(function (t) { return '<p>' + t + '</p>'; }).join('') +
       (p.link ? '<p><a class="ext" href="' + p.link.u + '" target="_blank" rel="noopener">' + words(urlText(p.link.u)) + '</a></p>' : '') +
-      (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '">' + words(PDFN[p.pdf.u] || urlText(p.pdf.u)) + '</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
-    var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + gb + '</a>' : gb) + '</cite></figure>'; }).join('');
-    var cover = p.cover ? '<div class="mr full"><button class="fi zoom" type="button" data-zoom="' + p.cover + '" data-cap="" aria-label="enlarge image">' + img(p.cover, p.cw, p.ch, p.t) + '</button></div>' : '';
-    var gal = withEnd3(mobGrid(pics), p).replace('<div class="mg">', '<div class="mg">' + cover + (p.qgal && qs ? '<div class="mr full mq">' + qs + '</div>' : ''));
-    return '<main class="ak akm"><aside class="akl"><div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
-      '<div class="akb">' + body + '</div>' + (p.qgal ? '' : qs) + '</div></aside><div class="akr">' + gal + '</div><p class="akcl"><a href="#portfolio">' + words('close') + '</a></p></main>';
+      (p.pdf ? '<p><a class="ext" href="' + p.pdf.u + '" data-pdf="' + p.pdf.u.slice(1) + '">' + words(PDFN[p.pdf.u] || urlText(p.pdf.u)) + '</a></p>' : '') : (p.notext ? '' : '<p>' + ui('tbd') + '</p>');
+    var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + words(gb) + '</a>' : gb) + '</cite></figure>'; }).join('');
+    return '<main class="ak' + (mob ? ' akm' : '') + (desk ? ' akd' : '') + '"><aside class="akl">' +
+      '<div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
+      '<div class="akb">' + body + '</div>' + qs +
+      /* 07.12.: nur ein kleiner Pfeil zum nächsten Projekt: gerader Schaft, Spitze wie die Pfeile der Seite (beide Seiten gleich, eckig) */
+      '<a class="akp" href="#' + next.id + '" aria-label="' + ui('nextp') + '"><svg viewBox="0 0 44 15.56" aria-hidden="true"><polygon points="44,7.78 36.22,0 34.67,1.56 39.79,6.68 0,6.68 0,8.88 39.79,8.88 34.67,14 36.22,15.56" fill="currentColor"/></svg></a></div>' +
+      '</aside><div class="akr">' + (mob ? withEnd3(mobGrid(pics), p) : splitGallery(pics)) + '</div></main>';
   }
   (function () {
     var was = splitWide();
