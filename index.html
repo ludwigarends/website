@@ -1001,6 +1001,7 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 @font-face { font-family: 'HV2'; src: url('fonts/hv-dm-serif-display.woff2') format('woff2'); font-display: block; }
 @font-face { font-family: 'HV3'; src: url('fonts/hv-libre-caslon-text.woff2') format('woff2'); font-display: block; }
 @font-face { font-family: 'HV4'; src: url('fonts/hv-cormorant-garamond.woff2') format('woff2'); font-display: block; }
+#bkc .w, #ht .w { transform: none !important; } /* Projekttitel und close am Mauszeiger: normale Inter, kein Effekt (Ludwig, 16.12. 23:14) */
 @keyframes lrot { from { transform: none; } to { transform: none; } }
 .w.sf { transform: none !important; white-space: nowrap; }
 .w.sf .l { opacity: 0 !important; }
@@ -2407,7 +2408,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function off(w) { w.classList.remove('sf'); }
   function tick() {
     n++;
-    var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, #bkc.on .w, #ht.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && (w.closest('#ht') || getComputedStyle(l).animationName === 'lrot'); });
+    var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && !w.closest('#ht, #bkc') && getComputedStyle(l).animationName === 'lrot'; });
     act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches && n % 1e9 > 1) n = 1;
     c.forEach(function (w, k) {
