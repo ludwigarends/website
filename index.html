@@ -914,6 +914,7 @@ html body, html body * { font-family: var(--sans) !important; }
   html.home .akho .akhcv .vc, .akho .akhcv .vc img { background: #000 !important; }
   @media (prefers-reduced-motion: reduce) { .akho .akhcv .vc { animation: none; clip-path: inset(var(--gg)); } }
   .vcopy span:last-child, footer.g2 span:last-child { display: none !important; } /* 15.12.: „all rights reserved“ ausgeblendet (Code bleibt), „©2026 ludwig arends“ bleibt */
+  .vcopy { display: none !important; } footer.g2 { visibility: hidden !important; } /* 16.12. 22:01: auch „©2026 ludwig arends“ am Computer ausgeblendet (Code und Abstand unten bleiben) */
   html.home #hb .hbr { grid-column: 2; }
   html.home .vg .vc, html.home .vg .vc img, html.home .vg .vc video, .akho .mg figure, .akho .mg .mi, .akho .mg img, .akho .mg video { background-color: #000 !important; } /* 15.12.: keine weißen Haarlinien an Bildkanten (Rundung bei halben Pixeln) */
 }
@@ -994,6 +995,9 @@ html.home.hbfix .hsp .top:not(.dim) { mix-blend-mode: normal !important; }
 html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbout) #ht { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html.home.hbfix #hb { animation-duration: 0.01s !important; } }
 #hb .nb { white-space: nowrap; }
+/* 16.12. 22:05: schwarzer Kasten läuft unten mit einem weichen Verlauf in die Bilder aus, ohne Unschärfe (Ludwig) – Höhe über --fade; liegt nur über den Bildern, fängt keine Klicks ab */
+:root { --fade: 20vh; }
+html.home .vg::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: var(--fade); pointer-events: none; z-index: 2; background: linear-gradient(#000, rgba(0,0,0,.94) 12%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.58) 45%, rgba(0,0,0,.34) 63%, rgba(0,0,0,.14) 81%, transparent); }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
