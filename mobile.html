@@ -1057,10 +1057,16 @@ html body .akho .akhp { padding-bottom: 0 !important; padding-top: 33px !importa
 html.home.hbfix #hb .hbclose { top: var(--hct, 515px) !important; bottom: auto !important; padding-bottom: 28px !important; } /* Ebene mit Index/Lebenslauf: close unter dem Inhalt */
 html.home #hb .hbr .hbx.hb-ix { left: 0 !important; } html.home #hb .hbr .hbx.hb-ab { left: var(--gut) !important; }
 html body .akho .akhp { padding-top: 33px !important; } /* 16.12. 14:09: mehr Weißraum zwischen letztem Bild und Projekttitel: 40 px (vorher 16) */
-/* 16.12. 23:00: überall Heros LA Medium (Ludwig, „Mittel“): TeX Gyre Heros Regular, von Claude um 18/1000 em kräftiger gemacht (Zwischenstärke gibt es sonst nicht), GUST-Lizenz in fonts/, deshalb eigener Name. Regular liegt daneben (texgyreheros-regular.woff2). Höhenmaße wie Inter, damit nichts verrutscht. Zurück zu Inter: diesen Block löschen */
-@font-face { font-family: 'Heros LA'; src: url('fonts/heros-la-medium.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; ascent-override: 96.875%; descent-override: 24.12%; line-gap-override: 0%; }
-:root { --sans: 'Heros LA', 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
-*, *::before, *::after { font-weight: 400 !important; }
+/* Versuch 16.12.: Hover = fünf kursive Serifenschriften wechseln sich ab, auf die Breite des Inter-Worts gestreckt, statt Wackeln */
+@font-face { font-family: 'HV0'; src: url('fonts/hv-bodoni-moda.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'HV1'; src: url('fonts/hv-playfair-display.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'HV2'; src: url('fonts/hv-dm-serif-display.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'HV3'; src: url('fonts/hv-libre-caslon-text.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'HV4'; src: url('fonts/hv-cormorant-garamond.woff2') format('woff2'); font-display: block; }
+@keyframes lrot { from { transform: none; } to { transform: none; } }
+.w.sf { transform: none !important; white-space: nowrap; }
+.w.sf .l { opacity: 0 !important; }
+.w.sf::before { content: attr(data-t); display: inline-block; width: 0; overflow: visible; white-space: pre; line-height: 0; font-family: var(--ff) !important; font-size: var(--fz); font-weight: 400 !important; font-style: normal; letter-spacing: 0; text-decoration: inherit; transform-origin: 0 50%; transform: scaleX(var(--sx)); }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1263,7 +1269,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function ixPanel() {
     var list = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.y - a.p.y) || (a.i - b.i); });
     return '<div class="ix' + (indexOpen ? ' open' : '') + '" id="ix"><div class="ix-in"><ol>' + list.map(function (o) {
-      return '<li><a href="#' + o.p.id + '" data-ixlink><span class="iy">' + o.p.y + '</span><span class="it">' + words(o.p.t) + '</span></a></li>';
+      return '<li><a href="#' + o.p.id + '" data-ixlink><span class="iy">' + words(String(o.p.y)) + '</span><span class="it">' + words(o.p.t) + '</span></a></li>';
     }).join('') + '</ol></div></div>';
   }
   function ixPlace() {
@@ -2052,7 +2058,7 @@ window.addEventListener('load', function () { hbAlign(); });
         if (m1 && m2) { var r1 = m1.getBoundingClientRect(), r2 = m2.getBoundingClientRect(), near = 40;
           if (lx > r1.left - near && lx < r2.right + near && ly > Math.min(r1.top, r2.top) - near && ly < Math.max(r1.bottom, r2.bottom) + near) c = null; }
       }
-      if (c) { var v = c.getAttribute('data-ht'); if (ht.textContent !== v) ht.textContent = v; }
+      if (c) { var v = c.getAttribute('data-ht'); if (ht.getAttribute('data-v') !== v) { ht.innerHTML = words(v); ht.setAttribute('data-v', v); } }
       ht.classList.toggle('on', !!c && cur.classList.contains('on'));
       document.documentElement.classList.toggle('htc', !!c); /* 30.11.: über den Bildern kein Pfeil, nur der Titel */
     }
@@ -2188,7 +2194,7 @@ window.addEventListener('load', function () { hbAlign(); });
   var hbMode = '';
   function hbox() {
     var list = P.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (b.p.y - a.p.y) || (a.i - b.i); });
-    var ix = '<ol class="hbx hb-ix">' + list.map(function (o) { return '<li><a href="#' + o.p.id + '" data-hbix><span class="iy">' + o.p.y + '</span><span class="it">' + words(o.p.t) + '</span></a></li>'; }).join('') + '</ol>';
+    var ix = '<ol class="hbx hb-ix">' + list.map(function (o) { return '<li><a href="#' + o.p.id + '" data-hbix><span class="iy">' + words(String(o.p.y)) + '</span><span class="it">' + words(o.p.t) + '</span></a></li>'; }).join('') + '</ol>';
     var cv = '<div class="hbx hb-ab">' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)).replace(/isbn [\d-]+/, '<span class="nb">$&</span>') + '</div>';
     var ct = '<div class="hbx hb-ct"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></div>';
     var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*/, ''); ip[0] = ip[0].replace(/\)\. I'm currently based in/, '), currently based in'); var intro = [ip[1], ip[0]].join('</p><p class="hbi">'); /* 15.12.: Absätze getauscht, ohne „Hi,“ */ /* 15.12.: ohne den letzten Satz „This site is meant as …“ */
@@ -2476,4 +2482,26 @@ window.addEventListener('load', function () { hbAlign(); });
 })();
 </script>
 
+<script>
+(function () { /* Versuch: Serifen-Wechsel beim Hovern */
+  var FF = ['HV0', 'HV1', 'HV2', 'HV3', 'HV4'], TAKT = 150, cx = document.createElement('canvas').getContext('2d'), xh = {}, n = 0, act = [];
+  FF.forEach(function (f) { document.fonts.load('40px ' + f); });
+  function m(font, t) { cx.font = font; return cx.measureText(t); }
+  function x(f) { if (!xh[f]) xh[f] = m('100px ' + f, 'x').actualBoundingBoxAscent; return xh[f]; }
+  function off(w) { w.classList.remove('sf'); }
+  function tick() {
+    n++;
+    var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, #bkc.on .w, #ht.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && (w.closest('#ht') || getComputedStyle(l).animationName === 'lrot'); });
+    act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches && n % 1e9 > 1) n = 1;
+    c.forEach(function (w, k) {
+      var t = w.textContent, f = FF[(n + k * 2) % FF.length]; if (!document.fonts.check('40px ' + f)) return;
+      var cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), ix = m('500 100px ' + cs.fontFamily, 'x').actualBoundingBoxAscent;
+      var z = fs * ix / x(f), b = w.offsetWidth ? [].reduce.call(w.querySelectorAll('.l'), function (s, l) { return s + parseFloat(getComputedStyle(l).width) || s + l.getBoundingClientRect().width; }, 0) : 0, mw = m(z + 'px ' + f, t).width; if (!b || !mw) return;
+      w.setAttribute('data-t', t); w.style.setProperty('--ff', f); w.style.setProperty('--fz', z + 'px'); w.style.setProperty('--sx', b / mw); w.classList.add('sf');
+    });
+  }
+  setInterval(tick, TAKT); document.addEventListener('mouseover', function () { setTimeout(tick, 0); }, { passive: true });
+})();
+</script>
 </body></html>
