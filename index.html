@@ -1254,9 +1254,9 @@ window.addEventListener('load', function () { hbAlign(); });
     var cur = function (name) { return route === name ? ' aria-current="page"' : ''; };
     /* 15.12. 23:26: Menü als #index und #about (ohne /) */
     /* 15.12. 23:19: Seitenname oben links als Adresse https://ludwigarends.de statt „ludwig arends“ */
-    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
-      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('/#' + ui('index')) + '</button> ' +
-      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('/#' + ui('about')) + '</a> ' +
+    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de/') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
+      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('#' + ui('index')) + '</button> ' +
+      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('#' + ui('about')) + '</a> ' +
       '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
       (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 15.12. Test: deutsche Version und en/de-Knöpfe weg (deutsche Texte bleiben in den Daten) */
       '</span></h1>';

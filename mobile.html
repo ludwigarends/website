@@ -1015,7 +1015,7 @@ html.home #hb .hbclose { top: auto !important; bottom: var(--mg) !important; rig
 .akho .akhs { order: 0; } .akho .akhcv { order: 1; height: var(--tile); } .akho .akpdf { order: 3; } .akho .mg { order: 4; } .akho .akhp { order: 5; } .akho .akend { order: 6; }
 .akho .mg { width: 100%; box-sizing: border-box; }
 html body .akho .akhp { position: relative; top: auto; height: auto !important; min-height: 0; overflow: visible; box-sizing: border-box; padding: 9px var(--mg) var(--mg) !important; animation: none; background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 2; } 
-.akho .akbz { flex: none !important; height: calc(3 * var(--tl) * var(--ts)) !important; pointer-events: none; } /* 16.12.: unter dem Ort bei allen Projekten genau drei Leerzeilen bis zum Text (Ludwig) */
+.akho .akbz { flex: none !important; height: calc(var(--tl) * var(--ts)) !important; pointer-events: none; } /* 16.12.: unter dem Ort bei allen Projekten eine Leerzeile bis zum Text (Ludwig, 14:00) */
 html body .akho .akhp, html body .akho .akhp *, html body .akho .akend, html body .akho .akend *, html body .akho .mg .mq * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
 .akho .akl2, .akho .akt2 .akb + .aq { margin-top: 1.2em !important; } .akho .akb p { margin-bottom: 1.2em !important; } .akho .akt2 { margin-bottom: 1.2em !important; } .akho .akt2 .akb p:last-child { margin-bottom: 0 !important; }
 html body .akho.akh-l .akbp, html body .akho.akh-r .akbp, html body .akho.akh-l .akbp *, html body .akho.akh-r .akbp * { text-align: left !important; }
@@ -1314,9 +1314,9 @@ window.addEventListener('load', function () { hbAlign(); });
     var cur = function (name) { return route === name ? ' aria-current="page"' : ''; };
     /* 15.12. 23:26: Menü als #index und #about (ohne /) */
     /* 15.12. 23:19: Seitenname oben links als Adresse https://ludwigarends.de statt „ludwig arends“ */
-    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
-      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('/#' + ui('index')) + '</button> ' +
-      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('/#' + ui('about')) + '</a> ' +
+    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de/') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
+      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('#' + ui('index')) + '</button> ' +
+      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('#' + ui('about')) + '</a> ' +
       '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
       (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 15.12. Test: deutsche Version und en/de-Knöpfe weg (deutsche Texte bleiben in den Daten) */
       '</span></h1>';
