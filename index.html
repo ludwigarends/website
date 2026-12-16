@@ -972,6 +972,13 @@ html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !
 }
 /* 16.12. 12:57: Index-Bilder im Kasten statt fest am Bildschirm */
 @media (min-width: 701px) { html.home #hb > #ixq { position: absolute !important; z-index: 3 !important; } }
+/* 16.12. 13:49: „https://ludwigarends.de/“ bleibt auf der Startseite beim Scrollen immer oben links stehen (Handy und Computer); geht weg, sobald ein Projekt offen ist.
+   Immer invertiert zum Hintergrund (Ludwig, 16.12.) */
+html.home .hsp .top:not(.dim) { mix-blend-mode: difference !important; }
+html.home .hsp .top > span:first-child a { position: fixed; top: var(--mg); left: var(--gut); white-space: nowrap; }
+html.home .hsp .top > span:first-child a, html.home .hsp .top > span:first-child a .w, html.home .hsp .top > span:first-child a .l { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+:root { --bclip: 70px; }
+html.home:not(.akhp) #hb .hbl { clip-path: inset(calc(var(--sy, 0px) + var(--bclip)) 0 0 0); } /* Text im Kasten läuft nicht durch den Namen, sondern verschwindet darunter */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1688,6 +1695,10 @@ window.addEventListener('load', function () { hbAlign(); });
     [].forEach.call(cp, function (c, i) { if (c.classList.contains('hv') && orig[i]) c.classList.toggle('hw', wantWhite(orig[i].getBoundingClientRect())); else c.classList.remove('hw'); });
   }
   window.addEventListener('scroll', function () { hwMenu(); }, { passive: true });
+  document.addEventListener('click', function (e) { /* Klick auf den Namen: zurück nach ganz oben */
+    var a = e.target.closest && e.target.closest('.hsp .top a[data-fk="brand"]'); if (!a || document.querySelector('.akho')) return;
+    e.preventDefault(); e.stopPropagation(); var b = document.getElementById('hb'); if (b) hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, true);
   function dimHover(e, on) {
     var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a, .hsp .top:not(.dim):not(.blk) button'); if (!a) return;
     var t = a.closest('.top'), i = Array.prototype.indexOf.call(t.querySelectorAll('a, button'), a);
