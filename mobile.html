@@ -1065,6 +1065,8 @@ html body .akho .akhp { padding-top: 33px !important; } /* 16.12. 14:09: mehr We
 @font-face { font-family: 'HV4'; src: url('fonts/hv-cormorant-garamond.woff2') format('woff2'); font-display: block; }
 #bkc .w, #ht .w { transform: none !important; } /* Projekttitel und close am Mauszeiger: normale Inter, kein Effekt (Ludwig, 16.12. 23:14) */
 @keyframes lrot { from { transform: none; } to { transform: none; } }
+@keyframes vib { from { transform: none; } to { transform: none; } } /* 16.12. 23:50: auch die alte Wackel-Animation der Menü-Kopien ist leer; Wackeln gibt es nirgends mehr */
+.w:not(.sf) { transform: none !important; } .w .l { transform: none !important; }
 .w.sf { transform: none !important; white-space: nowrap; }
 .w.sf .l { opacity: 0 !important; }
 .w.sf::before { content: attr(data-t); display: inline-block; width: 0; overflow: visible; white-space: pre; line-height: 0; font-family: var(--ff) !important; font-size: var(--fz); font-weight: 400 !important; font-style: normal; letter-spacing: 0; text-decoration: inherit; transform-origin: 0 50%; transform: scaleX(var(--sx)); }
@@ -2496,13 +2498,29 @@ window.addEventListener('load', function () { hbAlign(); });
     act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches && n % 1e9 > 1) n = 1;
     c.forEach(function (w, k) {
-      var t = w.textContent, f = FF[(n + k * 2) % FF.length]; if (!document.fonts.check('40px ' + f)) return;
+      var t = w.textContent, f = FF[(n + k * 2) % FF.length]; if (!document.fonts.check('40px ' + f)) { document.fonts.load('40px ' + f); return; }
       var cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), ix = m('500 100px ' + cs.fontFamily, 'x').actualBoundingBoxAscent;
       var z = fs * ix / x(f), b = w.offsetWidth ? [].reduce.call(w.querySelectorAll('.l'), function (s, l) { return s + parseFloat(getComputedStyle(l).width) || s + l.getBoundingClientRect().width; }, 0) : 0, mw = m(z + 'px ' + f, t).width; if (!b || !mw) return;
       w.setAttribute('data-t', t); w.style.setProperty('--ff', f); w.style.setProperty('--fz', z + 'px'); w.style.setProperty('--sx', b / mw); w.classList.add('sf');
     });
   }
   setInterval(tick, TAKT); document.addEventListener('mouseover', function () { setTimeout(tick, 0); }, { passive: true });
+})();
+</script>
+<script>
+(function () { /* 16.12. 23:50: kommt man auf die Seite zurück und der Browser zeigt noch eine alte, gespeicherte Fassung, lädt sie sich einmal selbst neu */
+  if (!/(^|\.)ludwigarends\.de$|^localhost$/.test(location.hostname) || !window.fetch) return;
+  var last = 0;
+  function look() {
+    if (document.hidden || Date.now() - last < 20000) return; last = Date.now();
+    fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+      var h = r.ok && r.headers.get('last-modified'); if (!h) return;
+      var neu = Date.parse(h), alt = Date.parse(document.lastModified); if (!(neu - alt > 2000)) return;
+      try { if (sessionStorage.getItem('laNeu') === h) return; sessionStorage.setItem('laNeu', h); } catch (e) { return; }
+      fetch(location.pathname, { cache: 'reload' }).then(function () { location.reload(); });
+    }).catch(function () {});
+  }
+  window.addEventListener('pageshow', look); document.addEventListener('visibilitychange', look);
 })();
 </script>
 </body></html>
