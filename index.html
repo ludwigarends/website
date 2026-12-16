@@ -996,7 +996,7 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 @media (prefers-reduced-motion: reduce) { html.home.hbfix #hb { animation-duration: 0.01s !important; } }
 #hb .nb { white-space: nowrap; }
 /* 16.12. 22:05: schwarzer Kasten läuft unten mit einem weichen Verlauf in die Bilder aus, ohne Unschärfe (Ludwig) – Höhe über --fade; liegt nur über den Bildern, fängt keine Klicks ab */
-:root { --fade: 20vh; }
+:root { --fade: 13vh; }
 html.home .vg::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: var(--fade); pointer-events: none; z-index: 2; background: linear-gradient(#000, rgba(0,0,0,.94) 12%, rgba(0,0,0,.8) 27%, rgba(0,0,0,.58) 45%, rgba(0,0,0,.34) 63%, rgba(0,0,0,.14) 81%, transparent); }
 </style>
 <script>
