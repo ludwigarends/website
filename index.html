@@ -977,8 +977,7 @@ html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !
 html.home .hsp .top:not(.dim) { mix-blend-mode: difference !important; }
 html.home .hsp .top > span:first-child a { position: fixed; top: var(--mg); left: var(--gut); white-space: nowrap; }
 html.home .hsp .top > span:first-child a, html.home .hsp .top > span:first-child a .w, html.home .hsp .top > span:first-child a .l { color: #fff !important; -webkit-text-fill-color: #fff !important; }
-:root { --bclip: 70px; }
-html.home:not(.akhp) #hb .hbl { clip-path: inset(calc(var(--sy, 0px) + var(--bclip)) 0 0 0); } /* Text im Kasten läuft nicht durch den Namen, sondern verschwindet darunter */
+/* 16.12. 13:56: kein Abdecken hinter dem Namen: der Text im Kasten läuft beim Scrollen durch den Namen hindurch (Ludwig) */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1255,9 +1254,9 @@ window.addEventListener('load', function () { hbAlign(); });
     var cur = function (name) { return route === name ? ' aria-current="page"' : ''; };
     /* 15.12. 23:26: Menü als #index und #about (ohne /) */
     /* 15.12. 23:19: Seitenname oben links als Adresse https://ludwigarends.de statt „ludwig arends“ */
-    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de/') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
-      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('#' + ui('index')) + '</button> ' +
-      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('#' + ui('about')) + '</a> ' +
+    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
+      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('/#' + ui('index')) + '</button> ' +
+      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('/#' + ui('about')) + '</a> ' +
       '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
       (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 15.12. Test: deutsche Version und en/de-Knöpfe weg (deutsche Texte bleiben in den Daten) */
       '</span></h1>';
