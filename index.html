@@ -995,9 +995,9 @@ html.home.hbfix .hsp .top:not(.dim) { mix-blend-mode: normal !important; }
 html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbout) #ht { display: none !important; }
 @media (prefers-reduced-motion: reduce) { html.home.hbfix #hb { animation-duration: 0.01s !important; } }
 #hb .nb { white-space: nowrap; }
-/* 16.12. 22:55: überall TeX Gyre Heros Regular (Ludwig), freier Helvetica-Nachbau, GUST-Lizenz in fonts/. Buchstabenabstände der Schrift selbst (0,02 em mehr sah komisch aus); Höhenmaße wie Inter, damit nichts verrutscht. Zurück zu Inter: diesen Block löschen */
-@font-face { font-family: 'TeX Gyre Heros'; src: url('fonts/texgyreheros-regular.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; ascent-override: 96.875%; descent-override: 24.12%; line-gap-override: 0%; }
-:root { --sans: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
+/* 16.12. 23:00: überall Heros LA Medium (Ludwig, „Mittel“): TeX Gyre Heros Regular, von Claude um 18/1000 em kräftiger gemacht (Zwischenstärke gibt es sonst nicht), GUST-Lizenz in fonts/, deshalb eigener Name. Regular liegt daneben (texgyreheros-regular.woff2). Höhenmaße wie Inter, damit nichts verrutscht. Zurück zu Inter: diesen Block löschen */
+@font-face { font-family: 'Heros LA'; src: url('fonts/heros-la-medium.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; ascent-override: 96.875%; descent-override: 24.12%; line-gap-override: 0%; }
+:root { --sans: 'Heros LA', 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
 *, *::before, *::after { font-weight: 400 !important; }
 </style>
 <script>
