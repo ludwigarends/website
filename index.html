@@ -961,6 +961,9 @@ html body .akho .akb p, html body .akho .aq blockquote, html body .ak .akb p, ht
 @media (min-width: 701px) { :root { --gg: calc(var(--mg) / 4) !important; } }
 /* 16.12. 00:02: „close“ (und „close pdf“) immer an der Kante zur Bildschirmmitte – steht der Text links, rechtsbündig */
 html body .akho.akh-r .akbp, html body .akho.akh-r .akbp * { text-align: right !important; }
+/* 16.12. 12:23: Schrift im schwarzen Kasten am Computer etwas kleiner (14 statt 16 px): Text, E-Mail, Index, Lebenslauf; Menü bleibt */
+@media (min-width: 701px) { html.home #hb .hbi, html.home #hb .hbm, html.home #hb .hb-ix a, html.home #hb .hb-ab, html.home #hb .hb-ab .item, html.home #hb .hb-ab .item * { font-size: 14px !important; }
+  html.home #hb .hb-ab section { grid-template-columns: 7.928em 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: 8.201em 1fr !important; } /* Spaltenabstände im Lebenslauf wieder wie im Index */ }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
