@@ -717,7 +717,7 @@ html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die 
 @media (max-width: 700px) {
   #hb { display: flex; flex-direction: column; box-sizing: border-box; min-height: 515px; font-size: 11.5px; line-height: 1.2; }
   #hb::before { flex: none; }
-  #hb .hbi { text-align: left; hyphens: none; -webkit-hyphens: none; }
+  #hb .hbi { text-align: justify; text-align-last: left; hyphens: auto; -webkit-hyphens: auto; } /* 16.12.: wieder Blocksatz */
   #hb .hbi:first-of-type { margin-top: auto; }
   #hb .hbi + .hbi, #hb .hbm { margin-top: 1.2em; }
   #hb .hbm { padding-bottom: 12px; }
@@ -727,6 +727,10 @@ html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die 
 .mg .mr.full:first-child { margin-top: 0; }
 .mg .fi { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
 .mg .im, .mg video { display: block; width: 100%; height: auto; max-width: none; }
+/* 16.12.: alle Unterstreichungen wie am Computer (normale Textunterstreichung wie in Google Docs statt eigener Linie darunter) */
+.ulh, .gs-q cite a, html.akmp .ak h1 { background: none !important; padding-bottom: 0 !important; }
+.ulh, .ulh .w, .ulh .l, .ak h1, .ak h1 .w, .ak h1 .l, .gs-q cite a, .gs-q cite a .w, .gs-q cite a .l, #hb .hbm a, #hb .hbm a .w, #hb .hbm a .l { text-decoration-line: underline !important; }
+* { text-decoration-thickness: auto !important; text-underline-offset: auto !important; }
 </style>
 <script>
 (function () {
