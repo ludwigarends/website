@@ -1057,6 +1057,10 @@ html body .akho .akhp { padding-bottom: 0 !important; padding-top: 33px !importa
 html.home.hbfix #hb .hbclose { top: var(--hct, 515px) !important; bottom: auto !important; padding-bottom: 28px !important; } /* Ebene mit Index/Lebenslauf: close unter dem Inhalt */
 html.home #hb .hbr .hbx.hb-ix { left: 0 !important; } html.home #hb .hbr .hbx.hb-ab { left: var(--gut) !important; }
 html body .akho .akhp { padding-top: 33px !important; } /* 16.12. 14:09: mehr Weißraum zwischen letztem Bild und Projekttitel: 40 px (vorher 16) */
+/* 16.12. 22:55: überall TeX Gyre Heros Regular (Ludwig), freier Helvetica-Nachbau, GUST-Lizenz in fonts/. Buchstabenabstände der Schrift selbst (0,02 em mehr sah komisch aus); Höhenmaße wie Inter, damit nichts verrutscht. Zurück zu Inter: diesen Block löschen */
+@font-face { font-family: 'TeX Gyre Heros'; src: url('fonts/texgyreheros-regular.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; ascent-override: 96.875%; descent-override: 24.12%; line-gap-override: 0%; }
+:root { --sans: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif !important; }
+*, *::before, *::after { font-weight: 400 !important; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
