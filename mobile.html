@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><script>/* 16.12.: Handy-Fassung (Stand vom 15.12. 15:19); breite Bildschirme bekommen die Computer-Fassung */if(window.matchMedia&&matchMedia('(min-width: 701px)').matches)location.replace('./'+location.hash)</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* viewport muss vor diesem Skript stehen, sonst misst das Handy 980 px *//* 16.12.: Handy-Fassung (Stand vom 15.12. 15:19); breite Bildschirme bekommen die Computer-Fassung */if(window.matchMedia&&!(matchMedia('(max-width: 700px)').matches||matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=500))location.replace('./'+location.hash)</script><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
 <link rel="icon" href="/favicon.ico?v=la6" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=la6"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=la6"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=la6">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=la6">
 <link rel="apple-touch-icon" sizes="512x512" href="/apple-touch-icon.png?v=la6">
@@ -695,6 +695,24 @@ html.splp .wrap > .top:not(.dim):not(.blk) a, html.splp .wrap > .top:not(.dim):n
 .akm .akr { margin-left: 0; width: auto; padding: 48px 0 0; }
 .akm .akp { margin-top: 1.2em; }
 html.dk .akm, .akm { color: #000; background: #fff; }
+/* 16.12.: lange Kopfzeile am Handy immer in einer Zeile, auf sehr schmalen Handys etwas kleiner */
+@media (max-width: 700px) {
+  .wrap .top.g2, .wrap .top.g2 * { font-size: min(15px, calc((100vw - 28px) / 20)) !important; white-space: nowrap; }
+  .wrap .top.g2 .nav { gap: 0 0.8em !important; }
+}
+/* 16.12.: schwarzer Kasten mit Text und E-Mail oben auf der Startseite (wie am Computer); die Menüleiste liegt darüber und ist dort weiß */
+#hb { background: #000; color: #fff; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut); font-size: 15px; font-weight: 500; line-height: 1.35; }
+#hb::before { content: ""; display: block; position: sticky; top: 0; z-index: 1; height: calc(clamp(28px, 4vw, 64px) + 20px + 14px); background: #000; } /* schwarzer Streifen hinter der Menüleiste, damit der Text beim Scrollen nicht durch das Menü läuft */
+#hb p { margin: 0; transition: opacity 0.25s ease; }
+#hb .hbi { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+#hb .hbi:first-child { margin-top: 30px; }
+#hb .hbi + .hbi { margin-top: 0.8em; }
+#hb .hbm { margin-top: 1.2em; padding-bottom: 28px; }
+#hb a, #hb a .w { color: #fff !important; -webkit-text-fill-color: #fff; }
+#hb .hbm a { text-decoration: none; } #hb .hbm a .w { text-decoration-line: underline !important; text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
+body.ixopen #hb p { opacity: 0; } /* offener Index liegt sonst über dem Text */
+html.home .hsp .top.dim { display: none !important; } /* graue Kopie würde die weiße Schrift auf Schwarz grau machen */
+@media (min-width: 701px) { html.home .hsp .top { padding-top: clamp(28px, 4vw, 64px); } } /* Handy quer: Menü oben im Kasten statt auf dem Bild */
 .mg .mr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; margin-bottom: 16px; } /* 13.12.: Raster etwas größer: 10/12 → 14/16 px */ /* 13.12.: Raster am Handy wie archundkrach.de */
 .mg .mr.full { grid-template-columns: minmax(0, 1fr); margin: 48px 0; }
 .mg .mr.full:first-child { margin-top: 0; }
@@ -961,11 +979,12 @@ html.dk .akm, .akm { color: #000; background: #fff; }
 
   function top(route) {
     var cur = function (name) { return route === name ? ' aria-current="page"' : ''; };
-    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('ludwig arends') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
-      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words(ui('index')) + '</button> ' +
-      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words(ui('about')) + '</a> ' +
-      '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' +
-      '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span></span></h1>';
+    return '<h1 class="top g2"><span><a href="#portfolio" data-fk="brand">' + words('https://ludwigarends.de/') + '</a></span><span class="dash" aria-hidden="true">–</span><span class="nav">' +
+      '<button type="button" class="ixb" data-index data-fk="ix" aria-expanded="' + indexOpen + '" aria-controls="ix">' + words('#' + ui('index')) + '</button> ' +
+      '<a href="#about"' + cur('about') + ' data-fk="n2">' + words('#' + ui('about')) + '</a> ' +
+      /* 16.12.: contact steht nicht mehr im Menü, die E-Mail steht im schwarzen Kasten der Startseite (Zeichenfläche am 16.12. gelöscht, #contact führt zur Startseite): '<a href="#contact"' + cur('contact') + ' data-fk="n3">' + words(ui('mail')) + '</a> ' + */
+      (false ? '<span class="lang"><button type="button" data-lang="en" data-fk="l1" aria-pressed="' + (lang === 'en') + '">' + words('en') + '</button><button type="button" data-lang="de" data-fk="l2" aria-pressed="' + (lang === 'de') + '">' + words('de') + '</button></span>' : '') + /* 16.12.: Kopfzeile wie am Computer: Adresse, #index, #about, ohne en/de (Knöpfe nur abgeschaltet, deutsche Texte bleiben) */
+      '</span></h1>';
   }
 
   /* Pfeil im Stil der Link-Pfeile (rechter Winkel an der Spitze, scharfe Ecke), nur waagerecht */
@@ -990,6 +1009,11 @@ html.dk .akm, .akm { color: #000; background: #fff; }
     return HO;
   }
 
+  /* 16.12.: schwarzer Kasten oben auf der Startseite wie am Computer: derselbe Text (Absätze getauscht, ohne „Hi,“ und ohne „This site is meant as …“), darunter die E-Mail */
+  function hbox() {
+    var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*(.)/, function (m, c) { return c.toUpperCase(); }).replace(/\)\. I'm currently based in/, '), currently based in');
+    return '<div id="hb"><p class="hbi">' + ip[1] + '</p><p class="hbi">' + ip[0] + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div>';
+  }
   function home() {
     var W = [0.8, 0.62, 0.9, 0.7, 0.58, 0.86, 0.66, 0.76], L = [0, 7, 2, 12, 4, 9, 1, 14], T = [3, 0, 2, 1, 3, 0, 2, 1], G = [4, 4, 5, 4, 4, 5, 4, 4], F = [0, 0, 1, 0.85, 0.3, 0.2, 0, 1, 0.6, 0.45];
     var rows = ['', ''];
@@ -1012,7 +1036,7 @@ html.dk .akm, .akm { color: #000; background: #fff; }
       return '<a class="vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : '')) + '" href="#' + p.id + '" data-ht="' + String(p.t + ', ' + p.y).replace(/"/g, '&quot;') + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t) : ph(p.kind, i + 1, p.ar)) + '<span class="cap">' + words(p.t + ', ' + p.y) + '</span></a>';
     }).join('');
     var endc = [0, 1].map(function (q) { var p = P[q]; return '<div class="ve">' + (p.cover ? img(p.cover, p.cw, p.ch, '') : '') + '</div>'; }).join('');
-    return '<main class="vg">' + cells + '<div class="vcopy"><span>©2026 ludwig arends</span><span>' + ui('rights') + '</span></div></main>';
+    return hbox() + '<main class="vg">' + cells + '<div class="vcopy"><span>©2026 ludwig arends</span><span>' + ui('rights') + '</span></div></main>';
   }
 
   function project(i) {
@@ -1072,13 +1096,6 @@ html.dk .akm, .akm { color: #000; background: #fff; }
     if (id === 'dab-blatt') return '<main class="pr"><p class="prb"><a href="#bda-galerie-berlin">' + arr('l') + ' ' + words('bda galerie berlin') + '</a></p><div class="prp"><img src="pdf/dab-01.webp" width="1654" height="2205" alt="deutsches architekt:innenblatt 10-2024"></div></main>';
     for (var n = 1; n <= 17; n++) h += '<img src="pdf/pr-' + (n < 10 ? '0' : '') + n + '.webp" width="1241" height="1755" alt="press release, page ' + n + '"' + (n > 2 ? ' loading="lazy"' : '') + '>';
     return '<main class="pr"><p class="prb"><a href="#cascading-water">' + arr('l') + ' ' + words('cascading water') + '</a></p><div class="prp">' + h + '</div></main>';
-  }
-  function contact() {
-    var cols = [['cyan', '#00ffff'], ['magenta', '#ff00ff'], ['yellow', '#ffff00'], ['black', '#0c0e0c']];
-    var sw = cols.map(function (c) { return c.length === 1 ? '<i class="gp"></i>' : '<button type="button" class="cs" data-pen="' + c[0] + '" style="background:' + c[1] + '" aria-label="' + c[0] + '"></button>'; }).join('');
-    var bs = '';
-    function ln(id, k) { return '<label class="ln" for="' + id + '"><input id="' + id + '" type="' + (id === 'f-name' ? 'email' : 'text') + '" autocomplete="off" placeholder="' + ui(k) + '"></label>'; }
-    return '<main><div class="card"><div class="board"><canvas id="bd" aria-label="drawing board"></canvas><div class="pal" role="group" aria-label="colour and brush">' + sw + '<span class="pg"></span>' + bs + '<button type="button" class="cc">' + ui('fnew') + '</button></div></div><form class="addr" id="cf" novalidate><div class="al"><a class="am2" href="mailto:' + ABOUT.mail + '"><span class="w">' + ABOUT.mail + ' ' + arr('r', true) + '</span></a><span class="fs"><button type="submit" class="fb">' + '<span class="w">' + ui('fshare') + ' ' + arr('r', true) + '</span></button><span class="fn" aria-live="polite"></span></span></div></form></div></main>';
   }
 
   var lastRoute = null, app = document.getElementById('app');
@@ -1213,94 +1230,6 @@ html.dk .akm, .akm { color: #000; background: #fff; }
   }, { passive: false });
 
 
-  var SIG = [], strokes = [], penColor = 'black', penW = 3;
-  function initBoard() {
-    var c = document.getElementById('bd');
-    if (!c) return;
-    var ctx = c.getContext('2d'), cur = null;
-    (function () {
-      try {
-        var q = document.createElement('canvas'); q.width = q.height = 32;
-        var x = q.getContext('2d'); x.font = '26px sans-serif'; x.textBaseline = 'alphabetic'; x.fillText('\u270F\uFE0F', 2, 27);
-        var d = x.getImageData(0, 0, 32, 32).data, ty = -1, tx = 0, n = 0, i, j;
-        for (j = 31; j >= 0 && ty < 0; j--) for (i = 0; i < 32; i++) if (d[(j * 32 + i) * 4 + 3] > 60) { ty = j; }
-        if (ty < 0) return;
-        for (i = 0; i < 32; i++) for (j = Math.max(0, ty - 2); j <= ty; j++) if (d[(j * 32 + i) * 4 + 3] > 60) { tx += i; n++; }
-        tx = n ? tx / n : 3;
-        var out = q;
-        if (tx > 16) { out = document.createElement('canvas'); out.width = out.height = 32; var o = out.getContext('2d'); o.translate(32, 0); o.scale(-1, 1); o.drawImage(q, 0, 0); tx = 31 - tx; }
-        c.style.cursor = 'url(' + out.toDataURL('image/png') + ') ' + Math.round(tx) + ' ' + ty + ', crosshair';
-      } catch (e) {}
-    })();
-    var COL = { black: '#0c0e0c', green: '#4aff6e', blue: '#1a3cff', red: '#ff0000', cyan: '#00ffff', magenta: '#ff00ff', yellow: '#ffff00', purple: '#b026ff' };
-    function pcol(k) { return k === 'black' && document.documentElement.classList.contains('dk') ? '#ffffff' : COL[k]; }
-    function fit() {
-      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-      c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d));
-      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      var k = r.width / 1000;
-      SIG.forEach(function (g) { var q = []; for (var m = 0; m < g[1].length; m += 2) q.push([g[1][m] * k, g[1][m + 1] * k]); draw({ c: g[0], p: q }); });
-      strokes.forEach(function (st) { draw(st); });
-    }
-    function draw(st) {
-      var p = st.p; ctx.lineWidth = st.w || (st.c === 'green' ? 5 : 3); ctx.strokeStyle = pcol(st.c);
-      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]);
-      if (p.length === 1) ctx.lineTo(p[0][0] + 0.01, p[0][1]);
-      for (var i = 1; i < p.length; i++) ctx.lineTo(p[i][0], p[i][1]);
-      ctx.stroke();
-    }
-    function pt(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-    c.addEventListener('pointerdown', function (e) {
-      e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) {}
-      cur = { c: penColor, w: penW, p: [pt(e)] }; strokes.push(cur); draw(cur);
-    });
-    c.addEventListener('pointermove', function (e) {
-      if (!cur) return;
-      var q = pt(e), l = cur.p[cur.p.length - 1];
-      cur.p.push(q); ctx.lineWidth = cur.w || (cur.c === 'green' ? 5 : 3); ctx.strokeStyle = pcol(cur.c);
-      ctx.beginPath(); ctx.moveTo(l[0], l[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
-    });
-    function end() { cur = null; }
-    c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
-    var pens = document.querySelectorAll('.pen, .cs'), brushes = document.querySelectorAll('.bs'), clr = document.querySelector('.cc');
-    function mark() {
-      pens.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pen') === penColor ? 'true' : 'false'); });
-      brushes.forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-w') === penW ? 'true' : 'false'); });
-    }
-    pens.forEach(function (b) { b.addEventListener('click', function () { penColor = b.getAttribute('data-pen'); mark(); }); });
-    brushes.forEach(function (b) { b.addEventListener('click', function () { penW = +b.getAttribute('data-w'); mark(); }); });
-    if (clr) clr.addEventListener('click', function () { strokes.length = 0; fit(); });
-    var cf = document.getElementById('cf');
-    var ta = document.getElementById('f-topic');
-    if (ta) ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
-    if (cf) cf.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = function (id) { return document.getElementById(id).value; };
-      var note = cf.querySelector('.fn');
-      /* 18.11.: share: the drawing as JPG via the share sheet (mail, messages …); without a share sheet the JPG is downloaded and the mail program opens */
-      var out = document.createElement('canvas'), sc = Math.min(1, 1200 / c.width);
-      out.width = Math.round(c.width * sc); out.height = Math.round(c.height * sc);
-      var ox = out.getContext('2d'); ox.fillStyle = document.documentElement.classList.contains('dk') ? '#070708' : '#fff'; ox.fillRect(0, 0, out.width, out.height);
-      ox.drawImage(c, 0, 0, out.width, out.height);
-      var url = out.toDataURL('image/jpeg', 0.88), bin = atob(url.split(',')[1]), arrb = new Uint8Array(bin.length);
-      for (var q = 0; q < bin.length; q++) arrb[q] = bin.charCodeAt(q);
-      var file = new File([arrb], 'postcard.jpg', { type: 'image/jpeg' });
-      var mail = 'mailto:' + ABOUT.mail;
-      var fallback = function () {
-        var dl = document.createElement('a'); dl.href = url; dl.download = 'postcard.jpg'; document.body.appendChild(dl); dl.click(); dl.remove();
-        setTimeout(function () { window.location.href = mail; }, 400);
-      };
-      if (navigator.canShare && navigator.share) {
-        var data = { files: [file] }; /* 19.11.: no title/text, only the picture */
-        var ok = false; try { ok = navigator.canShare(data); } catch (x) {}
-        if (ok) { navigator.share(data).catch(function (err) { if (!err || err.name !== 'AbortError') fallback(); }); return; }
-      }
-      fallback();
-    });
-    mark();
-    window.addEventListener('resize', fit);
-    fit();
-  }
   /* 20.11.: dunkle Kopie der Startseiten-Menüleiste (30 % Schwarz über dem invertierten Effekt) */
 
   /* 03.12.: Wörter in einzelne Buchstaben zerlegen, damit sie beim Hover einzeln fallen können */
@@ -1392,7 +1321,7 @@ html.dk .akm, .akm { color: #000; background: #fff; }
     for (var i = 0; i < 5; i++) { var v = lumAt(rc.left + rc.width * (i + 0.5) / 5, rc.top + rc.height / 2, rad); if (v != null) { s += v; n++; } }
     return n ? s / n : null;
   }
-  function wantWhite(rc) { var L = lumRect(rc); return L != null && L < 0.179; } /* gleicher Kontrast zu Schwarz und Weiß bei L = 0,179 */
+  function wantWhite(rc) { var hb = document.getElementById('hb'); if (hb && hb.getBoundingClientRect().bottom > (rc.top + rc.bottom) / 2) return true; /* 16.12.: über dem schwarzen Kasten immer weiß */ var L = lumRect(rc); return L != null && L < 0.179; } /* gleicher Kontrast zu Schwarz und Weiß bei L = 0,179 */
   function hwMenu() {
     if (!document.documentElement.classList.contains('home')) return;
     var t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), b = t && t.parentNode.querySelector('.top.blk'); if (!b) return;
@@ -1413,25 +1342,24 @@ html.dk .akm, .akm { color: #000; background: #fff; }
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
     var id = (location.hash || '').slice(1) || 'portfolio';
-    if (location.hash === '#portfolio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
+    if ((location.hash === '#portfolio' || location.hash === '#contact') && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
     var idx = -1;
     P.forEach(function (p, i) { if (p.id === id) idx = i; });
-    var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : id === 'contact' ? 'contact' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
+    var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
     var active = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
     document.documentElement.lang = lang;
     document.documentElement.classList.add('noanim'); document.documentElement.classList.toggle('home', route === 'portfolio'); setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
     document.documentElement.classList.toggle('dk', route !== 'portfolio' && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
     var oldTop = document.querySelector('.top:not(.dim):not(.blk)'), oldFs = oldTop ? getComputedStyle(oldTop).fontSize : null;
     var split = false; /* 13.12. online: neue Computer-Projektseite (splitPage) noch nicht freigegeben, am Computer bleibt project() */ document.documentElement.classList.toggle('splp', split); document.documentElement.classList.toggle('akmp', !splitWide() && (route === 'project' || route === 'about' || route === 'contact')); /* 13.12.: Handy-Gestaltung der Projektseite auch für about und contact */ /* 13.12. Test: Handy-Projektseite */ /* 06.12. Test: zweigeteilte Projektseite am Computer */
-    var main = route === 'project' ? (splitWide() ? project(idx) : splitPage(idx, true)) /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'contact' ? contact() : route === 'press' ? pressPage(id) : home();
+    var main = route === 'project' ? (splitWide() ? project(idx) : splitPage(idx, true)) /* 13.12. Test: am Handy auch wie archundkrach.de (alte Handy-Projektseite project() bleibt im Code) */ : route === 'about' ? about() : route === 'press' ? pressPage(id) : home();
     app.innerHTML = '<div class="wrap' + (route === 'portfolio' ? ' hsp' : route === 'contact' ? ' ctp' : '') + '">' + top(route) + main + (route === 'portfolio' || split ? '' : footer()) + '</div>' + ixPanel();
     setTimeout(gsZoom, 0); setTimeout(gsZoom, 400); if (route === 'project') { akAx(); setTimeout(akAx, 0); setTimeout(akAx, 300); }
     document.title = route === 'project' ? P[idx].t + ' – ludwig arends' : route === 'press' ? 'press release – ludwig arends' : 'ludwig arends';
     if (lastRoute !== null && lastRoute !== id) window.scrollTo(0, 0);
     lastRoute = id;
-    if (route !== 'contact') strokes = [];
     if (route !== 'portfolio') document.body.style.backgroundPosition = '';
-    setRc(); hsLayout(); ixPlace(); initBoard(); topDim();
+    setRc(); hsLayout(); ixPlace(); topDim();
     if (typeof atTop === 'function') { atTop(); setTimeout(atTop, 0); }
     /* 23.11.: new menu bar starts at the size of the old one and grows / shrinks to its own size (e.g. project page -> start page) */
     var tops = app.querySelectorAll('.top'), newFs = tops[0] ? getComputedStyle(tops[0]).fontSize : null;
