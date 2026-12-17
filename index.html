@@ -862,7 +862,7 @@ html body, html body * { font-family: var(--sans) !important; }
 @media (min-width: 701px) { html.home body *:not(.hb-ct):not(.hb-ct *) { font-size: 1.188vw !important; line-height: 1.2 !important; } } */
 /* 15.12. Test: Scrollen wie bei dorsa.cc – kein Nachfedern an den Enden, und wo doch etwas aufgeht, ist es schwarz statt weiß */
 @media (min-width: 701px) {
-  html.home, html.home body { background: #000 !important; overscroll-behavior: none; }
+  html.home, html.home body { background: #000 !important; overscroll-behavior: auto; } /* 17.12.: nie wieder none auf html/body: in Safari-Technik (WebKit) ließ sich die Startseite damit nicht scrollen */
   html.home .akho { overscroll-behavior: none; }
   .akho .akhc { box-shadow: 0 40px 0 #000; }
   /* 15.12. 22:21: Ränder im geöffneten Projekt weiß */
