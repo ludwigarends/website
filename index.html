@@ -1002,7 +1002,7 @@ html.hbcl, html.hbcl * { cursor: none !important; }
 html.hbfix #hb.hix .hbl { opacity: 0 !important; visibility: hidden !important; }
 </style>
 <script>
-function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; b.querySelector('.hb-ab').style.top = y;
+function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - (window.hbPx || window.innerHeight / 2)) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; b.querySelector('.hb-ab').style.top = y;
   /* 24.12.: letzte Zeile des Index auf der Unterkante des Vorstellungssatzes; in sehr niedrigen Fenstern bleibt er unter der Menüzeile */
   var ix = b.querySelector('.hb-ix'), p = b.querySelectorAll('.hbi'), r0 = b.querySelector('.hbr').getBoundingClientRect().top, m = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]');
   var yi = p[p.length - 1].getBoundingClientRect().bottom - r0 - ix.offsetHeight; if (m) yi = Math.max(yi, m.offsetHeight + (parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingBottom) || 28) + 10);
@@ -1013,7 +1013,19 @@ function hbLine() { /* 24.12.: Vorstellungssatz in eine Zeile: Buchstaben rücke
   var r = document.createRange(); r.selectNodeContents(t);
   var fs = parseFloat(getComputedStyle(t).fontSize), n = t.textContent.length, w = r.getBoundingClientRect().width, need = (w - t.clientWidth + 1) / n;
   if (need <= 0) t.style.letterSpacing = ''; else if (need <= fs * 0.035) t.style.letterSpacing = (-need).toFixed(4) + 'px'; else { t.style.whiteSpace = ''; t.style.letterSpacing = ''; }
-  hbAlign();
+  hbHigh(); hbAlign();
+}
+function hbHigh() { /* 24.12.: Kasten so hoch, dass der Index von „#index“ denselben Abstand hat wie zur Unterkante (gemessen an den Buchstaben: Grundlinie bis Oberkante Schrift bzw. Grundlinie bis Kastenrand) */
+  var b = document.getElementById('hb'), top = document.querySelector('.hsp .top:not(.dim):not(.blk)'), m = top && top.querySelector('[data-index]'), ix = b && b.querySelector('.hb-ix'); if (!m || !ix) return;
+  function base(el) { var q = document.createElement('span'); q.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(q); var y = q.getBoundingClientRect().bottom; q.remove(); return y; }
+  var off = getComputedStyle(top).position === 'fixed' ? 0 : window.scrollY, mb = m.getBoundingClientRect().bottom + off, tb = base(m.querySelector('.w') || m) + off;
+  var l = b.querySelector('.hbl').getBoundingClientRect(), p = b.querySelectorAll('.hbi'), it = ix.querySelector('.it .w') || ix.querySelector('.it'), li = ix.querySelector('li').getBoundingClientRect();
+  var bo = base(it) - li.top, cap = bo - parseFloat(getComputedStyle(it).fontSize) * 0.727, D = l.bottom - p[p.length - 1].getBoundingClientRect().bottom, g = D + li.height - bo;
+  var h = Math.round(Math.max(tb + g - cap + ix.offsetHeight + D, mb + 10 + l.bottom - p[0].getBoundingClientRect().top)); /* in schmalen Fenstern höher, damit der lange Text bei about unter die Menüzeile passt */
+  if (window.hbPx === h) return; window.hbPx = h;
+  var v = document.querySelector('.vg'); b.style.setProperty('transition', 'none', 'important'); if (v) v.style.transition = 'none';
+  document.documentElement.style.setProperty('--hb', h + 'px'); void b.offsetHeight;
+  requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.removeProperty('transition'); if (v) v.style.transition = ''; }); });
 }
 window.addEventListener('resize', hbLine); window.addEventListener('load', hbLine); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbLine);
 window.addEventListener('resize', function () { hbAlign(); });
@@ -2330,7 +2342,7 @@ window.addEventListener('load', function () { hbAlign(); });
     hb.style.setProperty('--by', Math.max(0, Math.min(lim, y)) + 'px');
   }
   window.addEventListener('resize', function () { barH.v = 0; barY(); });
-  function barH() { if (barH.v) return barH.v; var t = document.createElement('div'); t.style.cssText = 'position:absolute;visibility:hidden;height:var(--hb)'; document.body.appendChild(t); var h = t.offsetHeight; t.remove(); barH.v = h; return h; }
+  function barH() { if (window.hbPx) return window.hbPx; if (barH.v) return barH.v; var t = document.createElement('div'); t.style.cssText = 'position:absolute;visibility:hidden;height:var(--hb)'; document.body.appendChild(t); var h = t.offsetHeight; t.remove(); barH.v = h; return h; }
   window.addEventListener('scroll', barY, { passive: true });
   (function () { /* 15.12.: Index-Vorschau: Bilder liegen mittig im freien Feld rechts neben der Liste und stapeln sich – das zuletzt gehoverte Projekt liegt oben */
     var q = document.createElement('div'); q.id = 'ixq'; q.setAttribute('aria-hidden', 'true'); document.body.appendChild(q);
@@ -2343,7 +2355,7 @@ window.addEventListener('load', function () { hbAlign(); });
       var br = b.getBoundingClientRect(), ia = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]'), ab = document.querySelector('.hsp .top:not(.dim):not(.blk) a[href="#about"]');
       var ar = ab ? ab.getBoundingClientRect() : null, gap = (ar && ia) ? ar.left - ia.getBoundingClientRect().right : mg;
       /* 15.12.: freies Rechteck rechts: ab „about“ + Menüabstand (mindestens rechts der Liste) bis zum Rand, von der Menüzeile bis unten im Kasten */
-      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = (hbFixed() ? window.innerHeight / 2 : br.bottom) - mg;
+      var left = Math.max(mx + mg, ar ? ar.right + gap : 0), right = window.innerWidth - gut, top = ar ? ar.top : br.top + mg, bottom = (hbFixed() ? barH() : br.bottom) - mg;
       return { left: left, top: top, w: Math.max(40, right - left), h: Math.max(40, bottom - top) };
     }
     document.addEventListener('mouseover', function (e) {
