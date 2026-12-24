@@ -2171,7 +2171,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function hbLater(b) { clearTimeout(b._t); b._t = setTimeout(function () { hbOpen(b, ''); }, 150); }
   /* 16.12. 14:00: Kasten als Ebene über der ganzen Seite (html.hbfix), wenn man schon runtergescrollt hat */
   var hbv = document.createElement('div'); hbv.id = 'hbv'; hbv.setAttribute('aria-hidden', 'true'); document.body.appendChild(hbv);
-  var hbOutT = 0, hbFromFix = false;
+  var hbOutT = 0, hbFromFix = false, hbShut = false;
   function hbFixed() { return document.documentElement.classList.contains('hbfix'); }
   function hbAway() { return window.scrollY > 24; }
   function hbPop(k) {
@@ -2184,7 +2184,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); requestAnimationFrame(function () { v.style.transition = ''; });
   }
   function hbUnfix(now) {
-    var b = document.getElementById('hb'), r = document.documentElement; if (!hbFixed()) return; clearTimeout(hbOutT);
+    var b = document.getElementById('hb'), r = document.documentElement; if (!hbFixed()) return; clearTimeout(hbOutT); hbShut = true;
     var end = function () { if (b) b.style.setProperty('transition', 'none', 'important'); r.classList.remove('hbfix', 'hbout'); if (b) { b.classList.remove('hix', 'hab'); b.scrollTop = 0; hbFit(b); void b.offsetHeight; requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.removeProperty('transition'); }); }); } }; /* 16.12. 14:24: Höhe ohne Übergang zurück, sonst rutscht der schwarze Kasten kurz sichtbar hoch */
     if (now) end(); else { r.classList.add('hbout'); hbOutT = setTimeout(end, 340); }
   }
@@ -2192,7 +2192,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var t = e.target; if (!t.closest || !document.documentElement.classList.contains('home') || document.querySelector('.akho:not(.out)')) return;
     var m = t.closest('.hsp .top [data-index]') ? 'ix' : t.closest('.hsp .top a[href="#about"]') ? 'ab' : '';
     if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); if (window.matchMedia('(hover: hover)').matches) { if (!ba._lock) hbOpen(ba, 'ab'); return; } hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* ganz oben: am Computer öffnet about schon beim Hovern (Klick lässt es offen), am Handy per Tippen */
-    if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); hbPop(m); } return; }
+    if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); if (hbFixed() && !document.documentElement.classList.contains('hbout') && hbCur(document.getElementById('hb')) === m && window.matchMedia('(hover: hover)').matches) return; /* schon beim Hovern geöffnet: Klick lässt es offen */ hbPop(m); } return; }
     if (!hbFixed()) return;
     if (t.closest('#hb a[data-hbix]')) { hbFromFix = true; hbUnfix(true); return; }
     if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
@@ -2215,7 +2215,14 @@ window.addEventListener('load', function () { hbAlign(); });
   })();
   function hbCheck(e) {
     var bf = document.getElementById('hb'); if (!bf || document.querySelector('.akho')) return;
-    if (hbFixed()) return; /* 16.12. 14:17: weiter unten öffnen #index und #about nur beim Klick, Hover = nur wackeln */
+    /* 24.12.: auch mitten auf der Seite öffnen #index und #about direkt beim Hovern (Ludwig; vorher nur Klick). Offen bleiben sie bis close, Klick auf die freie Fläche oder Escape */
+    var wd = e.target.closest ? (e.target.closest('.hsp .top [data-index]') ? 'ix' : e.target.closest('.hsp .top a[href="#about"]') ? 'ab' : '') : '';
+    if (!wd) hbShut = false; /* nach dem Schließen erst wieder öffnen, wenn die Maus das Wort verlassen hat */
+    if (wd && !hbShut && splitWide() && (hbFixed() || hbAway()) && window.matchMedia('(hover: hover)').matches) {
+      if (hbCur(bf) === wd && (hbFixed() && !document.documentElement.classList.contains('hbout') || !hbFixed() && bf.getBoundingClientRect().bottom > 120)) { clearTimeout(bf._t); return; }
+      hbPop(wd); return;
+    }
+    if (hbFixed()) return;
     if (hbAway()) { if (hbCur(bf) === 'ix' && !(e.target.closest && e.target.closest('.hsp .top [data-index], #hb .hb-ix')) && !hbZone(bf, e.clientX, e.clientY, 'ix')) hbLater(bf); return; }
     var b = document.getElementById('hb'); if (!b || !splitWide()) return;
     var k = hbKind(e.target), c = hbCur(b);
