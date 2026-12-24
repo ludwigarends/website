@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* viewport muss vor diesem Skript stehen, sonst misst das Handy 980 px *//* 16.12.: am Computer diese Fassung, auf dem Handy die bisherige Seite (mobile.html) */if(window.matchMedia&&(matchMedia('(max-width: 700px)').matches||matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=500))location.replace('mobile.html'+location.hash)</script><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* viewport muss vor diesem Skript stehen, sonst misst das Handy 980 px *//* 16.12.: am Computer diese Fassung, auf dem Handy die bisherige Seite (mobile.html) */if(window.matchMedia&&(matchMedia('(max-width: 700px)').matches||matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<=500))location.replace('mobile.html'+location.hash);/* 24.12.: auch wenn das Fenster später schmal wird (Tablet drehen, geteilter Bildschirm) */(function(){if(!window.matchMedia)return;var S=matchMedia('(max-width: 700px)');function w(){if(S.matches)location.replace('mobile.html'+location.hash)}if(S.addEventListener)S.addEventListener('change',w);else if(S.addListener)S.addListener(w)})()</script><meta name="description" content="Ludwig Arends is an architecture student based in Berlin. His work is shaped by an interest in the dialogue between people, architecture and nature.">
 <link rel="icon" href="/favicon.ico?v=la6" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=la6"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=la6"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=la6">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=la6">
 <link rel="apple-touch-icon" sizes="512x512" href="/apple-touch-icon.png?v=la6">
@@ -159,7 +159,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .lbx { position: absolute; top: 50%; transform: translateY(-50%); font-size: clamp(1.3rem, 2.2vw, 2.1rem); line-height: 1; padding: 12px; color: var(--fg); cursor: pointer; }
 .lbx.prev { left: max(8px, env(safe-area-inset-left, 0px)); }
 .lbx.next { right: max(8px, env(safe-area-inset-right, 0px)); }
-.lb { position: fixed; inset: 0; z-index: 50; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.lb { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
 .lb img { box-shadow: 0 6px 40px rgba(0,0,0,.28); background: var(--bg); max-width: calc(100% - clamp(64px, 10vw, 150px)); cursor: default; max-height: calc(100vh - clamp(150px, 20vh, 260px)); max-height: calc(100dvh - clamp(150px, 20dvh, 260px)); width: auto; height: auto; object-fit: contain; }
 .lb span { font-size: 0.72rem; color: var(--muted); }
 .cap.muted { color: var(--muted); }
@@ -241,7 +241,7 @@ footer { margin-top: clamp(64px, 9vw, 130px); padding-block: 0 clamp(28px, 4vw, 
 
 /* blurred, grainy backdrop while the index is open */
 .top { position: relative; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.78'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.2'/></svg>"); background-size: 220px 220px; }
+body::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.78'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.2'/></svg>"); background-size: 220px 220px; }
 body.ixopen::before { opacity: 1; }
 body.ixopen .top { z-index: 35; background: transparent; }
 @media (prefers-reduced-motion: reduce) { body::before { transition: none; } }
@@ -270,7 +270,7 @@ body.ixopen .top { z-index: 35; background: transparent; }
 .pen[data-pen="green"] span { filter: grayscale(1) brightness(1.15) sepia(1) hue-rotate(95deg) saturate(9) brightness(1.15); display: inline-block; }
 .pen[aria-pressed="true"] { transform: scale(1.25) rotate(0deg); }
 .pen:hover { transform: scale(1.15) rotate(-4deg); }
-.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 25l1.5-6L19 4.5a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3L9 23.5z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.5 19l4.5 4.5' stroke='black' stroke-width='1.6'/></svg>") 3 25, crosshair; }
+.board canvas { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 25l1.5-6L19 4.5a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3L9 23.5z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.5 19l4.5 4.5' stroke='black' stroke-width='1.6'/></svg>") 3 25, crosshair; }
 
 
 /* overview: small grid, images sit exactly in it */
@@ -430,7 +430,7 @@ footer, .vcopy { font-weight: 500; }
 .card .am2 .w { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.14em; }
 /* 18.11.: on the computer the drawing surface covers the whole contact page; menu, colours, e-mail and button stay on top */
 @media (min-width: 701px) {
-  .wrap.ctp .card .board canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+  .wrap.ctp .card .board canvas { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
   .wrap.ctp .top, .wrap.ctp .card .addr, .wrap.ctp footer, .wrap.ctp .pal { position: relative; z-index: 2; }
   body.ixopen .wrap.ctp .top { z-index: 35; } /* menu bar stays sharp above the blur while the index is open */
   .wrap.ctp .pal { position: absolute; }
@@ -967,7 +967,7 @@ html.home .hsp .top > span:first-child a, html.home .hsp .top > span:first-child
   html.home #hb .hb-ix a { grid-template-columns: calc(2.519em + 2 * var(--gut)) auto !important; }
   html.home #hb .hb-ab section { grid-template-columns: calc(6.066em + 2 * var(--gut)) 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: calc(6.221em + 2 * var(--gut)) 1fr !important; } }
 /* 16.12. 14:07: weiter unten auf der Seite fährt der Inhalt des Kastens von oben herein (beide nur beim Klick), der ganze Hintergrund wird unscharf */
-#hbv { position: fixed; inset: 0; z-index: 39; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+#hbv { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 39; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
 html.hbfix #hbv { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
 html.hbfix { overflow: hidden; }
 html.home.hbfix:not(.akhp) #hb { position: fixed !important; top: 0 !important; height: 100vh !important; height: 100dvh !important; z-index: 40 !important; background: transparent !important; transition: none !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: hbDown 0.5s cubic-bezier(.3,.6,.2,1) both; }
@@ -1000,13 +1000,53 @@ html.hbcl, html.hbcl * { cursor: none !important; }
 @media (min-width: 701px) { html body .akho .akhp { padding-top: var(--mg, 28px) !important; } .akho .akbz { flex-basis: 48px; } } /* kleine Fenster: weniger Mindestlücke, damit der Text unten seinen Rand behält */
 /* 24.12.: Index über dem unscharfen Hintergrund: links ohne Vorstellungssatz und E-Mail (ganz oben im schwarzen Kasten bleiben sie) */
 html.hbfix #hb.hix .hbl { opacity: 0 !important; visibility: hidden !important; }
+/* 24.12.: Tablets, Touch-Laptops und niedrige Fenster */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, #hb, #hbv, .akbz { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.lat #hb.hix, html.lat #hb.hab, html.lat.hbfix #hb, html.lat #hbv, html.lat .akho .akbz { cursor: pointer; } /* Safari auf dem iPad meldet Tippen auf freie Flächen nur mit diesem Zeiger */
+html.lat #bkc, html.lat #ht, html.lat #ixq { display: none !important; } /* „close“, Projekttitel und Vorschau am Mauszeiger nur mit Maus */
+html.lat .hsp .top .nav > * { position: relative; } html.lat .hsp .top .nav > *::after { content: ""; position: absolute; top: -14px; right: -10px; bottom: -14px; left: -10px; } /* größere Tippflächen, unsichtbar */
+html.lat #hb .hb-ix { pointer-events: none; } html.lat #hb.hix .hb-ix a { pointer-events: auto; } html.lat #hb .hb-ix a { width: -webkit-max-content; width: max-content; padding-right: 12px; } /* nur die Zeile selbst ist der Link, Tippen daneben schließt */
+html.lat #hb .hbclose::after { content: ""; position: absolute; top: -14px; right: -14px; bottom: -14px; left: -14px; }
+html.lat .akho .akbp .akbk { position: relative; } html.lat .akho .akbp .akbk::after { content: ""; position: absolute; top: -12px; right: -24px; bottom: -14px; left: -24px; } html.lat .akho.pdfon .akbp .akbk::after { top: -2px; bottom: -2px; }
+@supports (height: 100dvh) { @media (min-width: 701px) { .akho .akhp { height: calc(100dvh + 2px) !important; } } } /* sichtbare Höhe ohne Browserleiste, sonst liegt „close“ darunter */
+/* Text länger als der Bildschirm: „close“ bleibt unten stehen, der Text scrollt darunter durch */
+@media (min-width: 701px) { .akho .akhp > .akbp:last-child { position: -webkit-sticky; position: sticky; bottom: 0; z-index: 2; background: #fff; box-shadow: 0 14px 0 #fff, 0 28px 0 #fff, 0 42px 0 #fff, 0 56px 0 #fff, 0 70px 0 #fff; } }
+/* Tablet hochkant: Überschriften im Lebenslauf (education …) über statt neben den Einträgen, damit die Beschreibungen nicht in eine schmale Spalte gequetscht werden */
+@media (min-width: 701px) and (max-width: 900px) { html.home #hb .hb-ab section { grid-template-columns: 1fr !important; } html.home #hb .hb-ab section > h2, html.home #hb .hb-ab section > :not(h2) { grid-column: 1; grid-row: auto; } }
 </style>
 <script>
-function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - (window.hbPx || window.innerHeight / 2)) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; b.querySelector('.hb-ab').style.top = y;
+/* 24.12.: womit wird gerade bedient? Nicht die Fähigkeiten des Geräts zählen (iPad mit Trackpad, Laptop mit Touchscreen), sondern die letzte echte Eingabe.
+   Tablets schicken beim Tippen erst ein künstliches „Hover“ und dann den Klick: #about ging dadurch auf und sofort wieder zu. */
+var laIn = window.matchMedia && matchMedia('(hover: hover)').matches ? 'mouse' : 'touch';
+function laMouse() { return laIn === 'mouse'; }
+function laSet(v) { laIn = v; document.documentElement.classList.toggle('lat', v === 'touch'); }
+laSet(laIn);
+(function () {
+  function pt(e) { var v = !e.pointerType || e.pointerType === 'mouse' ? 'mouse' : 'touch'; if (v !== laIn) laSet(v); }
+  if (window.PointerEvent) ['pointerdown', 'pointermove', 'pointerover'].forEach(function (n) { window.addEventListener(n, pt, { capture: true, passive: true }); });
+  /* Tippen auf Menü, close, Index und Projekte löst direkt genau einen Klick aus – ohne künstliches Hover davor */
+  var S = '.hsp .top a, .hsp .top button, #hb .hbclose, #hb a[data-hbix], .vg .vc[href], .akho .akbk, .akho a[data-pdf]', d = null;
+  window.addEventListener('touchstart', function (e) {
+    laSet('touch'); d = null; if (e.touches.length !== 1) return;
+    var a = e.target.closest && e.target.closest(S), t = e.touches[0]; if (a) d = { a: a, x: t.clientX, y: t.clientY, t: Date.now(), s: window.scrollY };
+  }, { capture: true, passive: true });
+  window.addEventListener('touchmove', function (e) { if (d && (e.touches.length !== 1 || Math.abs(e.touches[0].clientX - d.x) > 10 || Math.abs(e.touches[0].clientY - d.y) > 10)) d = null; }, { capture: true, passive: true });
+  window.addEventListener('touchcancel', function () { d = null; }, true);
+  window.addEventListener('touchend', function (e) {
+    var q = d; d = null; if (!q || e.touches.length || !e.cancelable || Date.now() - q.t > 600 || Math.abs(window.scrollY - q.s) > 2 || !document.documentElement.contains(q.a)) return;
+    e.preventDefault(); q.a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window, detail: 1, clientX: q.x, clientY: q.y }));
+  }, { capture: true, passive: false });
+})();
+function hbAlign(jetzt) { var b = document.getElementById('hb'); if (!b) return; if (jetzt !== true && (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - (window.hbPx || window.innerHeight / 2)) > 1)) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; b.querySelector('.hb-ab').style.top = y; hbMax();
   /* 24.12.: letzte Zeile des Index auf der Unterkante des Vorstellungssatzes; in sehr niedrigen Fenstern bleibt er unter der Menüzeile */
   var ix = b.querySelector('.hb-ix'), p = b.querySelectorAll('.hbi'), r0 = b.querySelector('.hbr').getBoundingClientRect().top, m = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]');
   var yi = p[p.length - 1].getBoundingClientRect().bottom - r0 - ix.offsetHeight; if (m) yi = Math.max(yi, m.offsetHeight + (parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingBottom) || 28) + 10);
   ix.style.top = yi + 'px'; }
+function hbMax() { /* 24.12.: Lebenslauf endet am unteren Rand des Bildschirms und lässt sich bis zur letzten Zeile scrollen */
+  var b = document.getElementById('hb'), l = b && b.querySelector('.hb-ab'); if (!l) return;
+  l.style.maxHeight = Math.max(120, window.innerHeight - (parseFloat(l.style.top) || 0) - (parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingBottom) || 0)) + 'px';
+}
 function hbLine() { /* 24.12.: Vorstellungssatz in eine Zeile: Buchstaben rücken nur so weit zusammen wie nötig, höchstens 0,035 em; reicht das nicht, bleibt er normal zweizeilig */
   var l = document.querySelectorAll('#hb .hbi'), t = l[l.length - 1]; if (!t) return;
   t.style.whiteSpace = 'nowrap'; t.style.letterSpacing = '0px';
@@ -1018,7 +1058,7 @@ function hbLine() { /* 24.12.: Vorstellungssatz in eine Zeile: Buchstaben rücke
 function hbHigh() { /* 24.12.: Kasten so hoch, dass der Index von „#index“ denselben Abstand hat wie zur Unterkante (gemessen an den Buchstaben: Grundlinie bis Oberkante Schrift bzw. Grundlinie bis Kastenrand) */
   var b = document.getElementById('hb'), top = document.querySelector('.hsp .top:not(.dim):not(.blk)'), m = top && top.querySelector('[data-index]'), ix = b && b.querySelector('.hb-ix'); if (!m || !ix) return;
   function base(el) { var q = document.createElement('span'); q.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.appendChild(q); var y = q.getBoundingClientRect().bottom; q.remove(); return y; }
-  var off = getComputedStyle(top).position === 'fixed' ? 0 : window.scrollY, mb = m.getBoundingClientRect().bottom + off, tb = base(m.querySelector('.w') || m) + off;
+  var off = getComputedStyle(top).position === 'fixed' ? -top.getBoundingClientRect().top /* bei offenem Projekt ist die Menüleiste nach oben weggeschoben */ : window.scrollY, mb = m.getBoundingClientRect().bottom + off, tb = base(m.querySelector('.w') || m) + off;
   var l = b.querySelector('.hbl').getBoundingClientRect(), p = b.querySelectorAll('.hbi'), it = ix.querySelector('.it .w') || ix.querySelector('.it'), li = ix.querySelector('li').getBoundingClientRect();
   var bo = base(it) - li.top, cap = bo - parseFloat(getComputedStyle(it).fontSize) * 0.727, D = l.bottom - p[p.length - 1].getBoundingClientRect().bottom, g = D + li.height - bo;
   var h = Math.round(Math.max(tb + g - cap + ix.offsetHeight + D, mb + 10 + l.bottom - p[0].getBoundingClientRect().top)); /* in schmalen Fenstern höher, damit der lange Text bei about unter die Menüzeile passt */
@@ -1746,6 +1786,7 @@ window.addEventListener('load', function () { hbAlign(); });
     e.preventDefault(); e.stopPropagation(); var b = document.getElementById('hb'); hbUnfix(true); if (b) hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' });
   }, true);
   function dimHover(e, on) {
+    if (on && !laMouse()) return;
     var a = e.target.closest && e.target.closest('.hsp .top:not(.dim):not(.blk) a, .hsp .top:not(.dim):not(.blk) button'); if (!a) return;
     var t = a.closest('.top'), i = Array.prototype.indexOf.call(t.querySelectorAll('a, button'), a);
     a.classList.toggle('hvo', on);
@@ -1923,15 +1964,15 @@ window.addEventListener('load', function () { hbAlign(); });
   window.addEventListener('hashchange', function () { closeLb(true); });
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t.closest && t.closest('[data-index]')) ixSet(window.matchMedia('(hover: hover)').matches ? true : !indexOpen);
+    if (t.closest && t.closest('[data-index]')) ixSet(laMouse() ? true : !indexOpen);
     else if (t.closest && t.closest('[data-ixlink]')) ixSet(false);
   });
   window.addEventListener('hashchange', function () { indexOpen = false; document.body.classList.remove('ixopen'); });
   var ixT = 0;
   document.addEventListener('mouseover', function (e) {
     var t = e.target;
-    if (!t || !t.closest || !window.matchMedia('(hover: hover)').matches && !indexOpen) return;
-    if (!indexOpen) { if (t.closest('[data-index]') && window.matchMedia('(hover: hover)').matches) ixSet(true); return; }
+    if (!t || !t.closest || !laMouse() && !indexOpen) return;
+    if (!indexOpen) { if (t.closest('[data-index]') && laMouse()) ixSet(true); return; }
     if (t.closest('.ix, [data-index]')) { clearTimeout(ixT); return; }
     clearTimeout(ixT); ixT = setTimeout(function () { ixSet(false); }, 120);
   });
@@ -1988,7 +2029,7 @@ window.addEventListener('load', function () { hbAlign(); });
       if (id === on) return;
       on = id;
       if (id && covers[id] && indexOpen) show(a, covers[id]); else bx.classList.remove('on');
-      if (a && indexOpen && window.matchMedia('(hover: hover)').matches) showH(a); else hideH();
+      if (a && indexOpen && laMouse()) showH(a); else hideH();
     });
     window.addEventListener('scroll', function () { on = null; bx.classList.remove('on'); hideH(); }, { passive: true });
     document.addEventListener('scroll', function () { on = null; bx.classList.remove('on'); hideH(); }, { passive: true, capture: true });
@@ -2189,7 +2230,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function hbPop(k) {
     var b = document.getElementById('hb'), r = document.documentElement; if (!b) return;
     if (hbFixed() && !r.classList.contains('hbout')) { if (hbCur(b) === k) hbUnfix(); else { hbOpen(b, k); b.scrollTop = 0; } return; }
-    if (hbCur(b) === k && b.getBoundingClientRect().bottom > 120 && !(k === 'ix' && window.matchMedia('(hover: hover)').matches)) { hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); return; } /* oben im Kasten offen: normal schließen */
+    if (hbCur(b) === k && b.getBoundingClientRect().bottom > 120 && !(k === 'ix' && laMouse())) { hbOpen(b, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); return; } /* oben im Kasten offen: normal schließen */
     clearTimeout(hbOutT); r.classList.remove('hbout');
     var v = document.querySelector('.vg'), t0 = v.getBoundingClientRect().top; v.style.transition = 'none';
     b.classList.remove('hix', 'hab'); hbFit(b); r.classList.add('hbfix'); hbOpen(b, k); b.scrollTop = 0;
@@ -2203,8 +2244,9 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest || !document.documentElement.classList.contains('home') || document.querySelector('.akho:not(.out)')) return;
     var m = t.closest('.hsp .top [data-index]') ? 'ix' : t.closest('.hsp .top a[href="#about"]') ? 'ab' : '';
-    if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); if (window.matchMedia('(hover: hover)').matches) { if (!ba._lock) hbOpen(ba, 'ab'); return; } hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* ganz oben: am Computer öffnet about schon beim Hovern (Klick lässt es offen), am Handy per Tippen */
-    if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); if (hbFixed() && !document.documentElement.classList.contains('hbout') && hbCur(document.getElementById('hb')) === m && window.matchMedia('(hover: hover)').matches) return; /* schon beim Hovern geöffnet: Klick lässt es offen */ hbPop(m); } return; }
+    if (m === 'ab' && !hbFixed() && !hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); var ba = document.getElementById('hb'); if (laMouse()) { if (!ba._lock) hbOpen(ba, 'ab'); return; } hbOpen(ba, hbCur(ba) === 'ab' ? '' : 'ab'); return; } /* ganz oben: am Computer öffnet about schon beim Hovern (Klick lässt es offen), am Handy per Tippen */
+    if (m) { if (hbFixed() || hbAway()) { e.preventDefault(); e.stopImmediatePropagation(); if (hbFixed() && !document.documentElement.classList.contains('hbout') && hbCur(document.getElementById('hb')) === m && laMouse()) return; /* schon beim Hovern geöffnet: Klick lässt es offen */ hbPop(m); return; } }
+    if (m === 'ix' && !laMouse()) { e.preventDefault(); e.stopImmediatePropagation(); var bi = document.getElementById('hb'); hbOpen(bi, hbCur(bi) === 'ix' ? '' : 'ix'); return; }
     if (!hbFixed()) return;
     if (t.closest('#hb a[data-hbix]')) { hbFromFix = true; hbUnfix(true); return; }
     if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
@@ -2226,11 +2268,12 @@ window.addEventListener('load', function () { hbAlign(); });
     ['touchend', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function (e) { touch = e.touches.length > 0; later(); }, { passive: true }); });
   })();
   function hbCheck(e) {
+    if (!laMouse()) return; /* 24.12.: Tippen ist kein Hovern */
     var bf = document.getElementById('hb'); if (!bf || document.querySelector('.akho')) return;
     /* 24.12.: auch mitten auf der Seite öffnen #index und #about direkt beim Hovern (Ludwig; vorher nur Klick). Offen bleiben sie bis close, Klick auf die freie Fläche oder Escape */
     var wd = e.target.closest ? (e.target.closest('.hsp .top [data-index]') ? 'ix' : e.target.closest('.hsp .top a[href="#about"]') ? 'ab' : '') : '';
     if (!wd) hbShut = false; /* nach dem Schließen erst wieder öffnen, wenn die Maus das Wort verlassen hat */
-    if (wd && !hbShut && splitWide() && (hbFixed() || hbAway()) && window.matchMedia('(hover: hover)').matches) {
+    if (wd && !hbShut && splitWide() && (hbFixed() || hbAway()) && laMouse()) {
       if (hbCur(bf) === wd && (hbFixed() && !document.documentElement.classList.contains('hbout') || !hbFixed() && bf.getBoundingClientRect().bottom > 120)) { clearTimeout(bf._t); return; }
       hbPop(wd); return;
     }
@@ -2323,6 +2366,8 @@ window.addEventListener('load', function () { hbAlign(); });
     if (im) { var gg = parseFloat(getComputedStyle(bx).paddingLeft) || 0; bx.style.height = Math.round((bx.clientWidth - 2 * gg) * im.getAttribute('height') / im.getAttribute('width') + 2 * gg) + 'px'; }
     akhAlign(); barY();
   });
+  window.addEventListener('resize', function () { var b = document.getElementById('hb'); if (b && hbCur(b)) { hbFit(b); hbAlign(true); } akhSoon(); });
+  function akhSoon() { if (!document.querySelector('.akho')) return; [60, 200, 450, 800].forEach(function (ms) { setTimeout(function () { akhAlign(); barY(); }, ms); }); } /* offenes Projekt: die Startseite darunter verschiebt sich beim Drehen noch kurz, danach wieder genau auf die Kachel stellen */ /* 24.12.: Tablet gedreht, während index oder about offen ist */
   window.addEventListener('pageshow', function () { akhAlign(); barY(); });
   function akhPlace() { /* Startbild genau über seiner Kachel auf der Startseite (die darunter liegen bleibt) */
     var o = document.querySelector('.akho'); if (!o) return;
@@ -2359,6 +2404,7 @@ window.addEventListener('load', function () { hbAlign(); });
       return { left: left, top: top, w: Math.max(40, right - left), h: Math.max(40, bottom - top) };
     }
     document.addEventListener('mouseover', function (e) {
+      if (!laMouse()) return;
       var b = document.getElementById('hb');
       if (!splitWide() || !document.documentElement.classList.contains('home') || !b || !b.classList.contains('hix')) { if (!(e.target.closest && e.target.closest('.hsp .top [data-index], #hb'))) clear(); return; }
       var a = e.target.closest && e.target.closest('#hb a[data-hbix]'); if (!a) return;
@@ -2396,9 +2442,10 @@ window.addEventListener('load', function () { hbAlign(); });
     var c = null, R = document.documentElement;
     function free(t, x, y) { /* 24.12.: freie Fläche bei offenem index/about: im Kasten oben oder überall, wenn der Hintergrund unscharf ist */
       var b = document.getElementById('hb'); if (!b || !t || !t.closest || !splitWide() || !R.classList.contains('home') || !hbCur(b) || R.classList.contains('hbout') || document.querySelector('.akho:not(.out)')) return false;
-      return !t.closest('a, button, p, li, .item, h2') && (hbFixed() || !!t.closest('#hb, .hsp .top') && (hbCur(b) === 'ab' || hbZone(b, x, y, 'ix')));
+      return !t.closest('a, button, p, li, .item, h2') && (hbFixed() || !!t.closest('#hb, .hsp .top') && (hbCur(b) === 'ab' || !laMouse() || hbZone(b, x, y, 'ix')));
     }
     function show(t, x, y) {
+      if (!laMouse()) { hide(); return; }
       var z = t && t.closest && t.closest('.akho .akbz'), f = !z && free(t, x, y);
       if (!c) { c = document.createElement('div'); c.id = 'bkc'; c.innerHTML = words('close'); document.body.appendChild(c); }
       R.classList.toggle('hbcl', f); c.classList.toggle('wh', f); c.classList.toggle('on', !!(z || f));
@@ -2474,6 +2521,7 @@ window.addEventListener('load', function () { hbAlign(); });
   function x(f) { if (!xh[f]) xh[f] = m('100px ' + f, 'x').actualBoundingBoxAscent; return xh[f]; }
   function off(w) { w.classList.remove('sf'); }
   function tick() {
+    if (!laMouse()) { act.forEach(off); act = []; return; } /* 24.12.: kein hängengebliebener Hover nach dem Tippen */
     n++;
     var c = [].slice.call(document.querySelectorAll(':hover > .w, a:hover .w, button:hover .w, :focus-visible .w, .hv .w, #ixh.on .w, h1:hover .w, h2:hover .w')).filter(function (w, i, a) { var l = w.querySelector('.l'); return a.indexOf(w) === i && l && !w.closest('#ht, #bkc') && (w.closest('.akho h1') || getComputedStyle(l).animationName === 'lrot'); });
     act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;

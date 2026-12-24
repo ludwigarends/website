@@ -159,7 +159,7 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 .lbx { position: absolute; top: 50%; transform: translateY(-50%); font-size: clamp(1.3rem, 2.2vw, 2.1rem); line-height: 1; padding: 12px; color: var(--fg); cursor: pointer; }
 .lbx.prev { left: max(8px, env(safe-area-inset-left, 0px)); }
 .lbx.next { right: max(8px, env(safe-area-inset-right, 0px)); }
-.lb { position: fixed; inset: 0; z-index: 50; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.lb { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
 .lb img { box-shadow: 0 6px 40px rgba(0,0,0,.28); background: var(--bg); max-width: calc(100% - clamp(64px, 10vw, 150px)); cursor: default; max-height: calc(100vh - clamp(150px, 20vh, 260px)); max-height: calc(100dvh - clamp(150px, 20dvh, 260px)); width: auto; height: auto; object-fit: contain; }
 .lb span { font-size: 0.72rem; color: var(--muted); }
 .cap.muted { color: var(--muted); }
@@ -241,7 +241,7 @@ footer { margin-top: clamp(64px, 9vw, 130px); padding-block: 0 clamp(28px, 4vw, 
 
 /* blurred, grainy backdrop while the index is open */
 .top { position: relative; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.78'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.2'/></svg>"); background-size: 220px 220px; }
+body::before { content: ""; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; pointer-events: none; opacity: 0; transition: opacity 0.45s ease; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.78'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.2'/></svg>"); background-size: 220px 220px; }
 body.ixopen::before { opacity: 1; }
 body.ixopen .top { z-index: 35; background: transparent; }
 @media (prefers-reduced-motion: reduce) { body::before { transition: none; } }
@@ -270,7 +270,7 @@ body.ixopen .top { z-index: 35; background: transparent; }
 .pen[data-pen="green"] span { filter: grayscale(1) brightness(1.15) sepia(1) hue-rotate(95deg) saturate(9) brightness(1.15); display: inline-block; }
 .pen[aria-pressed="true"] { transform: scale(1.25) rotate(0deg); }
 .pen:hover { transform: scale(1.15) rotate(-4deg); }
-.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 25l1.5-6L19 4.5a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3L9 23.5z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.5 19l4.5 4.5' stroke='black' stroke-width='1.6'/></svg>") 3 25, crosshair; }
+.board canvas { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'><path d='M3 25l1.5-6L19 4.5a2.1 2.1 0 013 0l1.5 1.5a2.1 2.1 0 010 3L9 23.5z' fill='white' stroke='black' stroke-width='1.6' stroke-linejoin='round'/><path d='M4.5 19l4.5 4.5' stroke='black' stroke-width='1.6'/></svg>") 3 25, crosshair; }
 
 
 /* overview: small grid, images sit exactly in it */
@@ -430,7 +430,7 @@ footer, .vcopy { font-weight: 500; }
 .card .am2 .w { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.14em; }
 /* 18.11.: on the computer the drawing surface covers the whole contact page; menu, colours, e-mail and button stay on top */
 @media (min-width: 1px) {
-  .wrap.ctp .card .board canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; }
+  .wrap.ctp .card .board canvas { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
   .wrap.ctp .top, .wrap.ctp .card .addr, .wrap.ctp footer, .wrap.ctp .pal { position: relative; z-index: 2; }
   body.ixopen .wrap.ctp .top { z-index: 35; } /* menu bar stays sharp above the blur while the index is open */
   .wrap.ctp .pal { position: absolute; }
@@ -966,7 +966,7 @@ html.home .hsp .top > span:first-child a, html.home .hsp .top > span:first-child
   html.home #hb .hb-ix a { grid-template-columns: calc(2.519em + 2 * var(--gut)) auto !important; }
   html.home #hb .hb-ab section { grid-template-columns: calc(6.066em + 2 * var(--gut)) 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: calc(6.221em + 2 * var(--gut)) 1fr !important; } }
 /* 16.12. 14:07: weiter unten auf der Seite fährt der Inhalt des Kastens von oben herein (beide nur beim Klick), der ganze Hintergrund wird unscharf */
-#hbv { position: fixed; inset: 0; z-index: 39; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
+#hbv { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 39; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transition: opacity 0.35s ease, visibility 0s 0.35s; }
 html.hbfix #hbv { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
 html.hbfix { overflow: hidden; }
 html.home.hbfix:not(.akhp) #hb { position: fixed !important; top: 0 !important; height: 100vh !important; height: 100dvh !important; z-index: 40 !important; background: transparent !important; transition: none !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; animation: hbDown 0.5s cubic-bezier(.3,.6,.2,1) both; }
@@ -989,7 +989,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 html.home .hsp .top, html.home .hsp .top * { font-size: var(--ms) !important; line-height: 1.2 !important; white-space: nowrap; }
 html.home .hsp .top { display: flex !important; justify-content: space-between !important; align-items: baseline; padding: var(--mg) var(--gut) 0 !important; box-sizing: border-box; }
 html.home .hsp .top .nav { display: flex; width: auto !important; gap: 0.85em !important; flex-wrap: nowrap !important; }
-html.home .hsp .top .nav > * { position: relative; } html.home .hsp .top .nav > *::after { content: ""; position: absolute; inset: -14px -7px; } /* größere Tippfläche */
+html.home .hsp .top .nav > * { position: relative; } html.home .hsp .top .nav > *::after { content: ""; position: absolute; top: -14px; right: -7px; bottom: -14px; left: -7px; } /* größere Tippfläche */
 html.home .hsp .top.blk, html.home .hsp .top.dim { display: none !important; }
 /* Startseite: Bilder untereinander, im selben Hochformat wie die Kacheln am Computer (4:5) */
 html.home .vg { grid-template-columns: 1fr !important; }
@@ -1005,7 +1005,7 @@ html.home #hb .hb-ix { top: var(--ixt, 58px) !important; left: 0 !important; rig
 html.home #hb .hb-ix a { grid-template-columns: 4.5em auto; padding: 2.5px 0; -webkit-touch-callout: none; }
 html.home #hb .hb-ab { top: var(--hb) !important; left: var(--gut) !important; right: var(--gut) !important; max-height: none !important; overflow: visible !important; padding-top: var(--mg); }
 html.home #hb .hb-ab section { grid-template-columns: 7em 1fr !important; } html.home #hb .hb-ab .item { grid-template-columns: 7em 1fr !important; }
-html.home #hb .hbclose { top: auto !important; bottom: var(--mg) !important; right: var(--gut) !important; font-size: var(--ms) !important; line-height: 1.2 !important; } html.home #hb .hbclose::after { content: ""; position: absolute; inset: -14px; }
+html.home #hb .hbclose { top: auto !important; bottom: var(--mg) !important; right: var(--gut) !important; font-size: var(--ms) !important; line-height: 1.2 !important; } html.home #hb .hbclose::after { content: ""; position: absolute; top: -14px; right: -14px; bottom: -14px; left: -14px; }
 /* Projekt: liegt wie am Computer als Ebene über der Startseite. Reihenfolge: Titelbild, Textfläche, Bilder, close */
 .akho { display: flex !important; flex-direction: column; align-items: stretch !important; -webkit-overflow-scrolling: touch; }
 .akho > *, .akho .akhc > *, .akho .akhg > * { flex: none; }
@@ -1017,7 +1017,7 @@ html body .akho .akhp { position: relative; top: auto; height: auto !important; 
 html body .akho .akhp, html body .akho .akhp *, html body .akho .akend, html body .akho .akend *, html body .akho .mg .mq * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
 .akho .akl2, .akho .akt2 .akb + .aq { margin-top: 1.2em !important; } .akho .akb p { margin-bottom: 1.2em !important; } .akho .akt2 { margin-bottom: 1.2em !important; } .akho .akt2 .akb p:last-child { margin-bottom: 0 !important; }
 html body .akho.akh-l .akbp, html body .akho.akh-r .akbp, html body .akho.akh-l .akbp *, html body .akho.akh-r .akbp * { text-align: left !important; }
-.akho .akbp .akbk, .akho .akend .akbk { position: relative; color: #000 !important; } .akho .akbp .akbk::after, .akho .akend .akbk::after { content: ""; position: absolute; inset: -11px -24px -11px -14px; } .akho.pdfon .akbp .akbk::after, .akho.pdfon .akend .akbk::after { inset: -3px -24px -3px -14px; }
+.akho .akbp .akbk, .akho .akend .akbk { position: relative; color: #000 !important; } .akho .akbp .akbk::after, .akho .akend .akbk::after { content: ""; position: absolute; top: -11px; right: -24px; bottom: -11px; left: -14px; } .akho.pdfon .akbp .akbk::after, .akho.pdfon .akend .akbk::after { top: -3px; right: -24px; bottom: -3px; left: -14px; }
 .akho .akend { background: #fff; color: #000; padding: 9px var(--mg) calc(var(--mg) * 2 + env(safe-area-inset-bottom, 0px)); position: relative; z-index: 2; } .akho .akend > p { margin: 0; }
 .akho .mg .fi.vh, .akho .mg .fi.vh img { height: calc(var(--tile) - 2 * var(--gg)) !important; }
 .akho .mg .mq { padding: 21px 7px !important; }
@@ -1061,7 +1061,7 @@ html.akhp { overflow: visible !important; overflow-x: clip !important; }
 html.akhp, html.akhp body { background: #fff !important; }
 html.akhp .vg, html.akhp #hb, html.akhp .hsp .top, html.akhp #hbv { display: none !important; }
 html.home .akho { position: relative !important; left: auto; right: auto; width: 100vw; margin-left: calc(50% - 50vw); top: 0 !important; bottom: auto !important; padding-top: 0; min-height: 100vh; min-height: 100lvh; overflow: visible !important; background: #fff; animation: none; transition: none; }
-#hbv { position: absolute; inset: auto 0 auto 0; top: calc(var(--hy, 0px) - 200px); height: calc(100vh + 400px); height: calc(100lvh + 400px); }
+#hbv { position: absolute; top: auto; right: 0; bottom: auto; left: 0; top: calc(var(--hy, 0px) - 200px); height: calc(100vh + 400px); height: calc(100lvh + 400px); }
 html.home.hbfix:not(.akhp) #hb { position: absolute !important; top: calc(var(--hy, 0px) + env(safe-area-inset-top, 0px)) !important; }
 /* 24.12.: Index am Handy über dem unscharfen Hintergrund: nur die Liste, ohne Vorstellungssatz, E-Mail und close (zu per Tippen auf #index oder daneben); ganz oben im Kasten steht er über dem Satz */
 html.hbfix #hb.hix .hbl, #hb.hix .hbclose { opacity: 0 !important; visibility: hidden !important; }
