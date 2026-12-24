@@ -58,15 +58,6 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
   transition: background-size 0.34s cubic-bezier(0.3, 0.6, 0.3, 1) calc(var(--i, 0) * 70ms), color 0.1s calc(var(--i, 0) * 70ms);
   animation: vib 0.28s linear infinite; animation-delay: calc(var(--i, 0) * 70ms + 80ms);
 }
-@keyframes vib {
-  0% { transform: translate(0, 0) rotate(0) skewX(-15deg); }
-  16% { transform: translate(0.03em, -0.018em) rotate(0.25deg) skewX(-15deg); }
-  33% { transform: translate(-0.025em, 0.02em) rotate(-0.3deg) skewX(-15deg); }
-  50% { transform: translate(0.02em, 0.025em) rotate(0.2deg) skewX(-15deg); }
-  66% { transform: translate(-0.03em, -0.015em) rotate(-0.25deg) skewX(-15deg); }
-  83% { transform: translate(0.015em, -0.025em) rotate(0.3deg) skewX(-15deg); }
-  100% { transform: translate(0, 0) rotate(0) skewX(-15deg); }
-}
 @keyframes vibc {
   0% { transform: translate(0, 0) rotate(0); }
   16% { transform: translate(0.6px, -0.4px) rotate(0.05deg); }
@@ -512,15 +503,6 @@ a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about
 }
 .vc[href="#museum-for-abstract-art"] .cap { mix-blend-mode: normal; }
 .vc[href="#museum-for-abstract-art"]:hover .cap .w, .vc[href="#museum-for-abstract-art"]:focus-visible .cap .w { color: #2b2e31 !important; -webkit-text-fill-color: #2b2e31; }
-@keyframes vib {
-  0% { transform: translate(0, 0) rotate(0) skewX(-15deg); }
-  16% { transform: translate(0.042em, -0.025em) rotate(0.35deg) skewX(-15deg); }
-  33% { transform: translate(-0.035em, 0.028em) rotate(-0.42deg) skewX(-15deg); }
-  50% { transform: translate(0.028em, 0.035em) rotate(0.28deg) skewX(-15deg); }
-  66% { transform: translate(-0.042em, -0.021em) rotate(-0.35deg) skewX(-15deg); }
-  83% { transform: translate(0.021em, -0.035em) rotate(0.42deg) skewX(-15deg); }
-  100% { transform: translate(0, 0) rotate(0) skewX(-15deg); }
-}
 @media (max-width: 700px) { .card { grid-template-columns: 1fr; } .card .am { position: static; max-width: none; width: auto; padding: 0 20px 14px; } .card .board { min-height: 300px; border-right: 0; border-bottom: 0; } .card .addr { padding: 20px; padding-bottom: 28px; } }
 
 .card .ln.ta { display: block; }
@@ -540,7 +522,7 @@ svg.ar.u { height: 0.886em; vertical-align: -0.22em; }
 #ht { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9998; mix-blend-mode: difference; color: #fff; font-size: 18px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; will-change: transform; }
 #ht.on { opacity: 1; }
 /* 30.11.: Hover überall zusätzlich 15° schräg (normale Inter verzerrt wie in InDesign, kein Italic-Schnitt), das Zittern bleibt */
-a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, #ixc .w, #ixh .w, .hsp .top.dim .hv .w, .hsp .top.blk .hv .w, .hv .w { transform: skewX(-15deg); }
+a:hover .w, a:focus-visible .w, button:hover .w, button:focus-visible .w, .about h2:hover .w, .pinfo h1:hover .w, #ixc .w, #ixh .w, .hsp .top.dim .hv .w, .hsp .top.blk .hv .w, .hv .w { }
 
 html.htc #cur { opacity: 0 !important; }
 /* 30.11.: auf der Startseite am Computer keine Umschaltung en/de (auf den anderen Seiten und am Handy bleibt sie) */
@@ -593,7 +575,7 @@ html.curon, html.curon *:not(canvas):not(input):not(textarea) { cursor: url("dat
 /* 03.12.: Hover: jeder Buchstabe dreht sich beim Zittern etwas um sich selbst (Versuch); Fallen/Hochgehen wieder entfernt */
 .w .l { display: inline-block; transform-origin: 50% 55%; }
 a:hover .w .l, a:focus-visible .w .l, button:hover .w .l, button:focus-visible .w .l, .about h2:hover .w .l, .pinfo h1:hover .w .l, .hsp .top.blk .hv .w .l, #ixh.on .w .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
-@keyframes lrot { 0% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(var(--y, 0.05em)) rotate(var(--r, 6deg)); } 75% { transform: translateY(calc(var(--y, 0.05em) * -1)) rotate(calc(var(--r, 6deg) * -1)); } 100% { transform: translateY(0) rotate(0deg); } } /* 03.12.: dazu abwechselnd ganz leicht hoch und runter */
+
 @media (prefers-reduced-motion: reduce) { .w .l { animation: none !important; } }
 .ctbox { position: fixed; z-index: 2; pointer-events: auto; background: transparent; } /* 03.12.: Fläche um die Menüleiste der Kontaktseite, über dem Zeichenblatt, unter den Links */
 .ulh, .ulh * { text-decoration-line: none !important; }
@@ -783,7 +765,7 @@ html.dk .akm, .akm { color: #000; background: #fff; }
   html.htc .vg .vc, html.htc .vg .vc * { cursor: none !important; }
   #bkc { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.35; white-space: nowrap; opacity: 0; transform: translate(-50%, -50%); }
   #bkc.on { opacity: 1; }
-  #bkc .w { transform: skewX(-15deg); } #bkc .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
+  #bkc .w { } #bkc .l { animation: lrot 0.36s linear infinite; animation-delay: calc(var(--j, 0) * -90ms); }
   .akho.akh-r .akhp { grid-column: 1; text-align: right; }
   @keyframes akhFade { from { opacity: 0; } to { opacity: 1; } }
   .akho h1, .akho .aks, .akho .akl2, .akho .akb p, .akho .aq blockquote, .akho .aq cite, .akho .akbk { font-size: 16px; font-weight: 500; line-height: 1.35; margin: 0; }
@@ -1008,6 +990,16 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 .w.sf { transform: none !important; white-space: nowrap; }
 .w.sf .l { opacity: 0 !important; }
 .w.sf::before { content: attr(data-t); display: inline-block; width: 0; overflow: visible; white-space: pre; line-height: 0; font-family: var(--ff) !important; font-size: var(--fz); font-weight: 400 !important; font-style: normal; letter-spacing: 0; text-decoration: inherit; transform-origin: 0 50%; transform: scaleX(var(--sx)); }
+/* 24.12.: langer Text im Kasten erscheint erst, wenn about offen ist (Platz bleibt frei, damit Satz und E-Mail nicht springen) */
+#hb .hbt { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
+#hb.hab .hbt { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+/* 24.12.: Kopfzeile der Projektseiten (Titel, Jahr) in Großbuchstaben */
+.akho h1 { text-transform: uppercase !important; } .akho h1 * { text-transform: inherit !important; }
+/* 24.12.: „close“ am Mauszeiger auch bei offenem index und about */
+#bkc.wh, #bkc.wh * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.hbcl, html.hbcl * { cursor: none !important; }
+/* 24.12.: Abstand über dem Projekttitel fest = Seitenrand; hing vorher von der Scrollposition der Startseite ab und konnte 0 oder viel zu groß werden */
+@media (min-width: 701px) { html body .akho .akhp { padding-top: var(--mg, 28px) !important; } .akho .akbz { flex-basis: 48px; } } /* kleine Fenster: weniger Mindestlücke, damit der Text unten seinen Rand behält */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1155,7 +1147,7 @@ window.addEventListener('load', function () { hbAlign(); });
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/ludwig.arends@t-online.de';
   var ABOUT = {
     text: {
-      en: 'Hi, I\'m Ludwig Arends (*2002). I\'m currently based in Berlin, where I\'m doing my Master\'s in Architecture at the Technische Universität Berlin.</p><p class="lead">In a world that is becoming ever more complex, more technical and more destructive, I see the architect\'s task as asking whether intervention is needed at all, and how much, to make spaces fit for their intended purpose. When dealing with the existing building stock, I don\'t want to start from demolition. I\'d rather respond in a resource-conserving way with low-tech approaches and, ideally, with as light a touch as possible. For me, this minimally invasive approach applies not only to built solutions but also to a practice of care in how spaces are used and maintained. In recent years, nature and its systems have become a growing source of inspiration for me.</p><p class="lead">This site is meant as an interactive portfolio rather than a corporate office website.',
+      en: 'I\'m Ludwig (*2002), currently based in Berlin, where I\'m doing my Master\'s in Architecture at Technische Universität Berlin.</p><p class="lead">In a world that is becoming ever more complex, more technical and more destructive, I see the architect\'s task as asking whether intervention is needed at all, and how much, to make spaces fit for their intended purpose. When dealing with the existing building stock, I don\'t want to start from demolition. I\'d rather respond in a resource-conserving way with low-tech approaches and, ideally, with as light a touch as possible. For me, this minimally invasive approach applies not only to built solutions but also to a practice of care in how spaces are used and maintained. In recent years, nature and its systems have become a growing source of inspiration for me.</p><p class="lead">This site is meant as an interactive portfolio rather than a corporate office website.',
       de: 'Hi, ich bin Ludwig Arends (*2002). Ich lebe derzeit in Berlin, wo ich meinen Master in Architektur an der Technischen Universität Berlin mache.</p><p class="lead">In einer Welt, die immer komplexer, technischer und zerstörerischer wird, sehe ich die Aufgabe eines Architekten darin zu fragen, ob und wie viel Eingriff überhaupt nötig ist, um Räume für ihren gewünschten Zweck tauglich zu machen. Im Umgang mit dem Gebäudebestand möchte ich nicht vom Abriss ausgehen. Stattdessen möchte ich ressourcenschonend mit Low-Tech-Ansätzen reagieren und im besten Fall so behutsam wie möglich eingreifen. Diesen minimalinvasiven Ansatz verstehe ich nicht nur in baulichen Lösungen, sondern auch in einer Praxis der Sorge (Care) darum, wie Räume genutzt und gepflegt werden. In den letzten Jahren ist die Natur mit ihren Systemen für mich zu einer wachsenden Inspirationsquelle geworden.</p><p class="lead">Diese Seite ist mehr als interaktives Portfolio gedacht als eine Website eines Architekturbüros.'
     },
     mail: 'ludwig.arends@t-online.de',
@@ -1747,7 +1739,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var route = idx > -1 ? 'project' : (id === 'about' ? 'about' : id === 'contact' ? 'contact' : (id === 'press-release' || id === 'dab-blatt') ? 'press' : 'portfolio');
     var active = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-fk') : null;
     document.documentElement.lang = lang;
-    document.documentElement.classList.add('noanim'); var akh = route === 'project' && splitWide(); document.documentElement.classList.toggle('home', route === 'portfolio' || akh); /* 15.12. Test 3: Projekt liegt über der Startseite */ setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
+    document.documentElement.classList.add('noanim'); var akh = route === 'project' && splitWide(); try { history.scrollRestoration = akh ? 'manual' : 'auto'; } catch (x) {} /* 24.12.: sonst verschiebt der Browser beim Neuladen die Seite unter dem Projekt */ document.documentElement.classList.toggle('home', route === 'portfolio' || akh); /* 15.12. Test 3: Projekt liegt über der Startseite */ setTimeout(function () { document.documentElement.classList.remove('noanim'); }, 120); /* 23.11.: Menüleiste springt beim Seitenwechsel ohne Animation auf ihre Größe */
     document.documentElement.classList.toggle('dk', route !== 'portfolio' && !(route === 'project' && splitWide()) && lang === 'de' && !(!splitWide() && (route === 'project' || route === 'about' || route === 'contact')));  /* 13.12. online: am Computer wie bisher (deutsch dunkel), am Handy hell */ /* 07.12. Test: neue Projektseite bleibt weiß; 13.12.: auch am Handy, am Handy auch about und contact weiß */ /* 19.11.: deutsche Seite dunkel, englische Seite weiß */
     if (splitWide()) { /* 15.12.: Startseite bleibt beim Öffnen/Schließen eines Projekts stehen (nicht neu aufbauen) – kein Aufploppen */
       var ov0 = document.querySelector('.akho'), vg0 = document.querySelector('.wrap.hsp .vg');
@@ -2138,7 +2130,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var cv = '<div class="hbx hb-ab">' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)).replace(/isbn [\d-]+/, '<span class="nb">$&</span>') + '</div>';
     var ct = '<div class="hbx hb-ct"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></div>';
     var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*/, ''); ip[0] = ip[0].replace(/\)\. I'm currently based in/, '), currently based in'); var intro = [ip[1], ip[0]].join('</p><p class="hbi">'); /* 15.12.: Absätze getauscht, ohne „Hi,“ */ /* 15.12.: ohne den letzten Satz „This site is meant as …“ */
-    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
+    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi hbt">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
   }
   function hbSet(m) {
     hbMode = m; var b = document.getElementById('hb'); if (!b) return;
@@ -2275,13 +2267,23 @@ window.addEventListener('load', function () { hbAlign(); });
     pics.forEach(function (x) { x.loading = 'eager'; });
     Promise.all(pics.map(function (x) { return x.decode ? x.decode().catch(function () {}) : 0; })).then(go); setTimeout(go, 120);
   }
+  function akhAlign() { /* Startseite unter dem offenen Projekt genau auf dessen Kachel stellen */
+    var o = document.querySelector('.akho:not(.out)'), tile = o && document.querySelector('.vg .vc[href="#' + o.getAttribute('data-id') + '"]'); if (!tile) return;
+    var t = tile.getBoundingClientRect().top; if (Math.abs(t) > 1) window.scrollTo({ top: window.scrollY + t, behavior: 'instant' });
+  }
+  window.addEventListener('resize', function () { /* 24.12.: Fenstergröße geändert: Kachel und Höhe des Titelbilds neu anpassen */
+    var bx = document.querySelector('.akho:not(.out) .akhcv.zf'), im = bx && bx.querySelector('.im');
+    if (im) { var gg = parseFloat(getComputedStyle(bx).paddingLeft) || 0; bx.style.height = Math.round((bx.clientWidth - 2 * gg) * im.getAttribute('height') / im.getAttribute('width') + 2 * gg) + 'px'; }
+    akhAlign(); barY();
+  });
+  window.addEventListener('pageshow', function () { akhAlign(); barY(); });
   function akhPlace() { /* Startbild genau über seiner Kachel auf der Startseite (die darunter liegen bleibt) */
     var o = document.querySelector('.akho'); if (!o) return;
     var tile = document.querySelector('.vg .vc[href="#' + o.getAttribute('data-id') + '"]'), sp = o.querySelector('.akhs');
     var hb = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 0)); if (!tile) return;
     hb = document.querySelector('.vg').getBoundingClientRect().top > 0 ? 0 : 0; /* Ebene beginnt ganz oben */
     var t = tile.getBoundingClientRect().top;
-    if (hbFromFix || t > window.innerHeight - 40 || t + tile.offsetHeight < hb + 40) { hbFromFix = false; window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
+    if (hbFromFix || Math.abs(t) > 1) { hbFromFix = false; akhAlign(); t = tile.getBoundingClientRect().top; } /* 24.12.: Startseite immer genau zur Kachel springen, auch von ganz oben über den Index und beim direkten Laden */
     var d = t - hb;
     if (d >= 0) { sp.style.height = d + 'px'; o.scrollTop = 0; } else { sp.style.height = '0px'; o.scrollTop = -d; }
     o.addEventListener('scroll', barY, { passive: true }); barY(); rtZoom();
@@ -2344,14 +2346,27 @@ window.addEventListener('load', function () { hbAlign(); });
     window.addEventListener('hashchange', function () { setTimeout(check, 50); });
   })();
   (function () { /* 15.12.: Mauszeiger wird unter dem Text zum Wort „back“ */
-    var c = null;
-    document.addEventListener('mousemove', function (e) {
-      var z = e.target.closest && e.target.closest('.akho .akbz');
-      if (!c) { c = document.createElement('div'); c.id = 'bkc'; document.body.appendChild(c); }
-      if (z) { var t = 'close'; /* 15.12.: close statt back */ if (c.getAttribute('data-t') !== t) { c.innerHTML = words(t); c.setAttribute('data-t', t); } c.style.left = e.clientX + 'px'; c.style.top = e.clientY + 'px'; c.classList.add('on'); }
-      else c.classList.remove('on');
-    }, { passive: true });
-    window.addEventListener('hashchange', function () { if (c) c.classList.remove('on'); });
+    var c = null, R = document.documentElement;
+    function free(t, x, y) { /* 24.12.: freie Fläche bei offenem index/about: im Kasten oben oder überall, wenn der Hintergrund unscharf ist */
+      var b = document.getElementById('hb'); if (!b || !t || !t.closest || !splitWide() || !R.classList.contains('home') || !hbCur(b) || R.classList.contains('hbout') || document.querySelector('.akho:not(.out)')) return false;
+      return !t.closest('a, button, p, li, .item, h2') && (hbFixed() || !!t.closest('#hb, .hsp .top') && (hbCur(b) === 'ab' || hbZone(b, x, y, 'ix')));
+    }
+    function show(t, x, y) {
+      var z = t && t.closest && t.closest('.akho .akbz'), f = !z && free(t, x, y);
+      if (!c) { c = document.createElement('div'); c.id = 'bkc'; c.innerHTML = words('close'); document.body.appendChild(c); }
+      R.classList.toggle('hbcl', f); c.classList.toggle('wh', f); c.classList.toggle('on', !!(z || f));
+      if (z || f) { c.style.left = x + 'px'; c.style.top = y + 'px'; }
+    }
+    function hide() { if (c) c.classList.remove('on'); R.classList.remove('hbcl'); }
+    document.addEventListener('mousemove', function (e) { show(e.target, e.clientX, e.clientY); }, { passive: true });
+    document.addEventListener('click', function (e) { /* Klick auf die freie Fläche schließt; bei unscharfem Hintergrund schließt schon hbUnfix */
+      if (!hbFixed() && free(e.target, e.clientX, e.clientY)) { var b = document.getElementById('hb'); e.preventDefault(); b._lock = 1; hbOpen(b, ''); }
+      hide();
+    });
+    window.addEventListener('click', function () { setTimeout(function () { var b = document.getElementById('hb'); if (!b || !hbCur(b) || R.classList.contains('hbout')) hide(); }, 0); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    R.addEventListener('mouseleave', hide);
+    window.addEventListener('hashchange', hide);
   })();
   document.addEventListener('click', function (e) { /* 15.12.: Klick irgendwo auf die Textseite schließt das Projekt (Links im Text funktionieren weiter) */
     var pnl = e.target.closest && e.target.closest('.akho .akbz'); if (!pnl) return; /* 15.12.: nur die freie Fläche unter dem Text führt zurück, Klick auf den Text tut nichts */
@@ -2414,7 +2429,7 @@ window.addEventListener('load', function () { hbAlign(); });
     act.forEach(function (w) { if (c.indexOf(w) < 0) off(w); }); act = c;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches && n % 1e9 > 1) n = 1;
     c.forEach(function (w, k) {
-      var t = w.textContent, f = FF[(n + k * 2) % FF.length]; if (!document.fonts.check('40px ' + f)) { document.fonts.load('40px ' + f); return; }
+      var up = getComputedStyle(w).textTransform === 'uppercase', t = up ? w.textContent.toUpperCase() : w.textContent, f = FF[(n + k * 2) % FF.length]; if (!document.fonts.check('40px ' + f)) { document.fonts.load('40px ' + f); return; }
       var cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), ix = m('500 100px ' + cs.fontFamily, 'x').actualBoundingBoxAscent;
       var z = fs * ix / x(f), b = w.offsetWidth ? [].reduce.call(w.querySelectorAll('.l'), function (s, l) { return s + parseFloat(getComputedStyle(l).width) || s + l.getBoundingClientRect().width; }, 0) : 0, mw = m(z + 'px ' + f, t).width; if (!b || !mw) return;
       w.setAttribute('data-t', t); w.style.setProperty('--ff', f); w.style.setProperty('--fz', z + 'px'); w.style.setProperty('--sx', b / mw); w.classList.add('sf');
@@ -2436,6 +2451,7 @@ window.addEventListener('load', function () { hbAlign(); });
       fetch(location.pathname, { cache: 'reload' }).then(function () { location.reload(); });
     }).catch(function () {});
   }
+  look(); /* 24.12.: sofort prüfen, nicht erst wenn alle Bilder geladen sind */
   window.addEventListener('pageshow', look); document.addEventListener('visibilitychange', look);
 })();
 </script>
