@@ -981,7 +981,7 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 /* ===== 16.12.2026: HANDY-FASSUNG =====
    mobile.html ist die Computer-Fassung (index.html); die Breiten-Abfragen sind so umgestellt, dass am Handy dieselben Regeln gelten.
    Ab hier steht nur, was am Handy anders ist: was am Computer nebeneinander steht, steht hier untereinander. */
-:root { --mg: 14px !important; --gut: 14px !important; --gg: 7px !important; --hb: var(--hbm, 50svh) !important; --ts: 11.5px; --tl: 1.2; --ms: min(18px, calc((100vw - 28px) / 20.3)); --tile: 125vw; }
+:root { --mg: 14px !important; --gut: 14px !important; --gg: 7px !important; --hb: var(--hbm, 50svh) !important; --ts: 12.5px; --tl: 1.2; --ms: min(18px, calc((100vw - 28px) / 20.3)); --tile: 125vw; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { overflow-x: clip; }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -1063,6 +1063,9 @@ html.akhp .vg, html.akhp #hb, html.akhp .hsp .top, html.akhp #hbv { display: non
 html.home .akho { position: relative !important; left: auto; right: auto; width: 100vw; margin-left: calc(50% - 50vw); top: 0 !important; bottom: auto !important; padding-top: 0; min-height: 100vh; min-height: 100lvh; overflow: visible !important; background: #fff; animation: none; transition: none; }
 #hbv { position: absolute; inset: auto 0 auto 0; top: calc(var(--hy, 0px) - 200px); height: calc(100vh + 400px); height: calc(100lvh + 400px); }
 html.home.hbfix:not(.akhp) #hb { position: absolute !important; top: calc(var(--hy, 0px) + env(safe-area-inset-top, 0px)) !important; }
+/* 24.12.: offener Index am Handy: nur die Liste, ohne Vorstellungssatz, E-Mail und close (zu per Tippen auf #index oder daneben) */
+#hb.hix .hbl, #hb.hix .hbclose { opacity: 0 !important; visibility: hidden !important; }
+#hb.hab { --hb: var(--hba, var(--hbm, 50svh)); }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -2217,9 +2220,9 @@ window.addEventListener('load', function () { hbAlign(); });
   function hbKind(t) { if (!t.closest) return ''; if (t.closest('.hsp .top [data-index]') || t.closest('#hb .hb-ix')) return 'ix'; if (t.closest('.hsp .top a[href="#about"]') || t.closest('#hb .hb-ab')) return 'ab'; return ''; }
   function hbCur(b) { return b.classList.contains('hix') ? 'ix' : b.classList.contains('hab') ? 'ab' : ''; }
   function hbZone(b, x, y, k) { if (k === 'ab') { var m = hbMenu('ab'), ix = hbMenu('ix'); return !!m && x >= Math.min(ix ? ix.getBoundingClientRect().left : 1e9, b.querySelector('.hb-ab').getBoundingClientRect().left) - 10 && y >= 0 && y <= b.getBoundingClientRect().bottom; } /* about offen: ganze rechte Hälfte bis zum close-Knopf hält offen */ var l = b.querySelector(k === 'ix' ? '.hb-ix' : '.hb-ab'), i = hbMenu(k); if (!l || !i) return false; var r = l.getBoundingClientRect(), q = i.getBoundingClientRect(); return x >= Math.min(r.left, q.left) - 10 && y <= r.bottom + 10 && y >= 0; }
-  function hbFit(b) { if (hbFixed()) { b.style.height = ''; document.documentElement.style.removeProperty('--hbh'); document.documentElement.style.setProperty('--hct', (barH() + (b.classList.contains('hab') ? b.querySelector('.hb-ab').offsetHeight + 4 : 0)) + 'px'); return; } /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
+  function hbFit(b) { if (hbFixed()) { b.style.height = ''; document.documentElement.style.removeProperty('--hbh'); document.documentElement.style.setProperty('--hct', (barA(b) + (b.classList.contains('hab') ? b.querySelector('.hb-ab').offsetHeight + 4 : 0)) + 'px'); return; } /* Handy: Kasten wächst beim Lebenslauf so weit, dass alles untereinander hineinpasst (mindestens bildschirmhoch) */
     var l = b.querySelector('.hb-ab'), r = document.documentElement.style; if (!b.classList.contains('hab') || !l) { b.style.height = ''; r.removeProperty('--hbh'); return; }
-    var h = Math.ceil(Math.max(window.innerHeight, barH() + l.offsetHeight + b.querySelector('.hbclose').offsetHeight + 28)); b.style.height = h + 'px'; r.setProperty('--hbh', h + 'px');
+    var h = Math.ceil(Math.max(window.innerHeight, barA(b) + l.offsetHeight + b.querySelector('.hbclose').offsetHeight + 28)); b.style.height = h + 'px'; r.setProperty('--hbh', h + 'px');
   }
   function hbOpen(b, k) { clearTimeout(b._t); if (hbCur(b) === k) return; b.classList.remove('hix', 'hab'); if (k) { hbAlign(); b.classList.add('h' + k); } hbFit(b); }
   function hbLater(b) { clearTimeout(b._t); b._t = setTimeout(function () { hbOpen(b, ''); }, 150); }
@@ -2283,11 +2286,13 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('#hb .hbclose'); if (!c) return; e.preventDefault(); var b = document.getElementById('hb'); b._lock = 1; hbOpen(b, ''); });
   /* Handy: Tippen statt Hover, siehe unten */
   
+  function barA(b) { return b.classList.contains('hab') ? parseFloat(document.documentElement.style.getPropertyValue('--hba')) || barH() : barH(); }
   function hbSize() { 
     var b = document.getElementById('hb'), t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), x = b && b.querySelector('.hb-ix'), m = b && b.querySelector('.hbi'), e = b && b.querySelector('.hbm'); if (!t || !x || !m || !e) return;
     var ixt = Math.round(t.offsetHeight + 22), eb = e.getBoundingClientRect().bottom, th = eb - m.getBoundingClientRect().top, is = b.querySelectorAll('.hbi'), ti = eb - is[is.length - 1].getBoundingClientRect().top, r = document.documentElement.style;
     var pr = document.createElement('div'); pr.style.cssText = 'position:absolute;visibility:hidden;height:50vh;height:50svh'; document.body.appendChild(pr); var half = pr.offsetHeight; pr.remove();
-    var h = Math.ceil(Math.max(half, ixt + x.offsetHeight + 12 + ti + 14, ixt + th + 14)); /* 24.12.: halbe Bildschirmhöhe (Ludwig); nur wenn Index, Satz und E-Mail sonst übereinander lägen, etwas höher */
+    var h = Math.ceil(Math.max(half, ixt + x.offsetHeight + 14, ixt + ti + 14)); /* 24.12.: halbe Bildschirmhöhe (Ludwig); nur wenn der Index nicht hineinpasst, etwas höher */
+    r.setProperty('--hba', Math.ceil(Math.max(h, ixt + th + 14)) + 'px'); /* about offen: so hoch, dass der lange Text unter das Menü passt */
     r.setProperty('--ixt', ixt + 'px'); if (r.getPropertyValue('--hbm') !== h + 'px') { r.setProperty('--hbm', h + 'px'); barH.v = 0; } hbFit(b);
   }
   window.addEventListener('resize', hbSize); window.addEventListener('load', hbSize); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbSize);
