@@ -2185,6 +2185,21 @@ window.addEventListener('load', function () { hbAlign(); });
     if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbFixed()) hbUnfix(); });
+  (function () { /* 24.12.: about oben offen und ganz aus dem Bild gescrollt → Kasten klappt unsichtbar zu; beim Hochscrollen hat er wieder seine normale Größe */
+    var T = 0, touch = false;
+    function fold() {
+      var b = document.getElementById('hb'), v = document.querySelector('.vg'), r = document.documentElement;
+      if (touch || !b || !v || !b.classList.contains('hab') || hbFixed() || r.classList.contains('akhp') || b.getBoundingClientRect().bottom > 0) return;
+      r.style.overflowAnchor = 'none'; v.style.transition = 'none'; b.style.setProperty('transition', 'none', 'important');
+      var t0 = v.getBoundingClientRect().top; b._lock = 0; hbOpen(b, '');
+      var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: 'instant' });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { r.style.overflowAnchor = ''; v.style.transition = ''; b.style.removeProperty('transition'); }); });
+    }
+    function later() { clearTimeout(T); T = setTimeout(fold, 150); } /* erst wenn das Scrollen steht, sonst ruckelt es */
+    window.addEventListener('scroll', later, { passive: true });
+    document.addEventListener('touchstart', function () { touch = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function (e) { touch = e.touches.length > 0; later(); }, { passive: true }); });
+  })();
   function hbCheck(e) {
     var bf = document.getElementById('hb'); if (!bf || document.querySelector('.akho')) return;
     if (hbFixed()) return; /* 16.12. 14:17: weiter unten öffnen #index und #about nur beim Klick, Hover = nur wackeln */
@@ -2358,7 +2373,9 @@ window.addEventListener('load', function () { hbAlign(); });
       if (z || f) { c.style.left = x + 'px'; c.style.top = y + 'px'; }
     }
     function hide() { if (c) c.classList.remove('on'); R.classList.remove('hbcl'); }
-    document.addEventListener('mousemove', function (e) { show(e.target, e.clientX, e.clientY); }, { passive: true });
+    var mx = -1, my = -1;
+    document.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; show(e.target, mx, my); }, { passive: true });
+    window.addEventListener('scroll', function () { if (c && c.classList.contains('on') && mx >= 0) show(document.elementFromPoint(mx, my), mx, my); }, { passive: true }); /* Kasten unter dem Mauszeiger weggescrollt: kein „close“ mehr */
     document.addEventListener('click', function (e) { /* Klick auf die freie Fläche schließt; bei unscharfem Hintergrund schließt schon hbUnfix */
       if (!hbFixed() && free(e.target, e.clientX, e.clientY)) { var b = document.getElementById('hb'); e.preventDefault(); b._lock = 1; hbOpen(b, ''); }
       hide();

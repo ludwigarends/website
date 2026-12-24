@@ -981,7 +981,7 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 /* ===== 16.12.2026: HANDY-FASSUNG =====
    mobile.html ist die Computer-Fassung (index.html); die Breiten-Abfragen sind so umgestellt, dass am Handy dieselben Regeln gelten.
    Ab hier steht nur, was am Handy anders ist: was am Computer nebeneinander steht, steht hier untereinander. */
-:root { --mg: 14px !important; --gut: 14px !important; --gg: 7px !important; --hb: var(--hbm, 515px) !important; --ts: 11.5px; --tl: 1.2; --ms: min(18px, calc((100vw - 28px) / 20.3)); --tile: 125vw; }
+:root { --mg: 14px !important; --gut: 14px !important; --gg: 7px !important; --hb: var(--hbm, 50svh) !important; --ts: 11.5px; --tl: 1.2; --ms: min(18px, calc((100vw - 28px) / 20.3)); --tile: 125vw; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { overflow-x: clip; }
 a, button { -webkit-tap-highlight-color: transparent; }
@@ -1057,6 +1057,14 @@ html body .akho .akhp { padding-top: 33px !important; } /* 16.12. 14:09: mehr We
 #hb.hab .hbt { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
 /* 24.12.: Kopfzeile der Projektseiten (Titel, Jahr) in Großbuchstaben */
 .akho h1 { text-transform: uppercase !important; } .akho h1 * { text-transform: inherit !important; }
+/* 24.12.: Safari (iOS 26) färbt seine Leisten nach Ebenen, die fest am Bildschirmrand kleben, und behält die Farbe auch nach dem Schließen (weißer/schwarzer Kasten oben oder unten).
+   Deshalb gibt es am Handy keine festen farbigen Ebenen mehr: ein Projekt ist eine normale Seite und scrollt mit dem Dokument, die Unschärfe hängt am Dokument. Nicht wieder auf position: fixed stellen. */
+html.akhp { overflow: visible !important; overflow-x: clip !important; }
+html.akhp, html.akhp body { background: #fff !important; }
+html.akhp .vg, html.akhp #hb, html.akhp .hsp .top, html.akhp #hbv { display: none !important; }
+html.home .akho { position: relative !important; left: auto; right: auto; width: 100vw; margin-left: calc(50% - 50vw); top: 0 !important; bottom: auto !important; padding-top: 0; min-height: 100vh; min-height: 100lvh; overflow: visible !important; background: #fff; animation: none; transition: none; }
+#hbv { position: absolute; inset: auto 0 auto 0; top: calc(var(--hy, 0px) - 200px); height: calc(100vh + 400px); height: calc(100lvh + 400px); }
+html.home.hbfix:not(.akhp) #hb { position: absolute !important; top: calc(var(--hy, 0px) + env(safe-area-inset-top, 0px)) !important; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1802,13 +1810,13 @@ window.addEventListener('load', function () { hbAlign(); });
     if (splitWide()) { /* 15.12.: Startseite bleibt beim Öffnen/Schließen eines Projekts stehen (nicht neu aufbauen) – kein Aufploppen */
       var ov0 = document.querySelector('.akho'), vg0 = document.querySelector('.wrap.hsp .vg');
       if (akh && vg0 && !ov0) {
-        document.documentElement.classList.remove('splp'); document.documentElement.classList.add('akhp');
+        hbUnfix(true); hbOpen(document.getElementById('hb'), ''); document.documentElement.classList.remove('splp'); document.documentElement.classList.add('akhp');
         vg0.parentNode.insertAdjacentHTML('beforeend', homeSplit(idx));
         document.title = P[idx].t + ' – ludwig arends'; akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
       }
       if (route === 'portfolio' && ov0 && vg0) {
-        ov0.classList.add('out'); setTimeout(function () { if (ov0.parentNode) ov0.parentNode.removeChild(ov0); }, 320);
-        document.documentElement.classList.remove('akhp'); document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; barY(); return;
+        var hid = ov0.getAttribute('data-id'); ov0.parentNode.removeChild(ov0);
+        document.documentElement.classList.remove('akhp'); hbSize(); var tl0 = document.querySelector('.vg .vc[href="#' + hid + '"]'); if (tl0) window.scrollTo({ top: window.scrollY + tl0.getBoundingClientRect().top, behavior: 'instant' }); /* 24.12.: zurück genau zur Kachel */ document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; barY(); return;
       }
     }
     var oldTop = document.querySelector('.top:not(.dim):not(.blk)'), oldFs = oldTop ? getComputedStyle(oldTop).fontSize : null;
@@ -2229,7 +2237,7 @@ window.addEventListener('load', function () { hbAlign(); });
     clearTimeout(hbOutT); r.classList.remove('hbout');
     var v = document.querySelector('.vg'), t0 = v.getBoundingClientRect().top; v.style.transition = 'none';
     b.classList.remove('hix', 'hab'); hbFit(b); r.classList.add('hbfix'); hbOpen(b, k); b.scrollTop = 0;
-    var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); requestAnimationFrame(function () { v.style.transition = ''; });
+    var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy(0, d); r.style.setProperty('--hy', window.scrollY + 'px'); requestAnimationFrame(function () { v.style.transition = ''; });
   }
   function hbUnfix(now) {
     var b = document.getElementById('hb'), r = document.documentElement; if (!hbFixed()) return; clearTimeout(hbOutT);
@@ -2246,6 +2254,21 @@ window.addEventListener('load', function () { hbAlign(); });
     if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbFixed()) hbUnfix(); });
+  (function () { /* 24.12.: about oben offen und ganz aus dem Bild gescrollt → Kasten klappt unsichtbar zu; beim Hochscrollen hat er wieder seine normale Größe */
+    var T = 0, touch = false;
+    function fold() {
+      var b = document.getElementById('hb'), v = document.querySelector('.vg'), r = document.documentElement;
+      if (touch || !b || !v || !b.classList.contains('hab') || hbFixed() || r.classList.contains('akhp') || b.getBoundingClientRect().bottom > 0) return;
+      r.style.overflowAnchor = 'none'; v.style.transition = 'none'; b.style.setProperty('transition', 'none', 'important');
+      var t0 = v.getBoundingClientRect().top; b._lock = 0; hbOpen(b, '');
+      var d = v.getBoundingClientRect().top - t0; if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: 'instant' });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { r.style.overflowAnchor = ''; v.style.transition = ''; b.style.removeProperty('transition'); }); });
+    }
+    function later() { clearTimeout(T); T = setTimeout(fold, 150); } /* erst wenn das Scrollen steht, sonst ruckelt es */
+    window.addEventListener('scroll', later, { passive: true });
+    document.addEventListener('touchstart', function () { touch = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function (e) { touch = e.touches.length > 0; later(); }, { passive: true }); });
+  })();
   function hbCheck(e) {
     var bf = document.getElementById('hb'); if (!bf || document.querySelector('.akho')) return;
     if (hbFixed()) return; /* 16.12. 14:17: weiter unten öffnen #index und #about nur beim Klick, Hover = nur wackeln */
@@ -2262,9 +2285,11 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('click', function (e) { var c = e.target.closest && e.target.closest('#hb .hbclose'); if (!c) return; e.preventDefault(); var b = document.getElementById('hb'); b._lock = 1; hbOpen(b, ''); });
   /* Handy: Tippen statt Hover, siehe unten */
   
-  function hbSize() { /* Kasten 515 px hoch; auf schmalen Handys so viel höher, dass Menü, Index und Text untereinander Platz haben */
+  function hbSize() { 
     var b = document.getElementById('hb'), t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), x = b && b.querySelector('.hb-ix'), m = b && b.querySelector('.hbi'), e = b && b.querySelector('.hbm'); if (!t || !x || !m || !e) return;
-    var ixt = Math.round(t.offsetHeight + 22), th = e.getBoundingClientRect().bottom - m.getBoundingClientRect().top, r = document.documentElement.style, h = Math.ceil(Math.max(515, ixt + x.offsetHeight + 20 + th + 14));
+    var ixt = Math.round(t.offsetHeight + 22), eb = e.getBoundingClientRect().bottom, th = eb - m.getBoundingClientRect().top, is = b.querySelectorAll('.hbi'), ti = eb - is[is.length - 1].getBoundingClientRect().top, r = document.documentElement.style;
+    var pr = document.createElement('div'); pr.style.cssText = 'position:absolute;visibility:hidden;height:50vh;height:50svh'; document.body.appendChild(pr); var half = pr.offsetHeight; pr.remove();
+    var h = Math.ceil(Math.max(half, ixt + x.offsetHeight + 12 + ti + 14, ixt + th + 14)); /* 24.12.: halbe Bildschirmhöhe (Ludwig); nur wenn Index, Satz und E-Mail sonst übereinander lägen, etwas höher */
     r.setProperty('--ixt', ixt + 'px'); if (r.getPropertyValue('--hbm') !== h + 'px') { r.setProperty('--hbm', h + 'px'); barH.v = 0; } hbFit(b);
   }
   window.addEventListener('resize', hbSize); window.addEventListener('load', hbSize); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbSize);
@@ -2295,12 +2320,12 @@ window.addEventListener('load', function () { hbAlign(); });
     var cur = g.getAttribute('data-pdf'), id = a.getAttribute('data-pdf');
     var v = g.querySelector('.akpdf'); if (!v) { v = document.createElement('div'); v.className = 'akpdf'; g.appendChild(v); }
     if (cur === id) { g.removeAttribute('data-pdf'); v.innerHTML = ''; o.classList.remove('pdfon'); } /* nochmal klicken: zurück zu den Bildern */
-    else { o._y = o.scrollTop; v.innerHTML = pdfPages(id); g.setAttribute('data-pdf', id); o.classList.add('pdfon'); o.scrollTop = Math.max(0, v.offsetTop); return; }
-    o.scrollTop = o._y || 0;
+    else { o._y = window.scrollY; v.innerHTML = pdfPages(id); g.setAttribute('data-pdf', id); o.classList.add('pdfon'); window.scrollTo({ top: Math.max(0, window.scrollY + v.getBoundingClientRect().top), behavior: 'instant' }); return; }
+    window.scrollTo({ top: o._y || 0, behavior: 'instant' });
   }, true);
   document.addEventListener('click', function (e) { /* 15.12. 23:53: „close pdf“ über „close“ – nur sichtbar, solange ein PDF offen ist; schließt nur das PDF */
     var a = e.target.closest && e.target.closest('.akho .akcp'); if (!a) return; e.preventDefault(); e.stopPropagation();
-    var o = a.closest('.akho'), g = o.querySelector('.akhg'), v = g && g.querySelector('.akpdf'); if (g) g.removeAttribute('data-pdf'); if (v) v.innerHTML = ''; o.classList.remove('pdfon'); o.scrollTop = o._y || 0;
+    var o = a.closest('.akho'), g = o.querySelector('.akhg'), v = g && g.querySelector('.akpdf'); if (g) g.removeAttribute('data-pdf'); if (v) v.innerHTML = ''; o.classList.remove('pdfon'); window.scrollTo({ top: o._y || 0, behavior: 'instant' });
   }, true);
   function homeSplit(i) {
     var p = P[i], HO = homeOrder(), side = HO.indexOf(p) % 2 === 0 ? 'l' : 'r';
@@ -2346,16 +2371,12 @@ window.addEventListener('load', function () { hbAlign(); });
     pics.forEach(function (x) { x.loading = 'eager'; });
     Promise.all(pics.map(function (x) { return x.decode ? x.decode().catch(function () {}) : 0; })).then(go); setTimeout(go, 120);
   }
-  function akhPlace() { /* Startbild genau über seiner Kachel auf der Startseite (die darunter liegen bleibt) */
-    var o = document.querySelector('.akho'); if (!o) return;
-    var tile = document.querySelector('.vg .vc[href="#' + o.getAttribute('data-id') + '"]'), sp = o.querySelector('.akhs');
-    var hb = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hb')) || 0)); if (!tile) return;
-    hb = document.querySelector('.vg').getBoundingClientRect().top > 0 ? 0 : 0; /* Ebene beginnt ganz oben */
-    var t = tile.getBoundingClientRect().top;
-    if (Math.abs(t) > 1) { hbFromFix = false; window.scrollTo(0, window.scrollY + t - hb); t = hb; } /* Kachel nicht zu sehen (z. B. über den Index geöffnet): Startseite zur Kachel bringen */
-    var d = t - hb;
-    if (d >= 0) { sp.style.height = d + 'px'; o.scrollTop = 0; } else { sp.style.height = '0px'; o.scrollTop = -d; }
-    o.addEventListener('scroll', barY, { passive: true }); barY(); rtZoom();
+  try { history.scrollRestoration = 'manual'; } catch (x) {} /* Projekt und Startseite sind verschieden lang: Safari soll nicht dazwischenspringen; beim Neuladen der Startseite selbst zurück */
+  window.addEventListener('pagehide', function () { try { sessionStorage.setItem('laY', document.documentElement.classList.contains('akhp') ? '' : String(window.scrollY)); } catch (x) {} });
+  window.addEventListener('load', function () { try { var n = performance.getEntriesByType('navigation')[0], y = +sessionStorage.getItem('laY'); if (n && n.type !== 'navigate' && y && window.scrollY < 5 && !document.documentElement.classList.contains('akhp')) window.scrollTo({ top: y, behavior: 'instant' }); } catch (x) {} });
+  function akhPlace() { /* 24.12.: Projekt ist am Handy eine normale Seite, beginnt also ganz oben */
+    if (!document.querySelector('.akho')) return;
+    window.scrollTo({ top: 0, behavior: 'instant' }); barY(); rtZoom();
   }
   function barY() { /* schwarze Menüzeile wandert beim Scrollen mit nach oben weg */
     var o = document.querySelector('.akho'), hb = document.documentElement; var h = parseFloat(getComputedStyle(hb).getPropertyValue('--hbpx')) || 0;
@@ -2402,7 +2423,7 @@ window.addEventListener('load', function () { hbAlign(); });
     function vids() { var o = document.querySelector('.akho'); return [].slice.call((o || document).querySelectorAll(o ? '.akho video' : '.mg video')); }
     function check() {
       var o = document.querySelector('.akho'), atEnd;
-      if (o) atEnd = o.scrollTop + o.clientHeight >= o.scrollHeight - 40;
+      if (o) atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
       else if (document.querySelector('.mg video')) atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
       else return;
       vids().forEach(function (v) {
