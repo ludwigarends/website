@@ -993,8 +993,8 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 /* 24.12.: langer Text im Kasten erscheint erst, wenn about offen ist (Platz bleibt frei, damit Satz und E-Mail nicht springen) */
 #hb .hbt { opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s; }
 #hb.hab .hbt { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
-/* 24.12.: Kopfzeile der Projektseiten (Titel, Jahr) in Großbuchstaben */
-.akho h1 { text-transform: uppercase !important; } .akho h1 * { text-transform: inherit !important; }
+/* 24.12.: Kopfzeile der Projektseiten komplett in Großbuchstaben: Titel, Jahr, Untertitel, Preis, Projektpartner, Ort */
+.akho .akt:not(.akt2) { text-transform: uppercase !important; } .akho .akt:not(.akt2) * { text-transform: inherit !important; }
 /* 24.12.: „close“ am Mauszeiger auch bei offenem index und about */
 #bkc.wh, #bkc.wh * { color: #fff !important; -webkit-text-fill-color: #fff !important; }
 html.hbcl, html.hbcl * { cursor: none !important; }
