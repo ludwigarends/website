@@ -1002,7 +1002,11 @@ html.hbcl, html.hbcl * { cursor: none !important; }
 html.hbfix #hb.hix .hbl { opacity: 0 !important; visibility: hidden !important; }
 </style>
 <script>
-function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
+function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; b.querySelector('.hb-ab').style.top = y;
+  /* 24.12.: letzte Zeile des Index auf der Unterkante des Vorstellungssatzes; in sehr niedrigen Fenstern bleibt er unter der Menüzeile */
+  var ix = b.querySelector('.hb-ix'), p = b.querySelectorAll('.hbi'), r0 = b.querySelector('.hbr').getBoundingClientRect().top, m = document.querySelector('.hsp .top:not(.dim):not(.blk) [data-index]');
+  var yi = p[p.length - 1].getBoundingClientRect().bottom - r0 - ix.offsetHeight; if (m) yi = Math.max(yi, m.offsetHeight + (parseFloat(getComputedStyle(b.querySelector('.hbr')).paddingBottom) || 28) + 10);
+  ix.style.top = yi + 'px'; }
 function hbLine() { /* 24.12.: Vorstellungssatz in eine Zeile: Buchstaben rücken nur so weit zusammen wie nötig, höchstens 0,035 em; reicht das nicht, bleibt er normal zweizeilig */
   var l = document.querySelectorAll('#hb .hbi'), t = l[l.length - 1]; if (!t) return;
   t.style.whiteSpace = 'nowrap'; t.style.letterSpacing = '0px';
