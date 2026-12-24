@@ -998,6 +998,8 @@ html.hbfix #hb .hbclose { opacity: 1; visibility: visible; } html.hbfix:not(.hbo
 html.hbcl, html.hbcl * { cursor: none !important; }
 /* 24.12.: Abstand über dem Projekttitel fest = Seitenrand; hing vorher von der Scrollposition der Startseite ab und konnte 0 oder viel zu groß werden */
 @media (min-width: 701px) { html body .akho .akhp { padding-top: var(--mg, 28px) !important; } .akho .akbz { flex-basis: 48px; } } /* kleine Fenster: weniger Mindestlücke, damit der Text unten seinen Rand behält */
+/* 24.12.: Index über dem unscharfen Hintergrund: links ohne Vorstellungssatz und E-Mail (ganz oben im schwarzen Kasten bleiben sie) */
+html.hbfix #hb.hix .hbl { opacity: 0 !important; visibility: hidden !important; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
