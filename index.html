@@ -1003,6 +1003,15 @@ html.hbfix #hb.hix .hbl { opacity: 0 !important; visibility: hidden !important; 
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
+function hbLine() { /* 24.12.: Vorstellungssatz in eine Zeile: Buchstaben rücken nur so weit zusammen wie nötig, höchstens 0,035 em; reicht das nicht, bleibt er normal zweizeilig */
+  var l = document.querySelectorAll('#hb .hbi'), t = l[l.length - 1]; if (!t) return;
+  t.style.whiteSpace = 'nowrap'; t.style.letterSpacing = '0px';
+  var r = document.createRange(); r.selectNodeContents(t);
+  var fs = parseFloat(getComputedStyle(t).fontSize), n = t.textContent.length, w = r.getBoundingClientRect().width, need = (w - t.clientWidth + 1) / n;
+  if (need <= 0) t.style.letterSpacing = ''; else if (need <= fs * 0.035) t.style.letterSpacing = (-need).toFixed(4) + 'px'; else { t.style.whiteSpace = ''; t.style.letterSpacing = ''; }
+  hbAlign();
+}
+window.addEventListener('resize', hbLine); window.addEventListener('load', hbLine); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbLine);
 window.addEventListener('resize', function () { hbAlign(); });
 document.addEventListener('transitionend', function (e) { if (e.target && e.target.id === 'hb' && e.propertyName === 'height') hbAlign(); });
 window.addEventListener('load', function () { hbAlign(); });
@@ -2429,7 +2438,8 @@ window.addEventListener('load', function () { hbAlign(); });
     window.addEventListener('resize', function () { var w = splitWide(); if (w !== was) { was = w; if (true) { /* 13.12.: bei jedem Wechsel Handy/Computer (vorher nur, wenn splp gesetzt oder breit) */ var id = (location.hash || '').slice(1), isP = P.some(function (q) { return q.id === id; }) || id === 'about' || id === 'contact'; if (isP) render(); /* 13.12.: about/contact beim Wechsel Handy/Computer neu aufbauen */ } } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.documentElement.classList.contains('splp') && !document.querySelector('.lb') && !indexOpen) location.hash = '#portfolio'; });
   })();
-  render();
+  window.addEventListener('hashchange', function () { hbLine(); });
+  render(); hbLine();
 })();
 </script>
 
