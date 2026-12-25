@@ -2196,7 +2196,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var cv = '<div class="hbx hb-ab">' + sec('education', rows(ABOUT.education)) + sec('experience', rows(ABOUT.experience)) + sec('awards', rows(ABOUT.awards)) + sec('exhibitions', rows(ABOUT.exhibitions)) + sec('publications', rows(ABOUT.publications)).replace(/isbn [\d-]+/, '<span class="nb">$&</span>') + '</div>';
     var ct = '<div class="hbx hb-ct"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></div>';
     var ip = ABOUT.text[lang].split('</p><p class="lead">').slice(0, 2); ip[0] = ip[0].replace(/^Hi,\s*/, ''); ip[0] = ip[0].replace(/\)\. I'm currently based in/, '), currently based in'); var intro = [ip[1], ip[0]].join('</p><p class="hbi">'); /* 15.12.: Absätze getauscht, ohne „Hi,“ */ /* 15.12.: ohne den letzten Satz „This site is meant as …“ */
-    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi hbt">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
+    return '<div id="hb" class="' + (hbMode ? 'm-' + hbMode : '') + '"><div class="hbl"><p class="hbi hbt">' + intro + '</p><p class="hbm"><a href="mailto:' + ABOUT.mail + '">' + words(ABOUT.mail) + '</a></p></div><div class="hbr">' + ix + cv + ct + '</div><button type="button" class="hbclose">' + words('#close') + '</button></div>'; /* 15.12.: großer close-Knopf rechts, wenn about offen ist */
   }
   function hbSet(m) {
     hbMode = m; var b = document.getElementById('hb'); if (!b) return;

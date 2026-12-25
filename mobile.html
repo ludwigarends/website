@@ -1067,7 +1067,7 @@ html.home.hbfix:not(.akhp) #hb { position: absolute !important; top: calc(var(--
 html.hbfix #hb.hix .hbl, #hb.hix .hbclose { opacity: 0 !important; visibility: hidden !important; }
 #hb.hab { --hb: var(--hba, var(--hbm, 50svh)); }
 /* 25.12.: Projektseiten von oben nach unten: Leiste (Adresse links, #close rechts, scrollt mit), Titelbild, kompletter Text, restliche Bilder, close (Ludwig) */
-.akho .akbar { order: 0; display: flex; justify-content: space-between; align-items: baseline; padding: calc(var(--mg) + env(safe-area-inset-top, 0px)) var(--gut) 33px; background: #fff; }
+.akho .akbar { order: 0; display: flex; justify-content: space-between; align-items: baseline; padding: var(--mg) var(--gut) 33px; /* Abstand für die Safari-Leiste kommt schon von html */ background: #fff; }
 html body .akho .akbar a, html body .akho .akbar a * { font-size: var(--ms); letter-spacing: -0.01em; line-height: 1.2; font-weight: 500; white-space: nowrap; text-decoration: none; color: #000 !important; -webkit-text-fill-color: #000 !important; }
 .akho .akbar a { position: relative; } .akho .akbar a::after { content: ""; position: absolute; top: -14px; right: -14px; bottom: -10px; left: -14px; } /* größere Tippfläche */
 .akho .akbar .l { animation: none !important; } /* kein hängen bleibender Serifen-Hover nach dem Tippen */
@@ -1079,6 +1079,14 @@ html body .akho .akbar a, html body .akho .akbar a * { font-size: var(--ms); let
 /* 25.12. 9:05: Startseite ohne schwarzen Balken unter dem letzten Bild: kein Abstand für die Safari-Leiste, und was darunter noch frei bleibt, hat die Farbe der unteren Bildkante (Skript „Seitenende“) */
 html.home:not(.akhp) { padding-bottom: 0 !important; }
 html.home.hend:not(.akhp), html.home.hend:not(.akhp) body { background: var(--endc, #000) !important; }
+/* 25.12. 9:31: Übergang Startseite → Projekt (akFly): solange html.akin gilt, liegt das Projekt als Ebene über der stehenden Startseite, danach ist es wieder eine normale Seite */
+html.home.akin .akho { position: absolute !important; background: transparent; z-index: 40; } html.home.akin #hb { z-index: 1 !important; }
+html.akin .akho .akhcv { z-index: 3; } html.akin .akho .akbar { background: transparent; position: relative; z-index: 4; } html.akin .akho .akbar a:last-child { opacity: 0; } html.home.akin .akho .akhcv .vc, html.home.akin .akho .akhcv .vc .im { background: transparent !important; } html.akin .hsp .top .nav { visibility: hidden !important; }
+html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc.akfrom > * { visibility: hidden !important; }
+.akfly { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 42; pointer-events: none; mix-blend-mode: difference; color: #fff; }
+.akfly.bk { mix-blend-mode: normal; color: #000; } /* zweite, schwarze Kopie: blendet ein, während die invertierte ausblendet */
+.akfly span { position: absolute; left: 0; top: 0; white-space: pre; } .akfly i { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
+#hb .hbclose { display: none !important; } /* 25.12. 9:33: am Handy kein close unter about (Ludwig); zu per Tippen auf #about oder daneben */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1811,6 +1819,7 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('focusin', function (e) { dimHover(e, true); });
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
+    if (flyEnd) flyEnd(); /* laufenden Übergang sofort abschließen */
     var id = (location.hash || '').slice(1) || 'portfolio', wantAb = id === 'about', wantPdf = ''; if (id === 'about' || id === 'contact') id = 'portfolio'; if (id === 'press-release' || id === 'dab-blatt') { wantPdf = id; id = id === 'dab-blatt' ? 'bda-galerie-berlin' : 'cascading-water'; } /* Handy: Lebenslauf im Kasten, PDF im Projekt */
     if (wantAb) setTimeout(function () { var b = document.getElementById('hb'); if (b && !document.querySelector('.akho')) hbOpen(b, 'ab'); }, 60); if (wantPdf) setTimeout(function () { var l = document.querySelector('.akho a[data-pdf="' + wantPdf + '"]'); if (l) l.click(); }, 60);
     if (location.hash === '#portfolio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
@@ -1824,9 +1833,9 @@ window.addEventListener('load', function () { hbAlign(); });
     if (splitWide()) { /* 15.12.: Startseite bleibt beim Öffnen/Schließen eines Projekts stehen (nicht neu aufbauen) – kein Aufploppen */
       var ov0 = document.querySelector('.akho'), vg0 = document.querySelector('.wrap.hsp .vg');
       if (akh && vg0 && !ov0) {
-        hbUnfix(true); hbOpen(document.getElementById('hb'), ''); document.documentElement.classList.remove('splp'); document.documentElement.classList.add('akhp');
+        hbUnfix(true); hbOpen(document.getElementById('hb'), ''); document.documentElement.classList.remove('splp'); var ft = flyTile; flyTile = null; if (!ft) document.documentElement.classList.add('akhp');
         vg0.parentNode.insertAdjacentHTML('beforeend', homeSplit(idx));
-        document.title = P[idx].t + ' – ludwig arends'; akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
+        document.title = P[idx].t + ' – ludwig arends'; if (ft) akFly(ft); else akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
       }
       if (route === 'portfolio' && ov0 && vg0) {
         var hid = ov0.getAttribute('data-id'); ov0.parentNode.removeChild(ov0);
@@ -2191,9 +2200,60 @@ window.addEventListener('load', function () { hbAlign(); });
      auf der anderen Hälfte schiebt sich eine schwarze Fläche mit dem Text darüber; beim Scrollen wandert das Startbild nach oben
      und darunter folgen die Bilder im Raster (kleinere Abstände). Hintergrund schwarz. */
   var lastTile = null, wasAkh = false;
+  /* 25.12.: Übergang beim Tippen auf ein Cover: das Cover fliegt von der Kachel an seinen Platz und bekommt dabei den weißen Rand, die Projektseite blendet
+     über die Startseite ein, die Buchstaben von #index und #about wirbeln kurz und setzen sich zu #close zusammen */
+  var flyTile = null, flyEnd = null, FLY = 460;
+  function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function akFly(tile) {
+    var R = document.documentElement, o = document.querySelector('.akho'), cv = o.querySelector('.akhcv'), vc = cv.querySelector('.vc'), an = [], ended = false;
+    var pt = parseFloat(getComputedStyle(R).paddingTop) || 0, y0 = window.scrollY, E = 'cubic-bezier(.3,.1,.15,1)';
+    splitL(o); R.classList.add('akin'); tile.classList.add('akfrom');
+    o.style.setProperty('top', '0px', 'important'); o.style.setProperty('top', (pt - o.getBoundingClientRect().top) + 'px', 'important'); o.style.marginLeft = '0px'; o.style.marginLeft = -o.getBoundingClientRect().left + 'px';
+    function A(el, k, opt) { if (el) { opt.fill = 'both'; an.push(el.animate(k, opt)); } }
+    var gg = getComputedStyle(R).getPropertyValue('--gg').trim() || '7px';
+    A(o, [{ backgroundColor: 'rgba(255,255,255,0)', boxShadow: '0 -160px 0 rgba(255,255,255,0)' }, { backgroundColor: 'rgba(255,255,255,1)', boxShadow: '0 -160px 0 rgba(255,255,255,1)' }], { duration: FLY * 0.6, easing: 'ease-out' });
+    A(cv, [{ transform: 'translateY(' + (tile.getBoundingClientRect().top - cv.getBoundingClientRect().top) + 'px)' }, { transform: 'none' }], { duration: FLY * 0.9, easing: E });
+    A(vc, [{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
+    [].forEach.call(o.querySelectorAll('.akhp, .akend, .mg'), function (x) { A(x, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, delay: FLY * 0.3, easing: 'ease-out' }); });
+    /* Buchstaben */
+    var lays = [];
+    A(document.querySelector('.hsp .top:not(.dim):not(.blk)'), [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.35, easing: 'linear' }); A(o.querySelector('.akbar a'), [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.35, easing: 'linear' });
+    function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { out.push({ c: l.textContent, x: l.getBoundingClientRect().left, y: t }); }); }); return out; }
+    var vis = [].filter.call(document.querySelectorAll('.hsp .top:not(.dim):not(.blk) .nav .w'), function (w) { return w.getClientRects().length; });
+    var src = ls(vis), dst = ls(o.querySelectorAll('.akbar a:last-child .w')), cs = vis[0] && getComputedStyle(vis[0]);
+    if (cs && dst.length) {
+      var css = '';
+      css = 'font-family:' + cs.fontFamily.replace(/"/g, "'") + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing;
+      var want = { '#': '#', c: 'd', l: 'i', o: 'o', s: 'x', e: 'e' }, used = {};
+      dst.forEach(function (d) { for (var i = src.length - 1; i >= 0; i--) if (!used[i] && src[i].c === want[d.c]) { used[i] = 1; src[i].to = d; break; } });
+      var u = parseFloat(cs.fontSize);
+      [0, 1].forEach(function (bk) { var lay = document.createElement('div'); lay.className = 'akfly' + (bk ? ' bk' : ''); lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = css; lays.push(lay);
+      src.forEach(function (a, i) {
+        var g = document.createElement('i'), s1 = document.createElement('span'), d = a.to, sd = i % 2 ? 1 : -1; s1.textContent = a.c; g.appendChild(s1); lay.appendChild(g);
+        var P0 = 'translate(' + a.x + 'px,' + a.y + 'px) rotate(0deg)', mx = (((i * 37) % 11) / 10 - 0.5) * u * 2.6, my = (0.5 + ((i * 53) % 7) / 6 * 1.6) * u * (i % 3 === 0 ? -0.35 : 1), rt = sd * (18 + (i * 29) % 40);
+        s1.style.transformOrigin = '30% 60%';
+        if (d) {
+          A(g, [{ transform: P0, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: 'translate(' + ((a.x + d.x) / 2 + mx) + 'px,' + (a.y + my) + 'px) rotate(' + rt + 'deg)', offset: 0.42, easing: 'cubic-bezier(.45,0,.15,1)' }, { transform: 'translate(' + d.x + 'px,' + d.y + 'px) rotate(0deg)' }], { duration: FLY });
+          if (d.c !== a.c) { var s2 = document.createElement('span'); s2.textContent = d.c; g.appendChild(s2); A(s1, [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); A(s2, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); }
+        } else A(g, [{ transform: P0, opacity: 1, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: 'translate(' + (a.x + mx * 1.4) + 'px,' + (a.y + my * 1.5) + 'px) rotate(' + rt * 1.6 + 'deg)', opacity: 0 }], { duration: FLY * 0.7 });
+      });
+      document.body.appendChild(lay); A(lay, [{ opacity: bk ? 0 : 1 }, { opacity: bk }], { duration: FLY * 0.35, easing: 'linear' }); });
+    }
+    flyEnd = function () { /* in einem Zug umschalten: Projekt wird zur normalen Seite, Bildschirminhalt bleibt gleich */
+      if (ended) return; ended = true; flyEnd = null; var dy = window.scrollY - y0;
+      an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); tile.classList.remove('akfrom');
+      R.classList.add('akhp'); window.scrollTo({ top: Math.max(0, dy), behavior: 'instant' }); barY(); rtZoom();
+    };
+    /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt; bis dahin sieht es genau aus wie die Startseite */
+    var fe = flyEnd, go = false, im = vc.querySelector('img'); an.forEach(function (x) { x.pause(); });
+    function start() { if (go || ended) return; go = true; requestAnimationFrame(function () { requestAnimationFrame(function () { if (ended) return; an.forEach(function (x) { x.play(); });
+      Promise.all(an.map(function (x) { return x.finished; })).then(fe, function () {}); setTimeout(fe, FLY + 400); }); }); }
+    (im && im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(start); setTimeout(start, 150);
+  }
   document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
     var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
     e.preventDefault(); e.stopPropagation();
+    if (akCan()) { flyTile = a; location.hash = a.getAttribute('href'); return; } /* 25.12.: am Handy sofort öffnen, das Cover fliegt von seiner Stelle aus los */
     var y = window.scrollY + a.getBoundingClientRect().top, h = a.getAttribute('href'), done = false;
     var kr = a.getBoundingClientRect(), hs = document.documentElement.style; hs.setProperty('--kx', ((e.clientX - kr.left) / kr.width * 100).toFixed(2) + '%'); hs.setProperty('--ky', ((e.clientY - kr.top) / kr.height * 100).toFixed(2) + '%'); /* Klickpunkt für den Rahmen */
     function go() { if (done) return; done = true; window.scrollTo(0, y); location.hash = h; }
@@ -2373,16 +2433,16 @@ window.addEventListener('load', function () { hbAlign(); });
     var c = Math.max(W / iw, H0 / ih), tw = iw * c, th = ih * c, tx = (W - tw) * (vz ? 0.5 : 0), ty = (H0 - th) * 0.5;
     if (vz) { var ox = W * 0.421, oy = H0 * 0.52; tx = ox + (tx - ox) * 1.84; ty = oy + (ty - oy) * 1.84; tw *= 1.84; th *= 1.84; }
     var fw = W - 2 * gg, fh = H1 - 2 * gg, k = tw / fw;
-    var mg = box.parentNode.querySelector('.mg'), asd = document.querySelector('.akho .akhp');
+    var mg = box.parentNode.querySelector('.mg'), asd = document.querySelector('.akho .akhp'), aend = document.querySelector('.akho .akend:not(.akfin)'); /* 25.12.: auch der Text (.akend) rückt mit */
     vc.style.overflow = 'visible'; box.style.clipPath = 'inset(' + gg + 'px ' + gg + 'px -300vh ' + gg + 'px)'; box.style.position = 'relative'; box.style.zIndex = '1'; box.style.setProperty('overflow', 'visible', 'important');
     if (mg) { mg.style.position = 'relative'; mg.style.zIndex = '2'; mg.style.willChange = 'transform'; } im.style.willChange = 'transform';
     var o = { duration: 900, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'both' };
     var a2 = im.animate([{ transformOrigin: '0 0', transform: 'translate(' + (tx - gg).toFixed(2) + 'px,' + (ty - gg).toFixed(2) + 'px) scale(' + k.toFixed(5) + ')' }, { transformOrigin: '0 0', transform: 'none' }], o);
-    var a1 = mg ? mg.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o) : null, a3 = asd.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o);
-    a2.pause(); a3.pause(); if (a1) a1.pause();
-    var done = function () { a3.cancel(); if (a1) a1.cancel(); a2.cancel(); vc.style.overflow = ''; box.style.clipPath = ''; box.style.zIndex = ''; box.style.removeProperty('overflow'); im.style.willChange = ''; if (mg) { mg.style.zIndex = ''; mg.style.willChange = ''; } };
+    var a1 = mg ? mg.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o) : null, a3 = asd.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o), a4 = aend.animate([{ transform: 'translateY(' + (H0 - H1) + 'px)' }, { transform: 'none' }], o);
+    a2.pause(); a3.pause(); a4.pause(); if (a1) a1.pause();
+    var done = function () { a3.cancel(); a4.cancel(); if (a1) a1.cancel(); a2.cancel(); vc.style.overflow = ''; box.style.clipPath = ''; box.style.zIndex = ''; box.style.removeProperty('overflow'); im.style.willChange = ''; if (mg) { mg.style.zIndex = ''; mg.style.willChange = ''; } };
     var go = function () { if (go.d) return; go.d = 1; var t0 = performance.now(), last = t0, calm = 0; /* erst starten, wenn der Browser nach dem Öffnen wieder ruhig läuft (zwei flüssige Bilder hintereinander), höchstens 0,7 s warten */
-      (function tick(t) { calm = (t - last < 30) ? calm + 1 : 0; last = t; if (calm >= 2 || t - t0 > 450) { a2.play(); a3.play(); if (a1) a1.play(); a2.finished.then(done).catch(function () {}); } else requestAnimationFrame(tick); })(t0); };
+      (function tick(t) { calm = (t - last < 30) ? calm + 1 : 0; last = t; if (calm >= 2 || t - t0 > 450) { a2.play(); a3.play(); a4.play(); if (a1) a1.play(); a2.finished.then(done).catch(function () {}); } else requestAnimationFrame(tick); })(t0); };
     var pics = [].slice.call(document.querySelectorAll('.akho img')).filter(function (x) { var r = x.getBoundingClientRect(); return r.top < window.innerHeight * 1.05; });
     pics.forEach(function (x) { x.loading = 'eager'; });
     Promise.all(pics.map(function (x) { return x.decode ? x.decode().catch(function () {}) : 0; })).then(go); setTimeout(go, 120);
