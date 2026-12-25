@@ -1094,6 +1094,8 @@ html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc
 .akho[data-id="light-study"] .mg { display: contents; } .akho[data-id="light-study"] .mg .mr { order: 2; position: relative; z-index: 1; margin-left: var(--gg); margin-right: var(--gg); }
 .akho[data-id="light-study"] .akhp { order: 3; } .akho[data-id="light-study"] .akend:not(.akfin) { order: 4; } .akho[data-id="light-study"] .mg .mr:last-child { order: 5; }
 html.home .akho { overflow-x: clip !important; overflow-y: visible !important; } /* 25.12. 10:53: nichts darf die Seite breiter machen, sonst zoomt Safari heraus */
+/* 25.12. 10:57: vergrößerte Bilder am Handy so breit wie die großen Bilder der Galerie (gleiche Seitenabstände --gg); nur sehr hohe Bilder richten sich nach der Bildschirmhöhe, damit sie ganz zu sehen sind */
+.lb { padding: 0 !important; } .lb img, .lb video { box-sizing: border-box; max-width: calc(100vw - 2 * var(--gg)) !important; max-height: calc(100vh - 2 * var(--gg)) !important; max-height: calc(100dvh - 2 * var(--gg) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
