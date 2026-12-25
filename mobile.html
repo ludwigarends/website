@@ -2217,7 +2217,6 @@ window.addEventListener('load', function () { hbAlign(); });
     var a = e.target.closest && e.target.closest('.akho .akbar a'); if (!a) return; if (flyEnd) flyEnd(); if (akCan() && !a.closest('.akho.pdfon') && window.scrollY < window.innerHeight) akZu = true;
   }, true);
   function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  var akVon = null; /* wo die Kachel vor dem Antippen stand: { id, top } */
   function akPlatz(tile, weg) { /* letzte Projekte: unten vorübergehend so viel Platz, dass auch ihr Cover ganz auf seine Höhe kommt */
     var vg = document.querySelector('.vg'); vg.style.paddingBottom = ''; var ende = vg.getBoundingClientRect().bottom + window.scrollY, mehr = Math.ceil(window.scrollY + weg + window.innerHeight - ende); if (mehr > 0) vg.style.paddingBottom = (mehr + 60) + 'px';
   }
@@ -2237,8 +2236,7 @@ window.addEventListener('load', function () { hbAlign(); });
     if (gliding) return; gliding = true;
     var hb = document.getElementById('hb'); if (hb && (hbFixed() || hbCur(hb))) { hbUnfix(true); hbOpen(hb, ''); }
     var w = document.querySelector('.hsp .top:not(.dim):not(.blk) .w'), ziel = (w ? w.getBoundingClientRect().bottom : 35) + 33;
-    akVon = { id: tile.getAttribute('href').slice(1), top: tile.getBoundingClientRect().top };
-    akPlatz(tile, akVon.top - ziel);
+    akPlatz(tile, tile.getBoundingClientRect().top - ziel);
     akRoll(tile, ziel, function () { gliding = false; document.documentElement.style.overflowAnchor = 'none'; /* sonst verschiebt der Browser die Startseite beim Einfügen des Projekts */ then(); });
   }
   function akSchicht(o) { /* Projekt als Ebene genau auf (0, y) des Bildschirms legen */
@@ -2312,16 +2310,16 @@ window.addEventListener('load', function () { hbAlign(); });
       [o].concat(b.lays).forEach(function (x) { x.style.setProperty('top', (parseFloat(x.style.top) + d) + 'px', 'important'); });
     });
   }
-  function akBack(o) { /* Projekt → Startseite: alles rückwärts, danach gleitet die Startseite dorthin zurück, wo sie vor dem Antippen stand */
+  function akBack(o) { /* Projekt → Startseite: alles rückwärts; das Cover bleibt auf der Startseite auf derselben Höhe stehen wie auf der Projektseite (Ludwig, 25.12. 10:14) */
     var R = document.documentElement, id = o.getAttribute('data-id'), tile = document.querySelector('.vg .vc[href="#' + id + '"]'), cv = o.querySelector('.akhcv'), ot = o.getBoundingClientRect().top, ct = cv.getBoundingClientRect().top;
     var vor = window.scrollY; splitL(o); R.style.overflowAnchor = 'none'; R.classList.remove('akhp'); R.classList.add('akin'); hbSize(); tile.classList.add('akfrom');
     var weg = tile.getBoundingClientRect().top - ct; akPlatz(tile, weg); window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ct, behavior: 'instant' });
     akSchicht()(o, ot); barY();
-    var b = akBau(o, tile, true), zurueck = akVon && akVon.id === id ? akVon.top : null; akVon = null;
+    var b = akBau(o, tile, true);
     flyEnd = function () {
       flyEnd = null; b.weg(); o.remove(); R.classList.remove('akin'); tile.classList.remove('akfrom'); barY();
-      var vg = tile.parentNode, max = vg.getBoundingClientRect().bottom - (parseFloat(vg.style.paddingBottom) || 0) - window.innerHeight; /* weiter als bis zum Seitenende kann sie nicht stehen bleiben */
-      var ziel = zurueck === null ? tile.getBoundingClientRect().top : zurueck; if (max < 0) ziel = Math.max(ziel, tile.getBoundingClientRect().top - max);
+      var vg = tile.parentNode, max = vg.getBoundingClientRect().bottom - (parseFloat(vg.style.paddingBottom) || 0) - window.innerHeight; /* nur bei den letzten Projekten: weiter als bis zum Seitenende kann sie nicht stehen bleiben, dann gleitet sie das letzte Stück */
+      var ziel = tile.getBoundingClientRect().top; if (max < 0) ziel = Math.max(ziel, tile.getBoundingClientRect().top - max);
       gliding = true; akRoll(tile, ziel, function () { gliding = false; vg.style.paddingBottom = ''; R.style.overflowAnchor = ''; });
     };
     akLos(b, null, flyEnd);
