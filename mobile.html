@@ -2201,7 +2201,7 @@ window.addEventListener('load', function () { hbAlign(); });
      und darunter folgen die Bilder im Raster (kleinere Abstände). Hintergrund schwarz. */
   var lastTile = null, wasAkh = false;
   /* 25.12.: Übergang beim Tippen auf ein Cover: das Cover fliegt von der Kachel an seinen Platz und bekommt dabei den weißen Rand, die Projektseite blendet
-     über die Startseite ein, die Buchstaben von #index und #about wirbeln kurz und setzen sich zu #close zusammen */
+     über die Startseite ein, die Buchstaben von #index und #about mischen sich kurz in der Zeile und setzen sich zu #close zusammen */
   var flyTile = null, flyEnd = null, FLY = 460;
   function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function akFly(tile) {
@@ -2229,13 +2229,12 @@ window.addEventListener('load', function () { hbAlign(); });
       var u = parseFloat(cs.fontSize);
       [0, 1].forEach(function (bk) { var lay = document.createElement('div'); lay.className = 'akfly' + (bk ? ' bk' : ''); lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = css; lays.push(lay);
       src.forEach(function (a, i) {
-        var g = document.createElement('i'), s1 = document.createElement('span'), d = a.to, sd = i % 2 ? 1 : -1; s1.textContent = a.c; g.appendChild(s1); lay.appendChild(g);
-        var P0 = 'translate(' + a.x + 'px,' + a.y + 'px) rotate(0deg)', mx = (((i * 37) % 11) / 10 - 0.5) * u * 2.6, my = (0.5 + ((i * 53) % 7) / 6 * 1.6) * u * (i % 3 === 0 ? -0.35 : 1), rt = sd * (18 + (i * 29) % 40);
-        s1.style.transformOrigin = '30% 60%';
+        var g = document.createElement('i'), s1 = document.createElement('span'), d = a.to; s1.textContent = a.c; g.appendChild(s1); lay.appendChild(g); function H(x) { return 'translate(' + x + 'px,' + a.y + 'px)'; }
+        var X1 = src[(i * 7 + 4) % src.length].x, X2 = src[(i * 5 + 9) % src.length].x; /* 25.12. 9:42: nur waagerecht in der Zeile: jeder Buchstabe springt nacheinander auf zwei andere Plätze (Ludwig) */
         if (d) {
-          A(g, [{ transform: P0, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: 'translate(' + ((a.x + d.x) / 2 + mx) + 'px,' + (a.y + my) + 'px) rotate(' + rt + 'deg)', offset: 0.42, easing: 'cubic-bezier(.45,0,.15,1)' }, { transform: 'translate(' + d.x + 'px,' + d.y + 'px) rotate(0deg)' }], { duration: FLY });
-          if (d.c !== a.c) { var s2 = document.createElement('span'); s2.textContent = d.c; g.appendChild(s2); A(s1, [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); A(s2, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); }
-        } else A(g, [{ transform: P0, opacity: 1, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: 'translate(' + (a.x + mx * 1.4) + 'px,' + (a.y + my * 1.5) + 'px) rotate(' + rt * 1.6 + 'deg)', opacity: 0 }], { duration: FLY * 0.7 });
+          A(g, [{ transform: H(a.x), easing: 'ease-in-out' }, { transform: H(X1), offset: 0.3, easing: 'ease-in-out' }, { transform: H(X2), offset: 0.6, easing: 'cubic-bezier(.4,0,.15,1)' }, { transform: H(d.x) }], { duration: FLY });
+          if (d.c !== a.c) { var s2 = document.createElement('span'); s2.textContent = d.c; g.appendChild(s2); A(s1, [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.2, delay: FLY * 0.4 }); A(s2, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); }
+        } else A(g, [{ transform: H(a.x), opacity: 1, easing: 'ease-in-out' }, { transform: H(X1), opacity: 0.6, offset: 0.43, easing: 'ease-in-out' }, { transform: H(X2), opacity: 0 }], { duration: FLY * 0.7 });
       });
       document.body.appendChild(lay); A(lay, [{ opacity: bk ? 0 : 1 }, { opacity: bk }], { duration: FLY * 0.35, easing: 'linear' }); });
     }

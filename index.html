@@ -2241,6 +2241,12 @@ window.addEventListener('load', function () { hbAlign(); });
     var end = function () { if (b) b.style.setProperty('transition', 'none', 'important'); r.classList.remove('hbfix', 'hbout'); if (b) { b.classList.remove('hix', 'hab'); b.scrollTop = 0; hbFit(b); void b.offsetHeight; requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.removeProperty('transition'); }); }); } }; /* 16.12. 14:24: Höhe ohne Übergang zurück, sonst rutscht der schwarze Kasten kurz sichtbar hoch */
     if (now) end(); else { r.classList.add('hbout'); hbOutT = setTimeout(end, 340); }
   }
+  function abText(x, y) { /* 25.12.: about offen: die zwei Textbereiche (links Text bis E-Mail, rechts Lebenslauf, jeweils ganze Bildschirmhälfte breit) – dort normaler Mauszeiger statt „close“, Klick schließt nicht (Ludwig) */
+    var b = document.getElementById('hb'); if (!b || hbCur(b) !== 'ab') return false;
+    var q = x < window.innerWidth / 2 ? '.hbl .hbi, .hbl .hbm' : '.hb-ab section', t = Infinity, u = -Infinity;
+    [].forEach.call(b.querySelectorAll(q), function (n) { var c = n.getBoundingClientRect(); if (c.height) { t = Math.min(t, c.top); u = Math.max(u, c.bottom); } });
+    return y >= t - 8 && y <= u + 20;
+  }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest || !document.documentElement.classList.contains('home') || document.querySelector('.akho:not(.out)')) return;
     var m = t.closest('.hsp .top [data-index]') ? 'ix' : t.closest('.hsp .top a[href="#about"]') ? 'ab' : '';
@@ -2249,7 +2255,7 @@ window.addEventListener('load', function () { hbAlign(); });
     if (m === 'ix' && !laMouse()) { e.preventDefault(); e.stopImmediatePropagation(); var bi = document.getElementById('hb'); hbOpen(bi, hbCur(bi) === 'ix' ? '' : 'ix'); return; }
     if (!hbFixed()) return;
     if (t.closest('#hb a[data-hbix]')) { hbFromFix = true; hbUnfix(true); return; }
-    if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2')) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
+    if (t.closest('.hbclose') || !t.closest('a, button, p, li, .item, h2') && !(laMouse() && abText(e.clientX, e.clientY))) { e.preventDefault(); e.stopImmediatePropagation(); hbUnfix(); }
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hbFixed()) hbUnfix(); });
   (function () { /* 24.12.: about oben offen und ganz aus dem Bild gescrollt → Kasten klappt unsichtbar zu; beim Hochscrollen hat er wieder seine normale Größe */
@@ -2442,7 +2448,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var c = null, R = document.documentElement;
     function free(t, x, y) { /* 24.12.: freie Fläche bei offenem index/about: im Kasten oben oder überall, wenn der Hintergrund unscharf ist */
       var b = document.getElementById('hb'); if (!b || !t || !t.closest || !splitWide() || !R.classList.contains('home') || !hbCur(b) || R.classList.contains('hbout') || document.querySelector('.akho:not(.out)')) return false;
-      return !t.closest('a, button, p, li, .item, h2') && (hbFixed() || !!t.closest('#hb, .hsp .top') && (hbCur(b) === 'ab' || !laMouse() || hbZone(b, x, y, 'ix')));
+      return !t.closest('a, button, p, li, .item, h2') && !(laMouse() && abText(x, y)) && (hbFixed() || !!t.closest('#hb, .hsp .top') && (hbCur(b) === 'ab' || !laMouse() || hbZone(b, x, y, 'ix')));
     }
     function show(t, x, y) {
       if (!laMouse()) { hide(); return; }
