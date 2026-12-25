@@ -1084,9 +1084,11 @@ html.home.akin .akho { position: absolute !important; background: transparent; z
 html.akin .akho .akhcv { z-index: 3; } html.akin .akho .akbar { background: transparent; position: relative; z-index: 4; } html.akin .akho .akbar a:last-child { opacity: 0; } html.home.akin .akho .akhcv .vc, html.home.akin .akho .akhcv .vc .im { background: transparent !important; } html.akin .hsp .top .nav { visibility: hidden !important; }
 html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc.akfrom > * { visibility: hidden !important; }
 .akfly { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 42; pointer-events: none; mix-blend-mode: difference; color: #fff; }
+.akfw { position: absolute; left: 0; height: 44px; overflow: hidden; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 12px); mask-image: linear-gradient(to left, transparent 0, #000 12px); }
 .akfly.bk { mix-blend-mode: normal; color: #000; } /* zweite, schwarze Kopie: blendet ein, während die invertierte ausblendet */
 .akfly span { position: absolute; left: 0; top: 0; white-space: pre; } .akfly i { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
 #hb .hbclose { display: none !important; } /* 25.12. 9:33: am Handy kein close unter about (Ludwig); zu per Tippen auf #about oder daneben */
+.akho .akhcv .vc[data-zoom] { cursor: zoom-in !important; } /* 25.12.: Cover lässt sich wie alle Bilder groß anzeigen */
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1886,6 +1888,13 @@ window.addEventListener('load', function () { hbAlign(); });
   function lbFrom(m, z) {
     var t = z && z.isConnected ? (z.closest('[data-zt]') ? z : lbThumb(z)) : null; if (!t) return null;
     var r0 = t.getBoundingClientRect(), r1 = m.getBoundingClientRect();
+    m._clip = ''; if (z.matches('.akhcv .vc') && r1.width && r1.height) { /* 25.12.: Cover ist auf der Seite beschnitten: das ganze Bild liegt genau über dem Ausschnitt und öffnet sich von dort (nichts wird verzerrt) */
+      var v = z.getBoundingClientRect(), q = r1.width / r1.height, op = getComputedStyle(t).objectPosition.split(' '), gz = z.closest('.zf') ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gg')) || 0;
+      var W = Math.max(r0.width, r0.height * q), H = W / q, L = r0.left + (r0.width - W) * (parseFloat(op[0]) || 0) / 100, T = r0.top + (r0.height - H) * (parseFloat(op[1]) || 0) / 100;
+      var P = function (n) { return (Math.max(0, n) * 100).toFixed(3) + '%'; };
+      m._clip = 'inset(' + P((v.top + gz - T) / H) + ' ' + P((L + W - v.right + gz) / W) + ' ' + P((T + H - v.bottom + gz) / H) + ' ' + P((v.left + gz - L) / W) + ')';
+      r0 = { left: L, top: T, right: L + W, bottom: T + H, width: W, height: H };
+    }
     if (!r0.width || !r1.width || r0.bottom < 0 || r0.top > window.innerHeight || r0.right < 0 || r0.left > window.innerWidth) return null;
     return 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px) scale(' + (r0.width / r1.width) + ',' + (r0.height / r1.height) + ')';
   }
@@ -1896,10 +1905,10 @@ window.addEventListener('load', function () { hbAlign(); });
     if (l._closing) return; l._closing = true;
     if (m.tagName === 'VIDEO') { m.controls = false; m.pause(); }
     var tf = lbFrom(m, z);
-    m.style.transformOrigin = '0 0';
-    m.style.transition = 'transform ' + LBT + 'ms ' + LBE + ', box-shadow ' + LBT + 'ms ' + LBE + (tf ? '' : ', opacity ' + LBT + 'ms ' + LBE);
+    m.style.transformOrigin = '0 0'; if (tf && m._clip) { m.style.clipPath = 'inset(0% 0% 0% 0%)'; void m.offsetWidth; }
+    m.style.transition = 'transform ' + LBT + 'ms ' + LBE + ', clip-path ' + LBT + 'ms ' + LBE + ', box-shadow ' + LBT + 'ms ' + LBE + (tf ? '' : ', opacity ' + LBT + 'ms ' + LBE);
     requestAnimationFrame(function () {
-      if (tf) { m.style.transform = tf; m.style.boxShadow = 'none'; } else { m.style.opacity = '0'; m.style.transform = 'scale(.96)'; }
+      if (tf) { m.style.transform = tf; m.style.clipPath = m._clip || ''; m.style.boxShadow = 'none'; } else { m.style.opacity = '0'; m.style.transform = 'scale(.96)'; }
     });
     setTimeout(function () { if (z) z.style.visibility = ''; l.remove(); }, LBT + 20);
   }
@@ -1919,10 +1928,10 @@ window.addEventListener('load', function () { hbAlign(); });
       if (!l.isConnected || l._go) return; l._go = true;
       var tf = lbFrom(m, z);
       m.style.transformOrigin = '0 0';
-      if (tf) { m.style.transform = tf; m.style.boxShadow = 'none'; z.style.visibility = 'hidden'; } else m.style.transform = 'scale(.96)';
+      if (tf) { m.style.transform = tf; m.style.clipPath = m._clip || ''; m.style.boxShadow = 'none'; z.style.visibility = 'hidden'; } else m.style.transform = 'scale(.96)';
       void m.offsetWidth; m.style.opacity = '1';
-      m.style.transition = 'transform ' + LBT + 'ms ' + LBE + ', box-shadow ' + LBT + 'ms ' + LBE + (tf ? '' : ', opacity ' + LBT + 'ms ' + LBE);
-      requestAnimationFrame(function () { m.style.transform = ''; m.style.boxShadow = ''; });
+      m.style.transition = 'transform ' + LBT + 'ms ' + LBE + ', clip-path ' + LBT + 'ms ' + LBE + ', box-shadow ' + LBT + 'ms ' + LBE + (tf ? '' : ', opacity ' + LBT + 'ms ' + LBE);
+      requestAnimationFrame(function () { m.style.transform = ''; if (m._clip) m.style.clipPath = 'inset(0% 0% 0% 0%)'; m.style.boxShadow = ''; });
       if (isV) { var pr = m.play(); if (pr && pr.catch) pr.catch(function () { m.muted = true; m.play().catch(function () {}); }); }
     };
     if (isV) { if (m.readyState >= 1) go(); else m.addEventListener('loadedmetadata', go); }
@@ -2200,10 +2209,29 @@ window.addEventListener('load', function () { hbAlign(); });
      auf der anderen Hälfte schiebt sich eine schwarze Fläche mit dem Text darüber; beim Scrollen wandert das Startbild nach oben
      und darunter folgen die Bilder im Raster (kleinere Abstände). Hintergrund schwarz. */
   var lastTile = null, wasAkh = false;
-  /* 25.12.: Übergang beim Tippen auf ein Cover: das Cover fliegt von der Kachel an seinen Platz und bekommt dabei den weißen Rand, die Projektseite blendet
-     über die Startseite ein, die Buchstaben von #index und #about mischen sich kurz in der Zeile und setzen sich zu #close zusammen */
-  var flyTile = null, flyEnd = null, FLY = 460;
+  /* 25.12.: Übergang beim Tippen auf ein Cover: die Startseite gleitet, bis das Cover auf seiner Höhe steht (akGlide), dann bekommt es den weißen Rand, die Projektseite blendet
+     über die Startseite ein, #index fährt nach rechts in #about hinein, beide formen sich dabei zu #close um */
+  var flyTile = null, flyEnd = null, FLY = 420, gliding = false;
   function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function akGlide(tile, then) {
+    if (gliding) return; gliding = true;
+    var hb = document.getElementById('hb'); if (hb && (hbFixed() || hbCur(hb))) { hbUnfix(true); hbOpen(hb, ''); }
+    var w = document.querySelector('.hsp .top:not(.dim):not(.blk) .w'), ziel = (w ? w.getBoundingClientRect().bottom : 35) + 33;
+    var weg = tile.getBoundingClientRect().top - ziel, dau = Math.min(340, 160 + Math.abs(weg) * 0.5), t0 = 0;
+    /* letzte Projekte: unten vorübergehend so viel Platz, dass auch ihr Cover ganz auf seine Höhe gleiten kann (akFly räumt ihn weg) */
+    var mehr = Math.ceil(window.scrollY + weg + window.innerHeight - document.documentElement.scrollHeight), vg = document.querySelector('.vg'); if (mehr > 0 && vg) vg.style.paddingBottom = (mehr + 60) + 'px';
+    if (Math.abs(weg) < 2) { gliding = false; los(); return; }
+    var halt = false, fertig = false, stop = function () { halt = true; };
+    function end() { if (fertig) return; fertig = true; gliding = false; window.removeEventListener('touchstart', stop); los(); }
+    function los() { document.documentElement.style.overflowAnchor = 'none'; then(); } /* sonst verschiebt der Browser die Startseite beim Einfügen des Projekts */
+    window.addEventListener('touchstart', stop, { passive: true });
+    requestAnimationFrame(function f(t) {
+      if (fertig) return; if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dau), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ziel - weg * (1 - e), behavior: 'instant' });
+      if (p >= 1 || halt) end(); else requestAnimationFrame(f);
+    });
+    setTimeout(end, dau + 400);
+  }
   function akFly(tile) {
     var R = document.documentElement, o = document.querySelector('.akho'), cv = o.querySelector('.akhcv'), vc = cv.querySelector('.vc'), an = [], ended = false;
     var pt = parseFloat(getComputedStyle(R).paddingTop) || 0, y0 = window.scrollY, E = 'cubic-bezier(.3,.1,.15,1)';
@@ -2218,29 +2246,30 @@ window.addEventListener('load', function () { hbAlign(); });
     /* Buchstaben */
     var lays = [];
     A(document.querySelector('.hsp .top:not(.dim):not(.blk)'), [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.35, easing: 'linear' }); A(o.querySelector('.akbar a'), [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.35, easing: 'linear' });
-    function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { out.push({ c: l.textContent, x: l.getBoundingClientRect().left, y: t }); }); }); return out; }
+    function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { out.push({ c: l.textContent, x: l.getBoundingClientRect().left, w: l.getBoundingClientRect().width || 1, y: t }); }); }); return out; }
     var vis = [].filter.call(document.querySelectorAll('.hsp .top:not(.dim):not(.blk) .nav .w'), function (w) { return w.getClientRects().length; });
     var src = ls(vis), dst = ls(o.querySelectorAll('.akbar a:last-child .w')), cs = vis[0] && getComputedStyle(vis[0]);
     if (cs && dst.length) {
       var css = '';
       css = 'font-family:' + cs.fontFamily.replace(/"/g, "'") + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing;
-      var want = { '#': '#', c: 'd', l: 'i', o: 'o', s: 'x', e: 'e' }, used = {};
-      dst.forEach(function (d) { for (var i = src.length - 1; i >= 0; i--) if (!used[i] && src[i].c === want[d.c]) { used[i] = 1; src[i].to = d; break; } });
-      var u = parseFloat(cs.fontSize);
       [0, 1].forEach(function (bk) { var lay = document.createElement('div'); lay.className = 'akfly' + (bk ? ' bk' : ''); lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = css; lays.push(lay);
+      /* #index fährt als Ganzes nach rechts und verschwindet dabei weich in #about (Fenster .akfw endet am # von #about); #about formt sich gleichzeitig Buchstabe für Buchstabe zu #close um. Nichts bewegt sich nach links */
+        var n0 = src.length - dst.length, kante = src[n0].x + 1, weg = src[n0].x - src[0].x, win = document.createElement('div'); win.className = 'akfw'; win.style.width = kante + 'px'; win.style.top = (src[0].y - 10) + 'px'; lay.appendChild(win);
       src.forEach(function (a, i) {
-        var g = document.createElement('i'), s1 = document.createElement('span'), d = a.to; s1.textContent = a.c; g.appendChild(s1); lay.appendChild(g); function H(x) { return 'translate(' + x + 'px,' + a.y + 'px)'; }
-        var X1 = src[(i * 7 + 4) % src.length].x, X2 = src[(i * 5 + 9) % src.length].x; /* 25.12. 9:42: nur waagerecht in der Zeile: jeder Buchstabe springt nacheinander auf zwei andere Plätze (Ludwig) */
-        if (d) {
-          A(g, [{ transform: H(a.x), easing: 'ease-in-out' }, { transform: H(X1), offset: 0.3, easing: 'ease-in-out' }, { transform: H(X2), offset: 0.6, easing: 'cubic-bezier(.4,0,.15,1)' }, { transform: H(d.x) }], { duration: FLY });
-          if (d.c !== a.c) { var s2 = document.createElement('span'); s2.textContent = d.c; g.appendChild(s2); A(s1, [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.2, delay: FLY * 0.4 }); A(s2, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.25, delay: FLY * 0.35 }); }
-        } else A(g, [{ transform: H(a.x), opacity: 1, easing: 'ease-in-out' }, { transform: H(X1), opacity: 0.6, offset: 0.43, easing: 'ease-in-out' }, { transform: H(X2), opacity: 0 }], { duration: FLY * 0.7 });
+        function mk(c, x0, x1, y, into) { var g = document.createElement('i'), n = document.createElement('span'); n.textContent = c; n.style.transformOrigin = '0 50%'; g.appendChild(n); into.appendChild(g);
+          A(g, [{ transform: 'translate(' + x0 + 'px,' + y + 'px)' }, { transform: 'translate(' + x1 + 'px,' + y + 'px)' }], { duration: FLY, easing: 'cubic-bezier(.5,0,.2,1)' }); return n; }
+        if (i < n0) { mk(a.c, a.x, a.x + weg, 10, win); return; }
+        var d = dst[i - n0], dx = Math.max(0, d.x - a.x), M = { duration: FLY * 0.5, delay: FLY * 0.3, easing: 'ease-in-out' }, C = { duration: FLY * 0.26, delay: FLY * 0.42, easing: 'linear' };
+        if (d.c === a.c && d.x >= a.x) { mk(a.c, a.x, d.x, a.y, lay); return; }
+        var alt = mk(a.c, a.x, a.x + dx, a.y, lay), neu = mk(d.c, d.x - dx, d.x, a.y, lay), k = d.w / a.w;
+        A(alt, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(' + k + ')' }], M); A(neu, [{ transform: 'scaleX(' + 1 / k + ')' }, { transform: 'scaleX(1)' }], Object.assign({}, M));
+        A(alt, [{ opacity: 1 }, { opacity: 0 }], C); A(neu, [{ opacity: 0 }, { opacity: 1 }], Object.assign({}, C));
       });
       document.body.appendChild(lay); A(lay, [{ opacity: bk ? 0 : 1 }, { opacity: bk }], { duration: FLY * 0.35, easing: 'linear' }); });
     }
     flyEnd = function () { /* in einem Zug umschalten: Projekt wird zur normalen Seite, Bildschirminhalt bleibt gleich */
       if (ended) return; ended = true; flyEnd = null; var dy = window.scrollY - y0;
-      an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); tile.classList.remove('akfrom');
+      an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); R.style.overflowAnchor = ''; tile.parentNode.style.paddingBottom = ''; tile.classList.remove('akfrom');
       R.classList.add('akhp'); window.scrollTo({ top: Math.max(0, dy), behavior: 'instant' }); barY(); rtZoom();
     };
     /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt; bis dahin sieht es genau aus wie die Startseite */
@@ -2252,7 +2281,7 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
     var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
     e.preventDefault(); e.stopPropagation();
-    if (akCan()) { flyTile = a; location.hash = a.getAttribute('href'); return; } /* 25.12.: am Handy sofort öffnen, das Cover fliegt von seiner Stelle aus los */
+    if (akCan()) { akGlide(a, function () { flyTile = a; location.hash = a.getAttribute('href'); }); return; } /* 25.12. 9:47: erst gleitet die Startseite, bis das Cover auf der Höhe der Projektseite steht, dann Rand, Leiste und Text */
     var y = window.scrollY + a.getBoundingClientRect().top, h = a.getAttribute('href'), done = false;
     var kr = a.getBoundingClientRect(), hs = document.documentElement.style; hs.setProperty('--kx', ((e.clientX - kr.left) / kr.width * 100).toFixed(2) + '%'); hs.setProperty('--ky', ((e.clientY - kr.top) / kr.height * 100).toFixed(2) + '%'); /* Klickpunkt für den Rahmen */
     function go() { if (done) return; done = true; window.scrollTo(0, y); location.hash = h; }
@@ -2412,7 +2441,7 @@ window.addEventListener('load', function () { hbAlign(); });
     var qs = quotes.map(function (g) { var gq = lang === 'de' && g.quote_de ? g.quote_de : g.quote, gb = lang === 'de' && g.by_de ? g.by_de : g.by; return '<figure class="aq"><blockquote>' + gq + '</blockquote><cite>' + (g.href ? '<a href="' + g.href + '" target="_blank" rel="noopener">' + gb + '</a>' : gb) + '</cite></figure>'; }).join('');
     var vcl = 'vc' + ((p.id === 'cascading-water' || p.id === 'student-housing') ? ' vr' : '' + (p.id === 'renaissance-theater' ? ' vz' : '') + (p.id === 'pedestrian-bridge' ? ' vl' : ''));
     var back = '<p><a class="akbk" href="#portfolio">' + words('close') + '</a></p>'; /* 15.12.: ohne Pfeil und Unterstreichung, mit Wackel-Hover */
-    return '<div class="akho akh-' + side + '" data-id="' + p.id + '"><div class="akbar"><a href="#portfolio">' + words('https://ludwigarends.de/') + '</a><a href="#portfolio">' + words('#close') + '</a></div><div class="akhc"><div class="akhs"></div><div class="akhg"><div class="akhcv"><div class="' + vcl + '">' + (p.cover ? img(p.cover, p.cw, p.ch, p.t).replace('loading="lazy"', 'decoding="sync"') : '') + '</div><i class="fb t"></i><i class="fb r"></i><i class="fb b"></i><i class="fb l"></i></div>' + (p.qgal && qs ? withEnd3(mobGrid(pics), p).replace(/^(<div class="mg"><div class="mr[^"]*">[\s\S]*?<\/button><\/div>)/, function (m) { return m + '<div class="mr full mq">' + qs + '</div>'; }) : withEnd3(mobGrid(pics), p)) + '</div></div>' + /* 15.12.: bei qgal steht das Zitat in der Galerie unter dem Foto */
+    return '<div class="akho akh-' + side + '" data-id="' + p.id + '"><div class="akbar"><a href="#portfolio">' + words('https://ludwigarends.de/') + '</a><a href="#portfolio">' + words('#close') + '</a></div><div class="akhc"><div class="akhs"></div><div class="akhg"><div class="akhcv"><div class="' + vcl + '"' + (p.cover ? ' data-zoom="' + p.cover + '" role="button" aria-label="enlarge image"' : '') + '>' + (p.cover ? img(p.cover, p.cw, p.ch, p.t).replace('loading="lazy"', 'decoding="sync"') : '') + '</div><i class="fb t"></i><i class="fb r"></i><i class="fb b"></i><i class="fb l"></i></div>' + (p.qgal && qs ? withEnd3(mobGrid(pics), p).replace(/^(<div class="mg"><div class="mr[^"]*">[\s\S]*?<\/button><\/div>)/, function (m) { return m + '<div class="mr full mq">' + qs + '</div>'; }) : withEnd3(mobGrid(pics), p)) + '</div></div>' + /* 15.12.: bei qgal steht das Zitat in der Galerie unter dem Foto */
       '<aside class="akhp"><div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
       '</div><div class="akbz" aria-label="close" role="link"></div>' + (p.pdf ? '<p class="akbp akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back.replace('<p>', '<p class="akbp">') + '</aside><div class="akend"><div class="akt akt2"><div class="akb">' + body + '</div>' + (p.qgal ? '' : qs) + '</div></div><div class="akend akfin">' + (p.pdf ? '<p class="akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back + '</div></div>'; /* 15.12. 22:40: close steht immer ganz unten im Textfeld */ /* 16.12. 12:29: Titel bis Ort bleiben oben, Text mit Links rutscht nach unten direkt über close */ /* 15.12.: freie Fläche unter dem Text = „back“, der Mauszeiger wird dort zum Wort back */
   }
