@@ -1081,12 +1081,12 @@ html.home:not(.akhp) { padding-bottom: 0 !important; }
 html.home.hend:not(.akhp), html.home.hend:not(.akhp) body { background: var(--endc, #000) !important; }
 /* 25.12. 9:31: Übergang Startseite → Projekt (akFly): solange html.akin gilt, liegt das Projekt als Ebene über der stehenden Startseite, danach ist es wieder eine normale Seite */
 html.home.akin .akho { position: absolute !important; background: transparent; z-index: 40; } html.home.akin #hb { z-index: 1 !important; }
-html.akin .akho .akhcv { z-index: 3; } html.akin .akho .akbar { background: transparent; position: relative; z-index: 4; } html.akin .akho .akbar a:last-child { opacity: 0; } html.home.akin .akho .akhcv .vc, html.home.akin .akho .akhcv .vc .im { background: transparent !important; } html.akin .hsp .top .nav { visibility: hidden !important; }
+html.akin .akho .akhcv { z-index: 3; } html.akin .akho .akbar { background: transparent; position: relative; z-index: 4; } html.akin .akho .akbar a:last-child { opacity: 0; } html.home.akin .akho .akhcv .vc, html.home.akin .akho .akhcv .vc .im { background: transparent !important; } html.akin .hsp .top, html.akin .hsp .top * { visibility: hidden !important; } html.akin .akho .akbar a { will-change: transform, opacity; }
 html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc.akfrom > * { visibility: hidden !important; }
-.akfly { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 42; pointer-events: none; mix-blend-mode: difference; color: #fff; }
+.akfly { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 42; pointer-events: none; mix-blend-mode: difference; color: #fff; }
 .akfw { position: absolute; left: 0; height: 44px; overflow: hidden; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 12px); mask-image: linear-gradient(to left, transparent 0, #000 12px); }
 .akfly.bk { mix-blend-mode: normal; color: #000; } /* zweite, schwarze Kopie: blendet ein, während die invertierte ausblendet */
-.akfly span { position: absolute; left: 0; top: 0; white-space: pre; } .akfly i { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
+.akall { position: absolute; top: 0; left: 0; width: 100vw; height: 0; } .akfly span { position: absolute; left: 0; top: 0; white-space: pre; } .akfly i { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
 #hb .hbclose { display: none !important; } /* 25.12. 9:33: am Handy kein close unter about (Ludwig); zu per Tippen auf #about oder daneben */
 .akho .akhcv .vc[data-zoom] { cursor: zoom-in !important; } /* 25.12.: Cover lässt sich wie alle Bilder groß anzeigen */
 </style>
@@ -1839,6 +1839,7 @@ window.addEventListener('load', function () { hbAlign(); });
         vg0.parentNode.insertAdjacentHTML('beforeend', homeSplit(idx));
         document.title = P[idx].t + ' – ludwig arends'; if (ft) akFly(ft); else akhPlace(); barY(); wasAkh = true; lastRoute = id; return;
       }
+      if (route === 'portfolio' && ov0 && vg0 && akZu && document.querySelector('.vg .vc[href="#' + ov0.getAttribute('data-id') + '"]')) { akZu = false; document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; akBack(ov0); return; } /* 25.12. 10:00: über #close: Übergang rückwärts */
       if (route === 'portfolio' && ov0 && vg0) {
         var hid = ov0.getAttribute('data-id'); ov0.parentNode.removeChild(ov0);
         document.documentElement.classList.remove('akhp'); hbSize(); var tl0 = document.querySelector('.vg .vc[href="#' + hid + '"]'); if (tl0) window.scrollTo({ top: window.scrollY + tl0.getBoundingClientRect().top, behavior: 'instant' }); /* 24.12.: zurück genau zur Kachel */ document.title = 'ludwig arends'; wasAkh = false; lastRoute = id; barY(); return;
@@ -2211,72 +2212,119 @@ window.addEventListener('load', function () { hbAlign(); });
   var lastTile = null, wasAkh = false;
   /* 25.12.: Übergang beim Tippen auf ein Cover: die Startseite gleitet, bis das Cover auf seiner Höhe steht (akGlide), dann bekommt es den weißen Rand, die Projektseite blendet
      über die Startseite ein, #index fährt nach rechts in #about hinein, beide formen sich dabei zu #close um */
-  var flyTile = null, flyEnd = null, FLY = 420, gliding = false;
+  var flyTile = null, flyEnd = null, FLY = 420, gliding = false, akZu = false;
+  document.addEventListener('click', function (e) { /* #close (oder die Adresse) angetippt */
+    var a = e.target.closest && e.target.closest('.akho .akbar a'); if (!a) return; if (flyEnd) flyEnd(); if (akCan() && !a.closest('.akho.pdfon') && window.scrollY < window.innerHeight) akZu = true;
+  }, true);
   function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  var akVon = null; /* wo die Kachel vor dem Antippen stand: { id, top } */
+  function akPlatz(tile, weg) { /* letzte Projekte: unten vorübergehend so viel Platz, dass auch ihr Cover ganz auf seine Höhe kommt */
+    var vg = document.querySelector('.vg'); vg.style.paddingBottom = ''; var ende = vg.getBoundingClientRect().bottom + window.scrollY, mehr = Math.ceil(window.scrollY + weg + window.innerHeight - ende); if (mehr > 0) vg.style.paddingBottom = (mehr + 60) + 'px';
+  }
+  function akRoll(tile, ziel, then) { /* Startseite gleitet, bis die Kachel auf der Höhe ziel steht */
+    var weg = tile.getBoundingClientRect().top - ziel, dau = Math.min(340, 160 + Math.abs(weg) * 0.5), t0 = 0, halt = false, fertig = false, stop = function () { halt = true; };
+    if (Math.abs(weg) < 2) { then(); return; }
+    function end() { if (fertig) return; fertig = true; window.removeEventListener('touchstart', stop); then(); }
+    window.addEventListener('touchstart', stop, { passive: true });
+    requestAnimationFrame(function f(t) {
+      if (fertig) return; if (halt || document.querySelector('.akho')) { end(); return; } if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dau), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ziel - weg * (1 - e), behavior: 'instant' });
+      if (p >= 1) end(); else requestAnimationFrame(f);
+    });
+    setTimeout(end, dau + 400);
+  }
   function akGlide(tile, then) {
     if (gliding) return; gliding = true;
     var hb = document.getElementById('hb'); if (hb && (hbFixed() || hbCur(hb))) { hbUnfix(true); hbOpen(hb, ''); }
     var w = document.querySelector('.hsp .top:not(.dim):not(.blk) .w'), ziel = (w ? w.getBoundingClientRect().bottom : 35) + 33;
-    var weg = tile.getBoundingClientRect().top - ziel, dau = Math.min(340, 160 + Math.abs(weg) * 0.5), t0 = 0;
-    /* letzte Projekte: unten vorübergehend so viel Platz, dass auch ihr Cover ganz auf seine Höhe gleiten kann (akFly räumt ihn weg) */
-    var mehr = Math.ceil(window.scrollY + weg + window.innerHeight - document.documentElement.scrollHeight), vg = document.querySelector('.vg'); if (mehr > 0 && vg) vg.style.paddingBottom = (mehr + 60) + 'px';
-    if (Math.abs(weg) < 2) { gliding = false; los(); return; }
-    var halt = false, fertig = false, stop = function () { halt = true; };
-    function end() { if (fertig) return; fertig = true; gliding = false; window.removeEventListener('touchstart', stop); los(); }
-    function los() { document.documentElement.style.overflowAnchor = 'none'; then(); } /* sonst verschiebt der Browser die Startseite beim Einfügen des Projekts */
-    window.addEventListener('touchstart', stop, { passive: true });
-    requestAnimationFrame(function f(t) {
-      if (fertig) return; if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dau), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ziel - weg * (1 - e), behavior: 'instant' });
-      if (p >= 1 || halt) end(); else requestAnimationFrame(f);
-    });
-    setTimeout(end, dau + 400);
+    akVon = { id: tile.getAttribute('href').slice(1), top: tile.getBoundingClientRect().top };
+    akPlatz(tile, akVon.top - ziel);
+    akRoll(tile, ziel, function () { gliding = false; document.documentElement.style.overflowAnchor = 'none'; /* sonst verschiebt der Browser die Startseite beim Einfügen des Projekts */ then(); });
+  }
+  function akSchicht(o) { /* Projekt als Ebene genau auf (0, y) des Bildschirms legen */
+    return function (el, y) { el.style.setProperty('top', '0px', 'important'); el.style.setProperty('top', (y - el.getBoundingClientRect().top) + 'px', 'important'); el.style.marginLeft = '0px'; el.style.marginLeft = -el.getBoundingClientRect().left + 'px'; };
+  }
+  /* Baut alle Teile des Übergangs. rev = rückwärts (Projekt → Startseite): dieselben Bewegungen, nur zeitlich gespiegelt */
+  function akBau(o, tile, rev) {
+    var R = document.documentElement, cv = o.querySelector('.akhcv'), vc = cv.querySelector('.vc'), im = vc.querySelector('.im'), an = [], lays = [], E = 'cubic-bezier(.3,.1,.15,1)', lege = akSchicht();
+    function A(el, k, q) { if (!el) return; var opt = { fill: 'both', duration: q.duration, delay: q.delay || 0, easing: q.easing || 'linear' }; if (rev) { opt.direction = 'reverse'; opt.delay = FLY - opt.delay - opt.duration; } an.push(el.animate(k, opt)); }
+    var gg = getComputedStyle(R).getPropertyValue('--gg').trim() || '7px', gn = parseFloat(gg) || 7, tr = tile.getBoundingClientRect(), cr = cv.getBoundingClientRect(), dyc = tr.top - cr.top;
+    A(o, [{ backgroundColor: 'rgba(255,255,255,0)', boxShadow: '0 -160px 0 rgba(255,255,255,0)' }, { backgroundColor: 'rgba(255,255,255,1)', boxShadow: '0 -160px 0 rgba(255,255,255,1)' }], { duration: FLY * 0.6, easing: 'ease-out' });
+    A(cv, [{ transform: 'translateY(' + dyc + 'px)' }, { transform: 'none' }], { duration: FLY * 0.9, easing: E });
+    var m = rev && cv.classList.contains('zf') && im ? rtMass(vc, im, cr.width, tr.height, gn) : null;
+    if (m) { /* renaissance theater, pedestrian bridge: das ganze Bild wächst zurück in den Ausschnitt der Kachel */
+      cv.style.setProperty('overflow', 'visible', 'important'); vc.style.setProperty('overflow', 'visible', 'important');
+      A(cv, [{ clipPath: 'inset(0px 0px ' + (cr.height - tr.height) + 'px 0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
+      A(im, [{ transformOrigin: '0 0', transform: 'translate(' + (m.tx - gn) + 'px,' + (m.ty - gn) + 'px) scale(' + m.k + ')' }, { transformOrigin: '0 0', transform: 'translate(0px,0px) scale(1)' }], { duration: FLY * 0.9, easing: E });
+    } else A(vc, [{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
+    [].forEach.call(o.querySelectorAll('.akhp, .akend, .mg'), function (x) { A(x, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, delay: FLY * 0.3, easing: 'ease-out' }); });
+    /* Leiste: alles hängt an der Projektebene bzw. an Schichten, die mit ihr mitlaufen – nichts mehr fest am Bildschirm, sonst rutscht es, wenn Safari seine Adressleiste ausklappt */
+    var FD = { duration: FLY * 0.35 };
+    function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { var r = l.getBoundingClientRect(); out.push({ c: l.textContent, x: r.left, w: r.width || 1, y: t }); }); }); return out; }
+    function da(s) { return [].filter.call(document.querySelectorAll(s), function (w) { return w.getClientRects().length; }); }
+    var T = '.hsp .top:not(.dim):not(.blk) ', nav = da(T + '.nav .w'), name = ls(da(T + '> span:first-child .w')), src = ls(nav), dst = ls(o.querySelectorAll('.akbar a:last-child .w')), cs = nav[0] && getComputedStyle(nav[0]);
+    if (cs && dst.length && src.length > dst.length) {
+      var dy = dst[0].y - src[0].y, css = 'font-family:' + cs.fontFamily.replace(/"/g, "'") + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing;
+      A(o.querySelector('.akbar a'), [{ opacity: 0 }, { opacity: 1 }], FD); A(o.querySelector('.akbar a'), [{ transform: 'translateY(' + -dy + 'px)' }, { transform: 'translateY(0px)' }], { duration: FLY, easing: E });
+      [0, 1].forEach(function (bk) {
+        var lay = document.createElement('div'); lay.className = 'akfly' + (bk ? ' bk' : ''); lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = css; lays.push(lay);
+        var alle = document.createElement('div'); alle.className = 'akall'; lay.appendChild(alle); A(alle, [{ transform: 'translateY(0px)' }, { transform: 'translateY(' + dy + 'px)' }], { duration: FLY, easing: E });
+        function setz(c, x, y, into) { var g = document.createElement('i'), n = document.createElement('span'); n.textContent = c; n.style.transformOrigin = '0 50%'; g.style.transform = 'translate(' + x + 'px,' + y + 'px)'; g.appendChild(n); into.appendChild(g); return n; }
+        if (!bk) name.forEach(function (a) { setz(a.c, a.x, a.y, alle); });
+        /* #index fährt als Ganzes nach rechts und verschwindet dabei weich in #about (Fenster .akfw endet am # von #about); #about formt sich gleichzeitig Buchstabe für Buchstabe zu #close um. Nichts bewegt sich nach links */
+        var n0 = src.length - dst.length, weg = src[n0].x - src[0].x, win = document.createElement('div'); win.className = 'akfw'; win.style.width = (src[n0].x + 1) + 'px'; win.style.top = (src[0].y - 10) + 'px'; alle.appendChild(win);
+        src.forEach(function (a, i) {
+          function mk(c, x0, x1, y, into) { var n = setz(c, x0, y, into); A(n.parentNode, [{ transform: 'translate(' + x0 + 'px,' + y + 'px)' }, { transform: 'translate(' + x1 + 'px,' + y + 'px)' }], { duration: FLY, easing: 'cubic-bezier(.5,0,.2,1)' }); return n; }
+          if (i < n0) { mk(a.c, a.x, a.x + weg, 10, win); return; }
+          var d = dst[i - n0], dx = Math.max(0, d.x - a.x), M = { duration: FLY * 0.5, delay: FLY * 0.3, easing: 'ease-in-out' }, C = { duration: FLY * 0.26, delay: FLY * 0.42 };
+          if (d.c === a.c && d.x >= a.x) { mk(a.c, a.x, d.x, a.y, alle); return; }
+          var alt = mk(a.c, a.x, a.x + dx, a.y, alle), neu = mk(d.c, d.x - dx, d.x, a.y, alle), k = d.w / a.w;
+          A(alt, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(' + k + ')' }], M); A(neu, [{ transform: 'scaleX(' + 1 / k + ')' }, { transform: 'scaleX(1)' }], M);
+          A(alt, [{ opacity: 1 }, { opacity: 0 }], C); A(neu, [{ opacity: 0 }, { opacity: 1 }], C);
+        });
+        document.body.appendChild(lay); lege(lay, 0); A(lay, [{ opacity: bk ? 0 : 1 }, { opacity: bk }], FD);
+      });
+    }
+    an.forEach(function (x) { x.pause(); });
+    return { an: an, lays: lays, weg: function () { an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); } };
+  }
+  function akLos(b, img, fe, jeBild) { /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt */
+    var go = false;
+    function start() { if (go || flyEnd !== fe) return; go = true; requestAnimationFrame(function () { requestAnimationFrame(function () { if (flyEnd !== fe) return; b.an.forEach(function (x) { x.play(); });
+      if (jeBild) requestAnimationFrame(function f() { if (flyEnd !== fe) return; jeBild(); requestAnimationFrame(f); });
+      function zu() { if (flyEnd === fe) fe(); } Promise.all(b.an.map(function (x) { return x.finished; })).then(zu, function () {}); setTimeout(zu, FLY + 400); }); }); }
+    (img && img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(start); setTimeout(start, 150);
   }
   function akFly(tile) {
-    var R = document.documentElement, o = document.querySelector('.akho'), cv = o.querySelector('.akhcv'), vc = cv.querySelector('.vc'), an = [], ended = false;
-    var pt = parseFloat(getComputedStyle(R).paddingTop) || 0, y0 = window.scrollY, E = 'cubic-bezier(.3,.1,.15,1)';
-    splitL(o); R.classList.add('akin'); tile.classList.add('akfrom');
-    o.style.setProperty('top', '0px', 'important'); o.style.setProperty('top', (pt - o.getBoundingClientRect().top) + 'px', 'important'); o.style.marginLeft = '0px'; o.style.marginLeft = -o.getBoundingClientRect().left + 'px';
-    function A(el, k, opt) { if (el) { opt.fill = 'both'; an.push(el.animate(k, opt)); } }
-    var gg = getComputedStyle(R).getPropertyValue('--gg').trim() || '7px';
-    A(o, [{ backgroundColor: 'rgba(255,255,255,0)', boxShadow: '0 -160px 0 rgba(255,255,255,0)' }, { backgroundColor: 'rgba(255,255,255,1)', boxShadow: '0 -160px 0 rgba(255,255,255,1)' }], { duration: FLY * 0.6, easing: 'ease-out' });
-    A(cv, [{ transform: 'translateY(' + (tile.getBoundingClientRect().top - cv.getBoundingClientRect().top) + 'px)' }, { transform: 'none' }], { duration: FLY * 0.9, easing: E });
-    A(vc, [{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
-    [].forEach.call(o.querySelectorAll('.akhp, .akend, .mg'), function (x) { A(x, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, delay: FLY * 0.3, easing: 'ease-out' }); });
-    /* Buchstaben */
-    var lays = [];
-    A(document.querySelector('.hsp .top:not(.dim):not(.blk)'), [{ opacity: 1 }, { opacity: 0 }], { duration: FLY * 0.35, easing: 'linear' }); A(o.querySelector('.akbar a'), [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.35, easing: 'linear' });
-    function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { out.push({ c: l.textContent, x: l.getBoundingClientRect().left, w: l.getBoundingClientRect().width || 1, y: t }); }); }); return out; }
-    var vis = [].filter.call(document.querySelectorAll('.hsp .top:not(.dim):not(.blk) .nav .w'), function (w) { return w.getClientRects().length; });
-    var src = ls(vis), dst = ls(o.querySelectorAll('.akbar a:last-child .w')), cs = vis[0] && getComputedStyle(vis[0]);
-    if (cs && dst.length) {
-      var css = '';
-      css = 'font-family:' + cs.fontFamily.replace(/"/g, "'") + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight + ';line-height:' + cs.lineHeight + ';letter-spacing:' + cs.letterSpacing;
-      [0, 1].forEach(function (bk) { var lay = document.createElement('div'); lay.className = 'akfly' + (bk ? ' bk' : ''); lay.setAttribute('aria-hidden', 'true'); lay.style.cssText = css; lays.push(lay);
-      /* #index fährt als Ganzes nach rechts und verschwindet dabei weich in #about (Fenster .akfw endet am # von #about); #about formt sich gleichzeitig Buchstabe für Buchstabe zu #close um. Nichts bewegt sich nach links */
-        var n0 = src.length - dst.length, kante = src[n0].x + 1, weg = src[n0].x - src[0].x, win = document.createElement('div'); win.className = 'akfw'; win.style.width = kante + 'px'; win.style.top = (src[0].y - 10) + 'px'; lay.appendChild(win);
-      src.forEach(function (a, i) {
-        function mk(c, x0, x1, y, into) { var g = document.createElement('i'), n = document.createElement('span'); n.textContent = c; n.style.transformOrigin = '0 50%'; g.appendChild(n); into.appendChild(g);
-          A(g, [{ transform: 'translate(' + x0 + 'px,' + y + 'px)' }, { transform: 'translate(' + x1 + 'px,' + y + 'px)' }], { duration: FLY, easing: 'cubic-bezier(.5,0,.2,1)' }); return n; }
-        if (i < n0) { mk(a.c, a.x, a.x + weg, 10, win); return; }
-        var d = dst[i - n0], dx = Math.max(0, d.x - a.x), M = { duration: FLY * 0.5, delay: FLY * 0.3, easing: 'ease-in-out' }, C = { duration: FLY * 0.26, delay: FLY * 0.42, easing: 'linear' };
-        if (d.c === a.c && d.x >= a.x) { mk(a.c, a.x, d.x, a.y, lay); return; }
-        var alt = mk(a.c, a.x, a.x + dx, a.y, lay), neu = mk(d.c, d.x - dx, d.x, a.y, lay), k = d.w / a.w;
-        A(alt, [{ transform: 'scaleX(1)' }, { transform: 'scaleX(' + k + ')' }], M); A(neu, [{ transform: 'scaleX(' + 1 / k + ')' }, { transform: 'scaleX(1)' }], Object.assign({}, M));
-        A(alt, [{ opacity: 1 }, { opacity: 0 }], C); A(neu, [{ opacity: 0 }, { opacity: 1 }], Object.assign({}, C));
-      });
-      document.body.appendChild(lay); A(lay, [{ opacity: bk ? 0 : 1 }, { opacity: bk }], { duration: FLY * 0.35, easing: 'linear' }); });
-    }
+    var R = document.documentElement, o = document.querySelector('.akho'), pt = parseFloat(getComputedStyle(R).paddingTop) || 0, fass = false, tw = document.querySelector('.hsp .top:not(.dim):not(.blk) .w');
+    splitL(o); R.classList.add('akin'); tile.classList.add('akfrom'); akSchicht()(o, pt);
+    var b = akBau(o, tile, false), bw = o.querySelector('.akbar'), soll = tw ? tw.getBoundingClientRect().top - bw.getBoundingClientRect().top : 0, griff = function () { fass = true; };
+    window.addEventListener('touchstart', griff, { passive: true });
+    function rest() { return tw ? tw.getBoundingClientRect().top - bw.getBoundingClientRect().top - soll : 0; } /* so weit hat Safari die Seite beim Ausklappen der Adressleiste verschoben */
     flyEnd = function () { /* in einem Zug umschalten: Projekt wird zur normalen Seite, Bildschirminhalt bleibt gleich */
-      if (ended) return; ended = true; flyEnd = null; var dy = window.scrollY - y0;
-      an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); R.style.overflowAnchor = ''; tile.parentNode.style.paddingBottom = ''; tile.classList.remove('akfrom');
-      R.classList.add('akhp'); window.scrollTo({ top: Math.max(0, dy), behavior: 'instant' }); barY(); rtZoom();
+      flyEnd = null; window.removeEventListener('touchstart', griff); var oben = o.getBoundingClientRect().top;
+      b.weg(); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); R.style.overflowAnchor = ''; tile.parentNode.style.paddingBottom = ''; tile.classList.remove('akfrom'); R.classList.add('akhp');
+      window.scrollTo({ top: Math.max(0, window.scrollY + o.getBoundingClientRect().top - oben), behavior: 'instant' }); barY(); rtZoom();
+      if (!fass && window.scrollY > 0.5 && window.scrollY < 60) window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt; bis dahin sieht es genau aus wie die Startseite */
-    var fe = flyEnd, go = false, im = vc.querySelector('img'); an.forEach(function (x) { x.pause(); });
-    function start() { if (go || ended) return; go = true; requestAnimationFrame(function () { requestAnimationFrame(function () { if (ended) return; an.forEach(function (x) { x.play(); });
-      Promise.all(an.map(function (x) { return x.finished; })).then(fe, function () {}); setTimeout(fe, FLY + 400); }); }); }
-    (im && im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(start); setTimeout(start, 150);
+    akLos(b, o.querySelector('.akhcv img'), flyEnd, function () { /* sanft mitwandern, alles zusammen */
+      if (fass) return; var d = rest(); if (Math.abs(d) < 0.3 || Math.abs(d) > 80) return; d *= 0.3;
+      [o].concat(b.lays).forEach(function (x) { x.style.setProperty('top', (parseFloat(x.style.top) + d) + 'px', 'important'); });
+    });
+  }
+  function akBack(o) { /* Projekt → Startseite: alles rückwärts, danach gleitet die Startseite dorthin zurück, wo sie vor dem Antippen stand */
+    var R = document.documentElement, id = o.getAttribute('data-id'), tile = document.querySelector('.vg .vc[href="#' + id + '"]'), cv = o.querySelector('.akhcv'), ot = o.getBoundingClientRect().top, ct = cv.getBoundingClientRect().top;
+    var vor = window.scrollY; splitL(o); R.style.overflowAnchor = 'none'; R.classList.remove('akhp'); R.classList.add('akin'); hbSize(); tile.classList.add('akfrom');
+    var weg = tile.getBoundingClientRect().top - ct; akPlatz(tile, weg); window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ct, behavior: 'instant' });
+    akSchicht()(o, ot); barY();
+    var b = akBau(o, tile, true), zurueck = akVon && akVon.id === id ? akVon.top : null; akVon = null;
+    flyEnd = function () {
+      flyEnd = null; b.weg(); o.remove(); R.classList.remove('akin'); tile.classList.remove('akfrom'); barY();
+      var vg = tile.parentNode, max = vg.getBoundingClientRect().bottom - (parseFloat(vg.style.paddingBottom) || 0) - window.innerHeight; /* weiter als bis zum Seitenende kann sie nicht stehen bleiben */
+      var ziel = zurueck === null ? tile.getBoundingClientRect().top : zurueck; if (max < 0) ziel = Math.max(ziel, tile.getBoundingClientRect().top - max);
+      gliding = true; akRoll(tile, ziel, function () { gliding = false; vg.style.paddingBottom = ''; R.style.overflowAnchor = ''; });
+    };
+    akLos(b, null, flyEnd);
   }
   document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
     var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
@@ -2445,6 +2493,11 @@ window.addEventListener('load', function () { hbAlign(); });
       '<aside class="akhp"><div class="akt"><h1>' + words(p.t + ', ' + p.y) + '</h1>' + (p.sub ? '<p class="aks">' + (typeof p.sub === 'string' ? p.sub : p.sub.en) + '</p>' : '') + (lines ? '<p class="akl2">' + lines + '</p>' : '') +
       '</div><div class="akbz" aria-label="close" role="link"></div>' + (p.pdf ? '<p class="akbp akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back.replace('<p>', '<p class="akbp">') + '</aside><div class="akend"><div class="akt akt2"><div class="akb">' + body + '</div>' + (p.qgal ? '' : qs) + '</div></div><div class="akend akfin">' + (p.pdf ? '<p class="akbpdf"><a class="akbk akcp" href="#">' + words('close pdf') + '</a></p>' : '') + back + '</div></div>'; /* 15.12. 22:40: close steht immer ganz unten im Textfeld */ /* 16.12. 12:29: Titel bis Ort bleiben oben, Text mit Links rutscht nach unten direkt über close */ /* 15.12.: freie Fläche unter dem Text = „back“, der Mauszeiger wird dort zum Wort back */
   }
+  function rtMass(vc, im, W, H0, gg) { /* Lage und Größe des Bildes, wie es in der Kachel (W × H0) beschnitten aussieht */
+    var vz = vc.classList.contains('vz'), iw = +im.getAttribute('width'), ih = +im.getAttribute('height'), c = Math.max(W / iw, H0 / ih), tw = iw * c, th = ih * c, tx = (W - tw) * (vz ? 0.5 : 0), ty = (H0 - th) * 0.5;
+    if (vz) { var ox = W * 0.421, oy = H0 * 0.52; tx = ox + (tx - ox) * 1.84; ty = oy + (ty - oy) * 1.84; tw *= 1.84; }
+    return { tx: tx, ty: ty, k: tw / (W - 2 * gg) };
+  }
   function rtZoom() { /* 15.12.: renaissance theater (vz) und pedestrian bridge (vl): das Cover beginnt genau wie die Kachel und geht weich in das ganze Bild über,
        mit den normalen schwarzen Rändern (--gg) drumherum; der Cover-Block wird dabei so hoch wie das Bild, die Galerie rückt nach */
     var vc = document.querySelector('.akho .vc.vz, .akho .vc.vl'); if (!vc || !vc.animate) return;
@@ -2458,9 +2511,7 @@ window.addEventListener('load', function () { hbAlign(); });
        der Block hat sofort seine Endhöhe; das Bild startet so vergrößert/verschoben, dass es exakt wie die Kachel aussieht, und schrumpft auf das ganze Bild;
        die Galerie darunter startet weiter unten und rückt im selben Takt nach. Der weiße Rand (--gg) steht die ganze Zeit fest. */
     var iw = +im.getAttribute('width'), ih = +im.getAttribute('height');
-    var c = Math.max(W / iw, H0 / ih), tw = iw * c, th = ih * c, tx = (W - tw) * (vz ? 0.5 : 0), ty = (H0 - th) * 0.5;
-    if (vz) { var ox = W * 0.421, oy = H0 * 0.52; tx = ox + (tx - ox) * 1.84; ty = oy + (ty - oy) * 1.84; tw *= 1.84; th *= 1.84; }
-    var fw = W - 2 * gg, fh = H1 - 2 * gg, k = tw / fw;
+    var ms = rtMass(vc, im, W, H0, gg), tx = ms.tx, ty = ms.ty, k = ms.k;
     var mg = box.parentNode.querySelector('.mg'), asd = document.querySelector('.akho .akhp'), aend = document.querySelector('.akho .akend:not(.akfin)'); /* 25.12.: auch der Text (.akend) rückt mit */
     vc.style.overflow = 'visible'; box.style.clipPath = 'inset(' + gg + 'px ' + gg + 'px -300vh ' + gg + 'px)'; box.style.position = 'relative'; box.style.zIndex = '1'; box.style.setProperty('overflow', 'visible', 'important');
     if (mg) { mg.style.position = 'relative'; mg.style.zIndex = '2'; mg.style.willChange = 'transform'; } im.style.willChange = 'transform';
