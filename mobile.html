@@ -1081,6 +1081,7 @@ html.home:not(.akhp) { padding-bottom: 0 !important; }
 html.home.hend:not(.akhp), html.home.hend:not(.akhp) body { background: var(--endc, #000) !important; }
 /* 25.12. 9:31: Übergang Startseite → Projekt (akFly): solange html.akin gilt, liegt das Projekt als Ebene über der stehenden Startseite, danach ist es wieder eine normale Seite */
 html.home.akin .akho { position: absolute !important; background: transparent; z-index: 40; } html.home.akin #hb { z-index: 1 !important; }
+html.akin #hb, html.home.akin .vg, html.home.akst #hb, html.home.akst .vg { transition: none !important; } .akws { position: absolute; top: -160px; left: 0; width: 100%; height: calc(100vh + 460px); height: calc(100lvh + 460px); background: #fff; z-index: 0; pointer-events: none; will-change: opacity; } html.home.akin .akho .akhcv, html.home.akin .akho .akhcv.zf { background: transparent !important; } html.akin .akho .mg { position: relative; z-index: 1; }
 html.akin .akho .akhcv { z-index: 3; } html.akin .akho .akbar { background: transparent; position: relative; z-index: 4; } html.akin .akho .akbar a:last-child { opacity: 0; } html.home.akin .akho .akhcv .vc, html.home.akin .akho .akhcv .vc .im { background: transparent !important; } html.akin .hsp .top, html.akin .hsp .top * { visibility: hidden !important; } html.akin .akho .akbar a { will-change: transform, opacity; }
 html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc.akfrom > * { visibility: hidden !important; }
 .akfly { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 42; pointer-events: none; mix-blend-mode: difference; color: #fff; }
@@ -1089,6 +1090,9 @@ html.home.akin .vg .vc.akfrom { background: #fff !important; } html.akin .vg .vc
 .akall { position: absolute; top: 0; left: 0; width: 100vw; height: 0; } .akfly span { position: absolute; left: 0; top: 0; white-space: pre; } .akfly i { position: absolute; left: 0; top: 0; font-style: normal; will-change: transform, opacity; }
 #hb .hbclose { display: none !important; } /* 25.12. 9:33: am Handy kein close unter about (Ludwig); zu per Tippen auf #about oder daneben */
 .akho .akhcv .vc[data-zoom] { cursor: zoom-in !important; } /* 25.12.: Cover lässt sich wie alle Bilder groß anzeigen */
+/* 25.12. 10:41: nur light study: Titel unter dem 3. großen Bild, danach die kleine Dreierreihe (Ludwig) */
+.akho[data-id="light-study"] .mg { display: contents; } .akho[data-id="light-study"] .mg .mr { order: 2; position: relative; z-index: 1; margin-left: var(--gg); margin-right: var(--gg); }
+.akho[data-id="light-study"] .akhp { order: 3; } .akho[data-id="light-study"] .akend:not(.akfin) { order: 4; } .akho[data-id="light-study"] .mg .mr:last-child { order: 5; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -1822,7 +1826,7 @@ window.addEventListener('load', function () { hbAlign(); });
   document.addEventListener('focusout', function (e) { dimHover(e, false); });
   function render() {
     if (flyEnd) flyEnd(); /* laufenden Übergang sofort abschließen */
-    var id = (location.hash || '').slice(1) || 'portfolio', wantAb = id === 'about', wantPdf = ''; if (id === 'about' || id === 'contact') id = 'portfolio'; if (id === 'press-release' || id === 'dab-blatt') { wantPdf = id; id = id === 'dab-blatt' ? 'bda-galerie-berlin' : 'cascading-water'; } /* Handy: Lebenslauf im Kasten, PDF im Projekt */
+    var id = akId || (location.hash || '').slice(1) || 'portfolio', wantAb = id === 'about', wantPdf = ''; if (id === 'about' || id === 'contact') id = 'portfolio'; if (id === 'press-release' || id === 'dab-blatt') { wantPdf = id; id = id === 'dab-blatt' ? 'bda-galerie-berlin' : 'cascading-water'; } /* Handy: Lebenslauf im Kasten, PDF im Projekt */
     if (wantAb) setTimeout(function () { var b = document.getElementById('hb'); if (b && !document.querySelector('.akho')) hbOpen(b, 'ab'); }, 60); if (wantPdf) setTimeout(function () { var l = document.querySelector('.akho a[data-pdf="' + wantPdf + '"]'); if (l) l.click(); }, 60);
     if (location.hash === '#portfolio' && history.replaceState) history.replaceState(null, '', location.pathname + location.search); /* 30.11.: Startseite immer als ludwigarends.de ohne #portfolio */
     var idx = -1;
@@ -2212,9 +2216,11 @@ window.addEventListener('load', function () { hbAlign(); });
   var lastTile = null, wasAkh = false;
   /* 25.12.: Übergang beim Tippen auf ein Cover: die Startseite gleitet, bis das Cover auf seiner Höhe steht (akGlide), dann bekommt es den weißen Rand, die Projektseite blendet
      über die Startseite ein, #index fährt nach rechts in #about hinein, beide formen sich dabei zu #close um */
-  var flyTile = null, flyEnd = null, FLY = 420, gliding = false, akZu = false;
+  var flyTile = null, flyEnd = null, FLY = 420, gliding = false, akZu = false, akId = '';
+  function akGeh(id) { akId = id; try { render(); } finally { akId = ''; } } /* öffnet/schließt, ohne schon die Adresse zu ändern: das würde mitten im Übergang Safaris Adressleiste ausklappen und alles verschieben */
+  function akUrl(war, neu) { if (location.hash === war) history.pushState(null, '', neu); } /* die Adresse kommt, wenn der Übergang fertig ist */
   document.addEventListener('click', function (e) { /* #close (oder die Adresse) angetippt */
-    var a = e.target.closest && e.target.closest('.akho .akbar a'); if (!a) return; if (flyEnd) flyEnd(); if (akCan() && !a.closest('.akho.pdfon') && window.scrollY < window.innerHeight) akZu = true;
+    var a = e.target.closest && e.target.closest('.akho .akbar a'); if (!a) return; if (flyEnd) flyEnd(); if (akCan() && !a.closest('.akho.pdfon') && window.scrollY < window.innerHeight) { e.preventDefault(); e.stopPropagation(); akZu = true; akGeh('portfolio'); }
   }, true);
   function akCan() { return !!Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches; }
   function akPlatz(tile, weg) { /* letzte Projekte: unten vorübergehend so viel Platz, dass auch ihr Cover ganz auf seine Höhe kommt */
@@ -2247,15 +2253,19 @@ window.addEventListener('load', function () { hbAlign(); });
     var R = document.documentElement, cv = o.querySelector('.akhcv'), vc = cv.querySelector('.vc'), im = vc.querySelector('.im'), an = [], lays = [], E = 'cubic-bezier(.3,.1,.15,1)', lege = akSchicht();
     function A(el, k, q) { if (!el) return; var opt = { fill: 'both', duration: q.duration, delay: q.delay || 0, easing: q.easing || 'linear' }; if (rev) { opt.direction = 'reverse'; opt.delay = FLY - opt.delay - opt.duration; } an.push(el.animate(k, opt)); }
     var gg = getComputedStyle(R).getPropertyValue('--gg').trim() || '7px', gn = parseFloat(gg) || 7, tr = tile.getBoundingClientRect(), cr = cv.getBoundingClientRect(), dyc = tr.top - cr.top;
-    A(o, [{ backgroundColor: 'rgba(255,255,255,0)', boxShadow: '0 -160px 0 rgba(255,255,255,0)' }, { backgroundColor: 'rgba(255,255,255,1)', boxShadow: '0 -160px 0 rgba(255,255,255,1)' }], { duration: FLY * 0.6, easing: 'ease-out' });
-    A(cv, [{ transform: 'translateY(' + dyc + 'px)' }, { transform: 'none' }], { duration: FLY * 0.9, easing: E });
+    var ws = document.createElement('div'); ws.className = 'akws'; o.insertBefore(ws, o.firstChild); /* weiße Fläche, nur ihre Deckkraft ändert sich (läuft ruckelfrei auf der Grafikkarte) */
+    A(ws, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, easing: 'ease-out' });
+    if (Math.abs(dyc) > 0.6) A(cv, [{ transform: 'translateY(' + dyc + 'px)' }, { transform: 'none' }], { duration: FLY * 0.9, easing: E });
     var m = rev && cv.classList.contains('zf') && im ? rtMass(vc, im, cr.width, tr.height, gn) : null;
     if (m) { /* renaissance theater, pedestrian bridge: das ganze Bild wächst zurück in den Ausschnitt der Kachel */
       cv.style.setProperty('overflow', 'visible', 'important'); vc.style.setProperty('overflow', 'visible', 'important');
       A(cv, [{ clipPath: 'inset(0px 0px ' + (cr.height - tr.height) + 'px 0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
       A(im, [{ transformOrigin: '0 0', transform: 'translate(' + (m.tx - gn) + 'px,' + (m.ty - gn) + 'px) scale(' + m.k + ')' }, { transformOrigin: '0 0', transform: 'translate(0px,0px) scale(1)' }], { duration: FLY * 0.9, easing: E });
-    } else A(vc, [{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E });
-    [].forEach.call(o.querySelectorAll('.akhp, .akend, .mg'), function (x) { A(x, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, delay: FLY * 0.3, easing: 'ease-out' }); });
+    } else { /* der Rand wächst als weißer Ring über dem Bild; darunter liegt noch die Kachel mit demselben Bild, darum kann nichts weiß aufblitzen */
+      A(vc, [{ clipPath: 'inset(0px)' }, { clipPath: 'inset(' + gg + ')' }], { duration: FLY * 0.9, easing: E }); A(cv, [{ boxShadow: 'inset 0 0 0 0px #fff' }, { boxShadow: 'inset 0 0 0 ' + gg + ' #fff' }], { duration: FLY * 0.9, easing: E });
+    }
+    if (m || Math.abs(dyc) > 0.6) tile.classList.add('akfrom');
+    [].forEach.call(o.querySelectorAll('.akhp, .akend, ' + (o.getAttribute('data-id') === 'light-study' ? '.mg .mr' : '.mg')), function (x) { if (x.getBoundingClientRect().top < window.innerHeight + 200) A(x, [{ opacity: 0 }, { opacity: 1 }], { duration: FLY * 0.6, delay: FLY * 0.3, easing: 'ease-out' }); });
     /* Leiste: alles hängt an der Projektebene bzw. an Schichten, die mit ihr mitlaufen – nichts mehr fest am Bildschirm, sonst rutscht es, wenn Safari seine Adressleiste ausklappt */
     var FD = { duration: FLY * 0.35 };
     function ls(q) { var out = []; [].forEach.call(q, function (w) { var t = w.getBoundingClientRect().top; [].forEach.call(w.querySelectorAll('.l'), function (l) { var r = l.getBoundingClientRect(); out.push({ c: l.textContent, x: r.left, w: r.width || 1, y: t }); }); }); return out; }
@@ -2284,50 +2294,47 @@ window.addEventListener('load', function () { hbAlign(); });
       });
     }
     an.forEach(function (x) { x.pause(); });
-    return { an: an, lays: lays, weg: function () { an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); } };
+    return { an: an, weg: function () { ws.remove(); an.forEach(function (x) { x.cancel(); }); lays.forEach(function (x) { x.remove(); }); } };
   }
-  function akLos(b, img, fe, jeBild) { /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt */
-    var go = false;
-    function start() { if (go || flyEnd !== fe) return; go = true; requestAnimationFrame(function () { requestAnimationFrame(function () { if (flyEnd !== fe) return; b.an.forEach(function (x) { x.play(); });
-      if (jeBild) requestAnimationFrame(function f() { if (flyEnd !== fe) return; jeBild(); requestAnimationFrame(f); });
-      function zu() { if (flyEnd === fe) fe(); } Promise.all(b.an.map(function (x) { return x.finished; })).then(zu, function () {}); setTimeout(zu, FLY + 400); }); }); }
+  function akLos(b, img, fe, vorher) { /* erst loslaufen, wenn Aufbau und Bild fertig sind (höchstens 0,15 s), damit nichts ruckelt */
+    var go = false, zuEnde = false;
+    function zwei(f) { requestAnimationFrame(function () { requestAnimationFrame(f); }); }
+    function zu() { if (zuEnde || flyEnd !== fe) return; zuEnde = true; if (vorher) { vorher(); zwei(function () { if (flyEnd === fe) fe(); }); } else fe(); }
+    function start() { if (go || flyEnd !== fe) return; go = true; zwei(function () { if (flyEnd !== fe) return; b.an.forEach(function (x) { x.play(); });
+      Promise.all(b.an.map(function (x) { return x.finished; })).then(zu, function () {}); setTimeout(zu, FLY + 400); }); }
     (img && img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(start); setTimeout(start, 150);
   }
   function akFly(tile) {
-    var R = document.documentElement, o = document.querySelector('.akho'), pt = parseFloat(getComputedStyle(R).paddingTop) || 0, fass = false, tw = document.querySelector('.hsp .top:not(.dim):not(.blk) .w');
-    splitL(o); R.classList.add('akin'); tile.classList.add('akfrom'); akSchicht()(o, pt);
-    var b = akBau(o, tile, false), bw = o.querySelector('.akbar'), soll = tw ? tw.getBoundingClientRect().top - bw.getBoundingClientRect().top : 0, griff = function () { fass = true; };
-    window.addEventListener('touchstart', griff, { passive: true });
-    function rest() { return tw ? tw.getBoundingClientRect().top - bw.getBoundingClientRect().top - soll : 0; } /* so weit hat Safari die Seite beim Ausklappen der Adressleiste verschoben */
-    flyEnd = function () { /* in einem Zug umschalten: Projekt wird zur normalen Seite, Bildschirminhalt bleibt gleich */
-      flyEnd = null; window.removeEventListener('touchstart', griff); var oben = o.getBoundingClientRect().top;
+    var R = document.documentElement, o = document.querySelector('.akho'), pt = parseFloat(getComputedStyle(R).paddingTop) || 0, war = location.hash;
+    splitL(o); R.classList.add('akin'); akSchicht()(o, pt);
+    var b = akBau(o, tile, false);
+    flyEnd = function () { /* in einem Zug umschalten: Projekt wird zur normalen Seite, auf dem Bildschirm bleibt alles genau stehen */
+      flyEnd = null; var oben = o.getBoundingClientRect().top;
       b.weg(); o.style.removeProperty('top'); o.style.marginLeft = ''; R.classList.remove('akin'); R.style.overflowAnchor = ''; tile.parentNode.style.paddingBottom = ''; tile.classList.remove('akfrom'); R.classList.add('akhp');
       window.scrollTo({ top: Math.max(0, window.scrollY + o.getBoundingClientRect().top - oben), behavior: 'instant' }); barY(); rtZoom();
-      if (!fass && window.scrollY > 0.5 && window.scrollY < 60) window.scrollTo({ top: 0, behavior: 'smooth' });
+      akUrl(war, '#' + o.getAttribute('data-id'));
     };
-    akLos(b, o.querySelector('.akhcv img'), flyEnd, function () { /* sanft mitwandern, alles zusammen */
-      if (fass) return; var d = rest(); if (Math.abs(d) < 0.3 || Math.abs(d) > 80) return; d *= 0.3;
-      [o].concat(b.lays).forEach(function (x) { x.style.setProperty('top', (parseFloat(x.style.top) + d) + 'px', 'important'); });
-    });
+    akLos(b, o.querySelector('.akhcv img'), flyEnd);
   }
   function akBack(o) { /* Projekt → Startseite: alles rückwärts; das Cover bleibt auf der Startseite auf derselben Höhe stehen wie auf der Projektseite (Ludwig, 25.12. 10:14) */
-    var R = document.documentElement, id = o.getAttribute('data-id'), tile = document.querySelector('.vg .vc[href="#' + id + '"]'), cv = o.querySelector('.akhcv'), ot = o.getBoundingClientRect().top, ct = cv.getBoundingClientRect().top;
-    var vor = window.scrollY; splitL(o); R.style.overflowAnchor = 'none'; R.classList.remove('akhp'); R.classList.add('akin'); hbSize(); tile.classList.add('akfrom');
-    var weg = tile.getBoundingClientRect().top - ct; akPlatz(tile, weg); window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ct, behavior: 'instant' });
+    var R = document.documentElement, id = o.getAttribute('data-id'), tile = document.querySelector('.vg .vc[href="#' + id + '"]'), cv = o.querySelector('.akhcv'), ot = o.getBoundingClientRect().top, ct = cv.getBoundingClientRect().top, war = location.hash;
+    splitL(o); R.style.overflowAnchor = 'none'; R.classList.remove('akhp'); R.classList.add('akin'); hbSize();
+    akPlatz(tile, tile.getBoundingClientRect().top - ct); window.scrollTo({ top: window.scrollY + tile.getBoundingClientRect().top - ct, behavior: 'instant' });
     akSchicht()(o, ot); barY();
     var b = akBau(o, tile, true);
     flyEnd = function () {
-      flyEnd = null; b.weg(); o.remove(); R.classList.remove('akin'); tile.classList.remove('akfrom'); barY();
+      flyEnd = null; var hier = cv.getBoundingClientRect().top; b.weg(); o.remove(); R.classList.remove('akin'); tile.classList.remove('akfrom');
+      var ab = tile.getBoundingClientRect().top - hier; if (Math.abs(ab) > 0.6) window.scrollTo({ top: window.scrollY + ab, behavior: 'instant' }); barY(); /* Sicherheitsnetz: die Kachel steht genau da, wo das Cover stand */
       var vg = tile.parentNode, max = vg.getBoundingClientRect().bottom - (parseFloat(vg.style.paddingBottom) || 0) - window.innerHeight; /* nur bei den letzten Projekten: weiter als bis zum Seitenende kann sie nicht stehen bleiben, dann gleitet sie das letzte Stück */
-      var ziel = tile.getBoundingClientRect().top; if (max < 0) ziel = Math.max(ziel, tile.getBoundingClientRect().top - max);
-      gliding = true; akRoll(tile, ziel, function () { gliding = false; vg.style.paddingBottom = ''; R.style.overflowAnchor = ''; });
+      var ziel = tile.getBoundingClientRect().top; if (max < 0) ziel = Math.max(ziel, ziel - max);
+      gliding = true; akRoll(tile, ziel, function () { gliding = false; vg.style.paddingBottom = ''; R.style.overflowAnchor = ''; akUrl(war, location.pathname + location.search); });
     };
-    akLos(b, null, flyEnd);
+    akLos(b, null, flyEnd, function () { tile.classList.remove('akfrom'); });
   }
   document.addEventListener('click', function (e) { /* 15.12.: Startseite rutscht erst so, dass die Kachel genau den Bildschirm füllt, dann öffnet das Projekt */
     var a = e.target.closest && e.target.closest('.vg .vc[href]'); if (!a || !splitWide() || document.querySelector('.akho')) return;
     e.preventDefault(); e.stopPropagation();
-    if (akCan()) { akGlide(a, function () { flyTile = a; location.hash = a.getAttribute('href'); }); return; } /* 25.12. 9:47: erst gleitet die Startseite, bis das Cover auf der Höhe der Projektseite steht, dann Rand, Leiste und Text */
+    if (akCan()) { akGlide(a, function () { flyTile = a; akGeh(a.getAttribute('href').slice(1)); }); return; } /* 25.12. 9:47: erst gleitet die Startseite, bis das Cover auf der Höhe der Projektseite steht, dann Rand, Leiste und Text */
     var y = window.scrollY + a.getBoundingClientRect().top, h = a.getAttribute('href'), done = false;
     var kr = a.getBoundingClientRect(), hs = document.documentElement.style; hs.setProperty('--kx', ((e.clientX - kr.left) / kr.width * 100).toFixed(2) + '%'); hs.setProperty('--ky', ((e.clientY - kr.top) / kr.height * 100).toFixed(2) + '%'); /* Klickpunkt für den Rahmen */
     function go() { if (done) return; done = true; window.scrollTo(0, y); location.hash = h; }
@@ -2434,13 +2441,13 @@ window.addEventListener('load', function () { hbAlign(); });
   /* Handy: Tippen statt Hover, siehe unten */
   
   function barA(b) { return b.classList.contains('hab') ? parseFloat(document.documentElement.style.getPropertyValue('--hba')) || barH() : barH(); }
-  function hbSize() { 
+  function hbSize() { if (document.documentElement.classList.contains('akhp')) return; /* 25.12.: Kasten ist unsichtbar, nicht messen */
     var b = document.getElementById('hb'), t = document.querySelector('.hsp .top:not(.dim):not(.blk)'), x = b && b.querySelector('.hb-ix'), m = b && b.querySelector('.hbi'), e = b && b.querySelector('.hbm'); if (!t || !x || !m || !e) return;
     var ixt = Math.round(t.offsetHeight + 22), eb = e.getBoundingClientRect().bottom, th = eb - m.getBoundingClientRect().top, is = b.querySelectorAll('.hbi'), ti = eb - is[is.length - 1].getBoundingClientRect().top, r = document.documentElement.style;
     var pr = document.createElement('div'); pr.style.cssText = 'position:absolute;visibility:hidden;height:50vh;height:50svh'; document.body.appendChild(pr); var half = pr.offsetHeight; pr.remove();
     var h = Math.ceil(Math.max(half, ixt + x.offsetHeight + 20 + ti + 14)); /* 24.12.: halbe Bildschirmhöhe, mindestens aber so hoch, dass der Index über den Satz passt (Ludwig) */
     r.setProperty('--hba', Math.ceil(Math.max(h, ixt + th + 14)) + 'px'); /* about offen: so hoch, dass der lange Text unter das Menü passt */
-    r.setProperty('--ixt', ixt + 'px'); if (r.getPropertyValue('--hbm') !== h + 'px') { r.setProperty('--hbm', h + 'px'); barH.v = 0; } hbFit(b);
+    r.setProperty('--ixt', ixt + 'px'); if (r.getPropertyValue('--hbm') !== h + 'px') { var K = document.documentElement.classList; K.add('akst'); r.setProperty('--hbm', h + 'px'); barH.v = 0; void document.querySelector('.vg').getBoundingClientRect(); requestAnimationFrame(function () { requestAnimationFrame(function () { K.remove('akst'); }); }); } /* ohne Höhen-Übergang, sonst rutscht die Startseite nach */ hbFit(b);
   }
   window.addEventListener('resize', hbSize); window.addEventListener('load', hbSize); if (document.fonts && document.fonts.ready) document.fonts.ready.then(hbSize);
   function hbTap(k) { var b = document.getElementById('hb'); if (!b) return; hbOpen(b, hbCur(b) === k ? '' : k); }
