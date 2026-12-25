@@ -1074,6 +1074,8 @@ html body .akho .akbar a, html body .akho .akbar a * { font-size: var(--ms); let
 .akho .akhcv { order: 1; } .akho .akhp { order: 2; } .akho .akend { order: 3; padding-bottom: 33px; } .akho .akend .akt2 { margin-bottom: 0 !important; }
 .akho .akpdf { order: 4; } .akho .mg { order: 5; }
 .akho .akfin { order: 6; padding-top: 33px; padding-bottom: calc(var(--mg) * 2 + env(safe-area-inset-bottom, 0px)); }
+/* 25.12. 9:03: unteres close weggelassen (Ludwig), geschlossen wird über #close oben; nur „close pdf“ bleibt, solange ein PDF offen ist */
+.akho .akfin > p:not(.akbpdf) { display: none; } .akho:not(.pdfon) .akfin { padding: 0 0 env(safe-area-inset-bottom, 0px); }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
