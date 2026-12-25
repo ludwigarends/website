@@ -1076,6 +1076,9 @@ html body .akho .akbar a, html body .akho .akbar a * { font-size: var(--ms); let
 .akho .akfin { order: 6; padding-top: 33px; padding-bottom: calc(var(--mg) * 2 + env(safe-area-inset-bottom, 0px)); }
 /* 25.12. 9:03: unteres close weggelassen (Ludwig), geschlossen wird über #close oben; nur „close pdf“ bleibt, solange ein PDF offen ist */
 .akho .akfin > p:not(.akbpdf) { display: none; } .akho:not(.pdfon) .akfin { padding: 0 0 env(safe-area-inset-bottom, 0px); }
+/* 25.12. 9:05: Startseite ohne schwarzen Balken unter dem letzten Bild: kein Abstand für die Safari-Leiste, und was darunter noch frei bleibt, hat die Farbe der unteren Bildkante (Skript „Seitenende“) */
+html.home:not(.akhp) { padding-bottom: 0 !important; }
+html.home.hend:not(.akhp), html.home.hend:not(.akhp) body { background: var(--endc, #000) !important; }
 </style>
 <script>
 function hbAlign() { var b = document.getElementById('hb'); if (!b) return; if (Math.abs(b.getBoundingClientRect().height - b.querySelector('.hbl').offsetHeight) > 1 || Math.abs(b.offsetHeight - window.innerHeight / 2) > 1) return; /* nur messen, wenn der Kasten seine halbe Höhe hat */ var t = b.querySelector('.hbi'); if (!t) return; var y = (t.getBoundingClientRect().top - b.querySelector('.hbr').getBoundingClientRect().top) + 'px'; [].forEach.call(b.querySelectorAll('.hb-ix, .hb-ab'), function (x) { x.style.top = y; }); }
@@ -2543,6 +2546,25 @@ window.addEventListener('load', function () { hbAlign(); });
   }
   look(); /* 24.12.: sofort prüfen, nicht erst wenn alle Bilder geladen sind */
   window.addEventListener('pageshow', look); document.addEventListener('visibilitychange', look);
+})();
+</script>
+<script>
+(function () { /* 25.12.: Seitenende der Startseite: Hintergrund in der Farbe der unteren Kante des letzten Bildes, sobald dieses Bild unten im Bildschirm steht */
+  var R = document.documentElement, done = '', q = 0;
+  function look() {
+    q = 0; var t = document.querySelectorAll('.vg .vc'), v = t[t.length - 1], im = v && v.querySelector('img'), r = v && v.getBoundingClientRect();
+    if (!im || !r.height) { R.classList.remove('hend'); return; }
+    if (im.complete && im.naturalWidth && done !== im.src) { try {
+      var h = Math.max(1, Math.round(im.naturalHeight * 0.015));
+      var k = document.createElement('canvas'), y = k.getContext('2d'); k.width = 64; k.height = 4; y.drawImage(im, 0, im.naturalHeight - h, im.naturalWidth, h, 0, 0, 64, 4);
+      var d = y.getImageData(0, 0, 64, 4).data, s = [0, 0, 0]; for (var i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
+      R.style.setProperty('--endc', 'rgb(' + s.map(function (a) { return Math.round(a / (d.length / 4)); }).join(',') + ')'); done = im.src;
+    } catch (e) {} }
+    R.classList.toggle('hend', !!done && r.top < window.innerHeight);
+  }
+  function soon() { if (!q) q = requestAnimationFrame(look); }
+  window.addEventListener('scroll', soon, { passive: true }); window.addEventListener('resize', soon); window.addEventListener('hashchange', function () { setTimeout(soon, 60); });
+  document.addEventListener('load', soon, true); soon();
 })();
 </script>
 </body></html>
