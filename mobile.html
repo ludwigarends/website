@@ -1000,9 +1000,9 @@ html.home #hb { display: block !important; }
 html.home #hb .hbl { width: 100% !important; box-sizing: border-box; padding: 0 var(--gut) var(--mg) !important; }
 html.home #hb .hbr { position: static !important; padding: 0 !important; }
 html.home #hb .hbi, html.home #hb .hbm, html.home #hb .hb-ix a, html.home #hb .hb-ab, html.home #hb .hb-ab .item, html.home #hb .hb-ab .item * { font-size: var(--ts) !important; line-height: var(--tl) !important; }
-/* 26.12.: Schriftband */ html.home #hb .hbi.lband { margin-left: calc(var(--gut) * -1); margin-right: calc(var(--gut) * -1); overflow: hidden; white-space: nowrap; hyphens: none; -webkit-hyphens: none; text-align: left; }
+/* 26.12.: Schriftband */ html.home #hb .hbi.lband { /* schwarzer Rand links wie bei https, rechts wie bei about */ overflow: hidden; white-space: nowrap; hyphens: none; -webkit-hyphens: none; text-align: left; }
 .lbt { display: inline-block; vertical-align: top; white-space: nowrap; will-change: transform; animation: lbt 22s linear infinite; } .lbt > span { display: inline-block; padding-right: 3em; } @keyframes lbt { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-25%, 0, 0); } }
-@media (prefers-reduced-motion: reduce) { html.home #hb .hbi.lband { margin-left: 0; margin-right: 0; white-space: normal; } .lbt, .lbt > span { display: inline; white-space: normal; padding: 0; animation: none; } .lbt > span[aria-hidden] { display: none; } } /* wer am Gerät Bewegung reduziert hat, sieht den Satz ruhig stehen */
+@media (prefers-reduced-motion: reduce) { html.home #hb .hbi.lband { white-space: normal; } .lbt, .lbt > span { display: inline; white-space: normal; padding: 0; animation: none; } .lbt > span[aria-hidden] { display: none; } } /* wer am Gerät Bewegung reduziert hat, sieht den Satz ruhig stehen */
 html.home #hb .hbi { text-align-last: left; } html.home #hb .hbi + .hbi, html.home #hb .hbm { margin-top: 1.2em; }
 html.home #hb .hb-ix { top: var(--ixt, 58px) !important; left: 0 !important; right: auto !important; padding-left: var(--gut) !important; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 html.home #hb .hb-ix a { grid-template-columns: 4.5em auto; padding: 2.5px 0; -webkit-touch-callout: none; }
